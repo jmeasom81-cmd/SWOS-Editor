@@ -14,6 +14,13 @@ const s=E.createCareer(data,'arsenal','James',42);
 assert.equal(JSON.stringify(data),original);assert.equal(s.players.filter(p=>p.sourceValue===null).length,238);
 assert.equal(s.lineup.length,11);assert.equal(new Set(s.lineup).size,11);assert(s.lineup.some(id=>s.players.find(p=>p.id===id).role==='GK'));
 for(const c of s.clubs){assert.equal(E.autoLineup(s,c.id).length,11);assert(E.squad(s,c.id).some(p=>p.role==='GK'))}
+const wide=s.players.filter(p=>p.sourcePosition===4||p.sourcePosition===5);
+assert(wide.length>0&&wide.every(p=>p.role==='FW'));
+const testSlots=E.formationSlots(E.autoLineup(s,'arsenal','4-3-3').map(id=>s.players.find(p=>p.id===id)),'4-3-3');
+assert.equal(testSlots.length,11);assert.deepEqual(E.ROLES.map(r=>testSlots.filter(x=>x.role===r).length),[1,4,3,3]);
+assert(testSlots.every(x=>x.player));assert.equal(testSlots.filter(x=>x.player.role!==x.role).length,0);
+const bare=E.formationSlots([s.players.find(p=>p.role==='GK')],'4-4-2');
+assert.equal(bare.filter(x=>x.player).length,1);
 const schedule=E.fixturesFor(s.clubs);assert.equal(schedule.length,46);
 const fixtures=schedule.flat();assert.equal(fixtures.length,2036);
 assert.equal(new Set(fixtures.map(f=>f.home+'|'+f.away)).size,2036);
@@ -35,8 +42,8 @@ assert.throws(()=>E.transfer(testTransfer,signing.id,seller),/Only your club/);
 testTransfer.round=7;assert.throws(()=>E.transfer(testTransfer,signing.id),/closed/);
 testTransfer.round=21;assert(E.transferWindow(testTransfer));testTransfer.round=26;assert(!E.transferWindow(testTransfer));
 // Additive migration preserves old saved states; loans lock ownership and return.
-const oldCandidate=structuredClone(s);delete oldCandidate.worldNews;for(const p of oldCandidate.players){delete p.loanFrom;delete p.loanEnd}
-E.validateCareer(oldCandidate);assert.deepEqual(oldCandidate.worldNews,[]);assert(oldCandidate.players.every(p=>p.loanFrom===null));
+const oldCandidate=structuredClone(s);delete oldCandidate.worldNews;for(const p of oldCandidate.players){delete p.loanFrom;delete p.loanEnd;delete p.sourcePosition}
+const legacyWide=oldCandidate.players.find(p=>p.role==='FW');legacyWide.role='MF';E.validateCareer(oldCandidate);assert.equal(legacyWide.role,'MF');assert.deepEqual(oldCandidate.worldNews,[]);assert(oldCandidate.players.every(p=>p.loanFrom===null));
 const borrowing=structuredClone(s);
 const loaned=borrowing.players.find(p=>p.id===signing.id);const origin=loaned.clubId,originalWage=loaned.wage,originalContract=loaned.contract;
 const loanFee=E.loanQuote(borrowing,loaned.id).fee;

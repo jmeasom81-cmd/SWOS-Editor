@@ -7,7 +7,7 @@ export const SCHEMA = 1;
 const clamp = (n,a,b)=>Math.max(a,Math.min(b,n));
 const integer=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
 const money = n=>Math.round(n);
-const role = p=>p===0?'GK':p<=3?'DF':p===4||p===6?'MF':'FW';
+const role = p=>p===0?'GK':p<=3?'DF':p===6?'MF':'FW';
 const hash = str=>{let h=2166136261;for(const c of String(str)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 function random(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 const avg = a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
@@ -42,7 +42,7 @@ export function createCareer(data,clubId,managerName='Manager',seed=Date.now()>>
     const base=p.value===null?[66,58,50,44][tier]:[60,53,46,42][tier]+Math.log10(1+p.value)*12;
     const ability=clamp(Math.round(base+(r()-.5)*10),30,94);
     const fee=money(clamp((p.value===null?[3e6,900000,250000,80000][tier]:p.value*850000),20000,100e6));
-    return {id:c.id+':'+i,clubId:c.id,name:p.name,shirt:p.shirt,nationality:p.nationality,role:role(p.position),sourceValue:p.value,sourceLinked:p.sourceLinked,ability,fee,wage:money(Math.max(250,fee*.0014)),contract:2+Math.floor(r()*3),loanFrom:null,loanEnd:null,fitness:100,age:p.age??null,apps:0};
+    return {id:c.id+':'+i,clubId:c.id,name:p.name,shirt:p.shirt,nationality:p.nationality,role:role(p.position),sourcePosition:p.position,sourceValue:p.value,sourceLinked:p.sourceLinked,ability,fee,wage:money(Math.max(250,fee*.0014)),contract:2+Math.floor(r()*3),loanFrom:null,loanEnd:null,fitness:100,age:p.age??null,apps:0};
   }));
   // Model revenue from each club's starting wage obligations, with league-specific headroom.
   for(const c of clubs){
@@ -52,16 +52,16 @@ export function createCareer(data,clubId,managerName='Manager',seed=Date.now()>>
   const state={schema:SCHEMA,careerId:'career-'+seed.toString(36)+'-'+hash(clubId+managerName).toString(36),seed,managerName:String(managerName).trim().slice(0,60)||'Manager',clubId,season:2026,round:0,clubs,players,results:[],history:[],transactions:[],formation:'4-4-2',style:'Balanced',lineup:[],notice:'Welcome to your new club.',worldNews:[],updatedAt:Date.now()};
   state.lineup=autoLineup(state); validateCareer(state);return state;
 }
+export function formationSlots(people,formation){
+  const remaining=[...people], slots=ROLES.flatMap((r,i)=>Array.from({length:FORMATIONS[formation][i]},()=>({role:r,player:null})));
+  // Reserve natural positions before making any out-of-position assignment.
+  for(const slot of slots){const i=remaining.findIndex(p=>p.role===slot.role);if(i>=0)slot.player=remaining.splice(i,1)[0]}
+  for(const slot of slots)if(!slot.player&&remaining.length)slot.player=remaining.shift();
+  return slots;
+}
 export function autoLineup(s,id=s.clubId,formation=s.formation){
   const pool=[...squad(s,id)].sort((a,b)=>(b.ability+b.fitness/10)-(a.ability+a.fitness/10)||a.id.localeCompare(b.id));
-  const chosen=[];
-  for(const [i,r] of ROLES.entries()){
-    for(let j=0;j<FORMATIONS[formation][i];j++){
-      const p=pool.find(x=>x.role===r&&!chosen.includes(x.id))||pool.find(x=>!chosen.includes(x.id));
-      if(p)chosen.push(p.id);
-    }
-  }
-  return chosen;
+  return formationSlots(pool,formation).filter(slot=>slot.player).map(slot=>slot.player.id);
 }
 export function chooseLineup(s,ids){
   if(!Array.isArray(ids)||ids.length!==11||new Set(ids).size!==11||ids.some(id=>!squad(s).some(p=>p.id===id)))throw Error('Select exactly 11 different players from your squad');
@@ -151,9 +151,8 @@ export function renew(s,id,years=3){
 function power(s,id,ids,formation,style){
   const people=ids.map(x=>playerOf(s,x));
   const ratings=people.map(p=>p.ability*(.76+.24*p.fitness/100));
-  const count=ROLES.map(r=>people.filter(p=>p.role===r).length);
-  const imbalance=count.reduce((n,v,i)=>n+Math.abs(v-FORMATIONS[formation][i]),0);
-  const overall=avg(ratings)-2*imbalance;
+  const imbalance=formationSlots(people,formation).filter(slot=>slot.player?.role!==slot.role).length;
+  const overall=avg(ratings)-4*imbalance;
   return {attack:overall+(style==='Aggressive'?5:style==='Cautious'?-5:0),defence:overall+(style==='Cautious'?5:style==='Aggressive'?-5:0)};
 }
 function goals(lambda,r){let p=1,k=0,limit=Math.exp(-clamp(lambda,.15,4.5));do{k++;p*=r()}while(p>limit&&k<12);return k-1}
@@ -234,7 +233,7 @@ export function validateCareer(s){
   if(ids.size!==92||players.size!==1472||!ids.has(s.clubId))throw Error('Duplicate or missing identities');
   const validText=x=>typeof x==='string'&&x.length>0&&x.length<=150;
   if(s.clubs.some(c=>!validText(c.id)||!validText(c.name)||!DIVISIONS.includes(c.division)||!Number.isSafeInteger(c.balance)||!Number.isSafeInteger(c.openingBalance)||!integer(c.sponsor,1,1e8)||!integer(c.board,0,100)||!integer(c.target,1,24)))throw Error('Invalid club state');
-  if(s.players.some(p=>!validText(p.id)||!validText(p.name)||!ids.has(p.clubId)||!ROLES.includes(p.role)||!(p.loanFrom===null&&p.loanEnd===null||ids.has(p.loanFrom)&&p.loanFrom!==p.clubId&&p.loanEnd===s.season)||!integer(p.ability,1,100)||!integer(p.fitness,0,100)||!integer(p.fee,0,1e9)||!integer(p.wage,0,1e7)||!integer(p.contract,1,4)||!integer(p.apps,0,46)||!(p.age===null||integer(p.age,0,250))||typeof p.sourceLinked!=='boolean'||!(p.sourceValue===null||typeof p.sourceValue==='number'&&Number.isFinite(p.sourceValue)&&p.sourceValue>=0)))throw Error('Invalid player state');
+  if(s.players.some(p=>!validText(p.id)||!validText(p.name)||!ids.has(p.clubId)||!ROLES.includes(p.role)||!(p.sourcePosition===undefined||integer(p.sourcePosition,0,7)&&role(p.sourcePosition)===p.role)||!(p.loanFrom===null&&p.loanEnd===null||ids.has(p.loanFrom)&&p.loanFrom!==p.clubId&&p.loanEnd===s.season)||!integer(p.ability,1,100)||!integer(p.fitness,0,100)||!integer(p.fee,0,1e9)||!integer(p.wage,0,1e7)||!integer(p.contract,1,4)||!integer(p.apps,0,46)||!(p.age===null||integer(p.age,0,250))||typeof p.sourceLinked!=='boolean'||!(p.sourceValue===null||typeof p.sourceValue==='number'&&Number.isFinite(p.sourceValue)&&p.sourceValue>=0)))throw Error('Invalid player state');
   if(s.clubs.some(c=>permanentSquad(s,c.id).length<13||squad(s,c.id).length>25||ownedCount(s,c.id)>25||!permanentSquad(s,c.id).some(p=>p.role==='GK')))throw Error('Invalid squad size or goalkeeper');
   const expected=fixturesFor(s.clubs).slice(0,s.round).flatMap((r,i)=>r.map(f=>i+'|'+f.home+'|'+f.away+'|'+f.division));
   const expectedSet=new Set(expected);

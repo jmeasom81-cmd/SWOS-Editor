@@ -30,7 +30,8 @@ export function saveCareer(storage,state){
   return s;
 }
 export function recoverCareer(storage,id){
-  const s=validateCareer(read(storage,id).previous);if(s.careerId!==id)throw Error('Backup identity mismatch');
+  const previous=read(storage,id).previous;if(!previous)throw Error('No previous save available');
+  const s=validateCareer(previous);if(s.careerId!==id)throw Error('Backup identity mismatch');
   return importCareer(storage,JSON.stringify(s));
 }
 export function importCareer(storage,json){

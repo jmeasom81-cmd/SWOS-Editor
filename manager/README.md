@@ -60,3 +60,22 @@ Build with `node scripts/build-production.mjs`; serve `dist/` and open
 - Additive migration accepts initial candidate saves without loan/news fields.
 - Loan return, ownership, fees and determinism validated; no new data or
   legacy editor modification. Youth academy and dismissal remain future scope.
+
+## Milestone 5 — preview QA and formation fixes (2026-12-06)
+- Vercel protected preview branch was READY at commit ed5e990bda9efa16ebcf7a254ee88060b2b48b0c.
+- Cloud browser test: began a new isolated Arsenal QA career; applied 4-3-3
+  aggressive, played a simulated match, recorded an external 5–2, switched
+  Premier League/League Two tables, bought a player, loaned a second player,
+  checked the 18-player squad and both signed ledger debit entries, refreshed,
+  and resumed the exact same week, tactics, finances, results, and roster.
+- Fixed asymmetric left/right wing mapping for new careers. Natural positions
+  are reserved first; formation cards now show assigned slots, empty slots and
+  out-of-position warnings. Earlier saves retain their existing roles and
+  player identity rather than being silently regenerated.
+- Corrected ledger and calendar week numbering, explicit form label association,
+  and missing-backup feedback. Extended regression tests for these role/slot
+  invariants, legacy save compatibility and schedule integrity.
+- The local headless Chromium binary was unavailable; browser QA was performed
+  on the deployed preview instead. The Node regression exercises three complete
+  seasons, loan returns, data validation and save recovery. Mobile layout has
+  responsive CSS but dedicated mobile-browser QA is not yet recorded.
