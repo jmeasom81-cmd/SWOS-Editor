@@ -1,0 +1,51 @@
+# Touchline Manager — first independent playable release candidate
+
+This separate browser management game follows the Manager Game plan in SWOS
+Mission Control. It does not read, write, distribute, recreate, or require
+the existing football game, its assets, or its proprietary career files.
+It imports the project's researched 2026/27 real-world football dataset from the
+generated audit. Ratings, wages, fees, club finances and simulated results
+are explicitly game models; missing source valuations remain null.
+
+## Milestone 1 — world, calendar and save model (2026-12-06)
+- 92 clubs, 1,472 named players; four English divisions with exact league sizes.
+- 2,036 generated double round-robin fixtures, 46 calendar weeks; top division
+  finishes after 38 games. All clubs play their division each active week.
+- New careers, browser-local save slots, export/import; atomically retained
+  previous save; recover into a separate slot, and reject stale-tab writes.
+- Tests for roster size, fixture uniqueness, goalkeeper availability, corrupted
+  imports, duplicate imports, storage-quota failures and legacy-key preservation.
+
+## Milestone 2 — playable season (2026-12-06)
+- Starting XI, four formations, three tactical styles, fatigue, appearances.
+- Original deterministic score simulator and optional manual external score.
+- Tables, form, fixtures, recent results, board confidence, season history.
+- Automatic three-up/three-down movements; three consecutive full seasons tested.
+- No proprietary match engine implementation or automatic external engine bridge.
+
+## Milestone 3 — transfer and club management (2026-12-06)
+- Summer/winter windows, buying and selling with fee, wages, minimum squad,
+  goalkeeper, maximum roster and affordability guards; contract renewals.
+- Game-model sponsor income, ticket revenue, payroll, board targets and ledger.
+- Full end-to-end season regression plus transfer, finance, and contract cases.
+
+## Release gates
+- Build + all automated checks green.
+- Preview browser smoke test (create career, match, tactics, transfer, save/reload,
+  next season), then user approval of preview before production, as recorded in
+  Mission Control.
+- Existing editor production, research sources, and original career files unchanged.
+
+## Deliberate first-release boundaries
+- League-only, simplified straight promotion instead of playoffs, fixed generated
+  calendar; no cups. Existing research still has unverified squad and valuation
+  fields. Modelled ratings are not scouting grades.
+- Explicit contract renewals; expiration extends at the current wage to avoid
+  deleting players. No automatic external game integration, real DOSBox compatibility
+  certification, loan negotiations, youth academy or board dismissals yet.
+- Current research/editor release pipeline remains separate and installation locked.
+- In-game money is a simulated GBP economy, not a published market value conversion.
+- Browser storage is device-local, so export JSON for durable cross-device backups.
+
+Build with `node scripts/build-production.mjs`; serve `dist/` and open
+`/manager/`. Node-only manager tests: `node scripts/test-manager.mjs` after build.

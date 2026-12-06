@@ -35,6 +35,8 @@ const steps = [
   "scripts/test-development-status.mjs",
   "scripts/build-game-qa.mjs",
   "scripts/test-game-qa.mjs",
+  "scripts/build-manager.mjs",
+  "scripts/test-manager.mjs",
   "scripts/build-web-analytics.mjs",
   "scripts/test-web-analytics.mjs"
 ];

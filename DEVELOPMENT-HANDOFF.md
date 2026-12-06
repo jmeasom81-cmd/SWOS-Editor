@@ -109,3 +109,14 @@ Make a stable browser-based SWOS/SWAS editor and a trustworthy 2026/27 English f
 
 ## Workflow
 Fetch latest HEAD, tree, source audit scripts, and Vercel production deployment. Build an isolated improvement with tests, commit to main, inspect GitHub Actions, then verify deployment SHA/state. Keep notes in the conversation and this handover as needed. The generated dashboard is the canonical numerical status.
+
+## 6 December 2026 — separate Manager Game release candidate
+Mission Control's independent Manager Game route had no implemented game; the
+November editor baseline on main and Vercel passed all 37 steps. A separate
+Touchline Manager browser application is being developed on the
+`manager-first-release` preview branch, with its own original simulation and
+isolated career-save namespace. The app reads the project's generated football
+research snapshot, preserves null source valuations, and does not interact with
+original game files. See `manager/README.md` for milestone logs, test coverage,
+release gates, and explicit first-release limitations. The production editor
+and all original save files remain unchanged.
