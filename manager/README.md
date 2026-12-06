@@ -79,3 +79,22 @@ Build with `node scripts/build-production.mjs`; serve `dist/` and open
   on the deployed preview instead. The Node regression exercises three complete
   seasons, loan returns, data validation and save recovery. Mobile layout has
   responsive CSS but dedicated mobile-browser QA is not yet recorded.
+
+## Milestone 6 — end-to-end season acceptance (2026-12-06)
+- Preview commit 5ab0d914b0b054929e0626551ac8969a1329102c was READY.
+- Reopened the previous preview's QA Tester save after the deployment,
+  preserving its two matches, a permanent signing and a loan.
+- A separate new QA career confirmed 4-3-3 natural formation slots including
+  two wide forwards and one centre forward, with zero positional warnings.
+- Advanced the first test career through all 46 calendar rounds, including
+  the Premier League's eight-week breaks. Browser displayed 38 games completed
+  and a final 16th-place, 44-point finish. Started 2027/28, checked the club
+  balance, board, historical record, 17 permanent squad members and the return
+  of the loaned player. Reloaded and resumed the second season successfully.
+- Final polish records new season grants in the financial ledger and labels
+  rollover news as season end rather than week 47. Grant reconciles to prior
+  season balance in regression tests. No original game data was changed.
+- Release candidate remains on preview branch pending explicit approval of
+  the independent simulation approach and production rollout. Automatic
+  external match engine integration remains unverified and is not required
+  to play the standalone manager.

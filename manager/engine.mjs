@@ -222,7 +222,10 @@ export function nextSeason(s){
   // The first release renews expiring NPC and user contracts automatically at existing wages.
   // This avoids silently deleting any player; explicit renewals remain available.
   for(const p of s.players){p.contract=Math.max(1,p.contract-1);if(p.age!==null){p.age++;p.ability=clamp(p.ability+(p.age<=23&&p.apps>=20?1:p.age>=34?-1:0),30,94)}p.fitness=100;p.apps=0}
-  s.season++;s.round=0;s.results=[];s.lineup=autoLineup(s);s.notice='New season: '+own.division+'. Last season: '+rank.pos+'.';return s;
+  s.season++;s.round=0;s.results=[];
+  const grant=[8e6,2e6,500000,150000][DIVISIONS.indexOf(own.division)];
+  post(s,{type:'Season grant',amount:grant,description:'New season club funding'});
+  s.lineup=autoLineup(s);s.notice='New season: '+own.division+'. Last season: '+rank.pos+'.';return s;
 }
 export function validateCareer(s){
   if(!s||s.schema!==SCHEMA||typeof s.careerId!=='string'||!/^career-[a-z0-9-]+$/.test(s.careerId)||!integer(s.seed,0,4294967295)||!integer(s.season,2026,2200)||!integer(s.round,0,46)||typeof s.managerName!=='string'||s.managerName.length>60||!Array.isArray(s.clubs)||s.clubs.length!==92||!Array.isArray(s.players)||s.players.length!==1472||!Array.isArray(s.results)||!Array.isArray(s.history)||s.history.length>174||!Array.isArray(s.transactions)||s.transactions.length>30000||!integer(s.updatedAt,0,Number.MAX_SAFE_INTEGER)||!FORMATIONS[s.formation]||!STYLES.includes(s.style))throw Error('Unsupported or corrupt career');
@@ -241,7 +244,7 @@ export function validateCareer(s){
   if(expected.length!==actual.length||new Set(actual).size!==actual.length||actual.some(x=>!expectedSet.has(x))||s.results.some(r=>!integer(r.hg,0,30)||!integer(r.ag,0,30)||!['simulated','external'].includes(r.method)))throw Error('Invalid match history');
   if(s.history.some(h=>!h||!integer(h.season,2026,s.season-1)||h.clubId!==s.clubId||!DIVISIONS.includes(h.division)||!integer(h.position,1,24)||!integer(h.points,0,138)||!Array.isArray(h.champions)||h.champions.length!==4||h.champions.some(x=>!validText(x))||!Number.isSafeInteger(h.balance)))throw Error('Invalid career history');
   if(s.history.length!==s.season-2026||new Set(s.history.map(h=>h.season)).size!==s.history.length)throw Error('Missing historical seasons');
-  if(s.transactions.some(t=>!t||!integer(t.season,2026,s.season)||!integer(t.round,0,45)||!['Transfer','Loan','Match week'].includes(t.type)||!validText(t.description)||!Number.isSafeInteger(t.amount)||(['Transfer','Loan'].includes(t.type)&&(!ids.has(t.from)||!ids.has(t.to)||t.from===t.to||t.amount<0))))throw Error('Invalid transaction history');
+  if(s.transactions.some(t=>!t||!integer(t.season,2026,s.season)||!integer(t.round,0,45)||!['Transfer','Loan','Match week','Season grant'].includes(t.type)||!validText(t.description)||!Number.isSafeInteger(t.amount)||(['Transfer','Loan'].includes(t.type)&&(!ids.has(t.from)||!ids.has(t.to)||t.from===t.to||t.amount<0))))throw Error('Invalid transaction history');
   if(!Array.isArray(s.worldNews)||s.worldNews.length>80||s.worldNews.some(n=>!n||!integer(n.season,2026,s.season)||!integer(n.round,0,46)||!validText(n.description)))throw Error('Invalid world news');
   chooseLineup(s,s.lineup);return s;
 }

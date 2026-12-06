@@ -88,7 +88,7 @@ for(let season=0;season<3;season++){
   const beforeDiv=E.DIVISIONS.map(d=>E.table(world,d));
   const clubCount=world.clubs.length;E.nextSeason(world);E.validateCareer(world);
   assert.equal(world.clubs.length,clubCount);assert.equal(world.results.length,0);assert.equal(world.round,0);
-  assert.equal(world.history.length,season+1);assert.deepEqual(E.DIVISIONS.map(d=>world.clubs.filter(c=>c.division===d).length),counts);
+  assert.equal(world.history.length,season+1);assert.equal(world.transactions[0].type,'Season grant');assert.equal(world.transactions[0].amount,world.clubs.find(c=>c.id===world.clubId).balance-world.history[0].balance);assert.deepEqual(E.DIVISIONS.map(d=>world.clubs.filter(c=>c.division===d).length),counts);
   for(let i=0;i<3;i++){for(const rr of beforeDiv[i].slice(-3))assert.equal(world.clubs.find(c=>c.id===rr.id).division,E.DIVISIONS[i+1]);for(const rr of beforeDiv[i+1].slice(0,3))assert.equal(world.clubs.find(c=>c.id===rr.id).division,E.DIVISIONS[i]);}
 }
 assert.equal(world.players.length,1472);assert.equal(JSON.stringify(data),original);
