@@ -108,6 +108,24 @@ for(const e of rosterV.entries){
  else throw Error('Roster V unknown source class '+key);
 }
 if(rosterVSeen.size!==rosterV.summary.newLinks)throw Error('Roster V link count mismatch');
+// Further dated evidence-only batches: preserve base gameplay fields and reject duplicate identities.
+const supplementalRosterPacks=fs.readdirSync('data').filter(n=>/^roster-reconciliation-.*\.json$/.test(n)).sort().map(n=>JSON.parse(fs.readFileSync('data/'+n,'utf8')));
+const supplementalSeen=new Set();
+for(const pack of supplementalRosterPacks){
+ if(pack.season!==baseline.season||pack.entries.length!==pack.summary.newLinks||pack.entries.length+pack.flags.length!==pack.summary.reviewed)throw Error('Invalid supplemental roster pack');
+ for(const e of [...pack.entries,...pack.flags]){
+  const key=e.clubId+'|'+e.player;
+  const p=baseline.clubs.find(c=>c.clubId===e.clubId)?.players.find(p=>p.player===e.player);
+  if(!p||p.shirt!==e.shirt||supplementalSeen.has(key)||!e.sourceUrl?.startsWith('https://'))throw Error('Supplemental roster identity or evidence invalid '+key);
+  supplementalSeen.add(key);
+  if(p.officialPLRosterUrl||p.officialClubSourceUrl||p.matchLineupSourceUrl||p.independentSeasonRosterUrl||p.seasonSquadSourceUrl)throw Error('Supplemental roster would overwrite existing evidence '+key);
+  if(e.kind==='official'){
+   if(!e.sourceDate)throw Error('Official roster missing publication date '+key);
+   Object.assign(p,{officialClubSourceUrl:e.sourceUrl,officialClubShirtNumber:e.shirt,officialClubSourceDate:e.sourceDate,officialClubCheckedAt:pack.checkedAt,officialClubSourceKind:e.classification});
+  }else if(e.kind==='independent')Object.assign(p,{independentSeasonRosterUrl:e.sourceUrl,independentSeasonRosterNumber:e.shirt,independentSeasonRosterCheckedAt:pack.checkedAt,independentSeasonRosterSourceName:e.sourceName,independentSeasonRosterClassification:e.classification});
+  else if(e.kind!=='shirt'&&e.kind!=='membership')throw Error('Unknown supplemental roster class '+key);
+ }
+}
 baseline.clubCount = baseline.clubs.length;
 baseline.playerCount = baseline.clubs.reduce((n, c) => n + c.players.length, 0);
 baseline.generatedAt = new Date().toISOString().slice(0, 10);
@@ -146,6 +164,11 @@ if(batchS.season!==baseline.season||batchS.clubs.length!==2)throw new Error('Nor
 const integrationT=JSON.parse(fs.readFileSync('data/york-crawley-exeter-integration-t-2026-10-20.json','utf8'));
 if(integrationT.season!==baseline.season||integrationT.clubs.length!==3)throw new Error('Integration T season mismatch');
 const integrity = [];
+for(const pack of supplementalRosterPacks)for(const f of pack.flags){
+ const c=baseline.clubs.find(c=>c.clubId===f.clubId);
+ integrity.push([f.kind==='shirt'?'CONFLICTING SHIRT SOURCES':'SQUAD REVIEW',c.division,c.club,f.player,f.note||f.reason,f.sourceUrl]);
+}
+
 for(const f of rosterV.unresolved){const club=baseline.clubs.find(c=>c.clubId===f.clubId);integrity.push(['SQUAD REVIEW','Championship',club.club,f.player,f.reason,f.sourceUrl]);}
 for(const c of rosterU.clubs){for(const f of c.discrepancies)integrity.push(['CONFLICTING SHIRT SOURCES','Championship',c.club,f.player,f.note,'Verify a club-issued 2026/27 squad list; '+f.sourceUrl]);for(const f of c.membership)integrity.push(['CONFIRMED LOAN — REVIEW SWOS SLOT','Championship',c.club,f.player,f.reason,f.sourceUrl]);}
 const clubKeys = new Set();

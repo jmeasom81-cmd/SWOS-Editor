@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-06",
+  "previousComplete": 69,
+  "newComplete": 71,
+  "newlyComplete": 2,
+  "entries": [
+    {
+      "clubId": "barnet",
+      "homeShorts": 2,
+      "homeSocks": 2,
+      "componentSources": {
+        "shorts": "https://barnetfc.com/wp-content/uploads/2026/11/New-programme-template-for-Port-Vale.pdf#page=1",
+        "socks": "https://barnetfc.com/wp-content/uploads/2026/11/New-programme-template-for-Port-Vale.pdf#page=14"
+      },
+      "secondarySourceUrl": "https://barnetfc.com/introducing-our-2026-27-home-and-away-shirts",
+      "sourceClassification": "Official season match programme and original club launch",
+      "note": "The official 21 November 2026 Barnet match programme shows orange-and-black home shirts with black shorts and black socks in dated match photographs. The simple colour representation omits trim and branding."
+    },
+    {
+      "clubId": "luton-town",
+      "homeShorts": 2,
+      "homeSocks": 1,
+      "componentSources": {
+        "shorts": "https://shop.lutontown.co.uk/kit/kit/allkit/1249_2526-home-jun-shorts.html",
+        "socks": "https://shop.lutontown.co.uk/kit/kit/allkit/1254_2526-home-socks.html"
+      },
+      "secondarySourceUrl": "https://www.footballkitarchive.com/luton-town-2026-27-home-kit-498313/",
+      "sourceClassification": "Club shop 25/27 component products, season-specific shirt archive",
+      "note": "The official shop describes its 25/27 home socks as white, completing the documented navy shorts and orange home shirt pairing. Navy is represented by the existing dark palette approximation."
+    }
+  ]
+}
