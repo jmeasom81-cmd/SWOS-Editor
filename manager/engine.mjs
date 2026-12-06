@@ -42,14 +42,14 @@ export function createCareer(data,clubId,managerName='Manager',seed=Date.now()>>
     const base=p.value===null?[66,58,50,44][tier]:[60,53,46,42][tier]+Math.log10(1+p.value)*12;
     const ability=clamp(Math.round(base+(r()-.5)*10),30,94);
     const fee=money(clamp((p.value===null?[3e6,900000,250000,80000][tier]:p.value*850000),20000,100e6));
-    return {id:c.id+':'+i,clubId:c.id,name:p.name,shirt:p.shirt,nationality:p.nationality,role:role(p.position),sourceValue:p.value,sourceLinked:p.sourceLinked,ability,fee,wage:money(Math.max(250,fee*.0014)),contract:2+Math.floor(r()*3),fitness:100,age:p.age??null,apps:0};
+    return {id:c.id+':'+i,clubId:c.id,name:p.name,shirt:p.shirt,nationality:p.nationality,role:role(p.position),sourceValue:p.value,sourceLinked:p.sourceLinked,ability,fee,wage:money(Math.max(250,fee*.0014)),contract:2+Math.floor(r()*3),loanFrom:null,loanEnd:null,fitness:100,age:p.age??null,apps:0};
   }));
   // Model revenue from each club's starting wage obligations, with league-specific headroom.
   for(const c of clubs){
     const payroll=players.filter(p=>p.clubId===c.id).reduce((n,p)=>n+p.wage,0);
     c.sponsor=Math.max(c.sponsor,money(payroll*.68));
   }
-  const state={schema:SCHEMA,careerId:'career-'+seed.toString(36)+'-'+hash(clubId+managerName).toString(36),seed,managerName:String(managerName).trim().slice(0,60)||'Manager',clubId,season:2026,round:0,clubs,players,results:[],history:[],transactions:[],formation:'4-4-2',style:'Balanced',lineup:[],notice:'Welcome to your new club.',updatedAt:Date.now()};
+  const state={schema:SCHEMA,careerId:'career-'+seed.toString(36)+'-'+hash(clubId+managerName).toString(36),seed,managerName:String(managerName).trim().slice(0,60)||'Manager',clubId,season:2026,round:0,clubs,players,results:[],history:[],transactions:[],formation:'4-4-2',style:'Balanced',lineup:[],notice:'Welcome to your new club.',worldNews:[],updatedAt:Date.now()};
   state.lineup=autoLineup(state); validateCareer(state);return state;
 }
 export function autoLineup(s,id=s.clubId,formation=s.formation){
@@ -87,29 +87,62 @@ export function table(s,division){
 export function nextFixture(s){return fixturesFor(s.clubs)[s.round]?.find(f=>f.home===s.clubId||f.away===s.clubId)??null}
 export function transferWindow(s){return s.round<6||s.round>=21&&s.round<26}
 export function wageBill(s,id=s.clubId){return squad(s,id).reduce((n,p)=>n+p.wage,0)}
+const ownedCount=(s,id)=>s.players.filter(p=>(p.loanFrom??p.clubId)===id).length;
+const permanentSquad=(s,id)=>squad(s,id).filter(p=>!p.loanFrom);
 export function transferQuote(s,playerId,toClubId=s.clubId){
   const p=playerOf(s,playerId),to=clubOf(s,toClubId);
-  if(!p||!to||p.clubId===toClubId)throw Error('Invalid transfer');
+  if(!p||!to||p.clubId===toClubId||p.loanFrom)throw Error('Invalid transfer or player already on loan');
   return {fee:money(p.fee*(p.contract===1?.75:1.05)),wage:money(p.wage*1.12),years:3};
 }
 function post(s,t){s.transactions.unshift({season:s.season,round:s.round,...t});}
-export function transfer(s,playerId,toClubId=s.clubId){
-  if(!transferWindow(s))throw Error('Transfer window is closed');
-  const p=playerOf(s,playerId);if(!p)throw Error('Unknown player');
-  if(p.clubId!==s.clubId&&toClubId!==s.clubId)throw Error('Only your club can negotiate a transfer');
-  const from=clubOf(s,p.clubId),to=clubOf(s,toClubId),q=transferQuote(s,playerId,toClubId);
-  if(squad(s,from.id).length<=13)throw Error('Seller needs at least 13 players');
-  if(p.role==='GK'&&squad(s,from.id).filter(x=>x.role==='GK').length<2)throw Error('Seller needs at least one goalkeeper');
-  if(squad(s,to.id).length>=25)throw Error('Buyer squad is full (25)');
+function feasible(s,p,from,to,q){
+  if(permanentSquad(s,from.id).length<=13)throw Error('Seller needs at least 13 permanent players');
+  if(p.role==='GK'&&permanentSquad(s,from.id).filter(x=>x.role==='GK').length<2)throw Error('Seller needs at least one permanent goalkeeper');
+  if(squad(s,to.id).length>=25||ownedCount(s,to.id)>=25)throw Error('Buyer squad is full (25, including returning loans)');
   if(to.balance<q.fee||to.balance-q.fee<q.wage*4)throw Error('Buyer cannot afford fee and wage reserve');
   if(wageBill(s,to.id)+q.wage>to.sponsor*4)throw Error('Wage budget exceeded');
-  const old=p.clubId;from.balance+=q.fee;to.balance-=q.fee;p.clubId=to.id;p.wage=q.wage;p.contract=q.years;
-  post(s,{type:'Transfer',player:p.name,from:old,to:to.id,amount:q.fee,description:p.name+' transferred'});
-  s.lineup=autoLineup(s);s.notice=p.name+' joined '+to.name;return s;
+}
+function news(s,description){
+  s.worldNews.unshift({season:s.season,round:s.round,description});
+  if(s.worldNews.length>80)s.worldNews.length=80;
+}
+function deal(s,playerId,toClubId,kind,controlled){
+  if(!transferWindow(s))throw Error('Transfer window is closed');
+  const p=playerOf(s,playerId);if(!p)throw Error('Unknown player');
+  if(p.loanFrom)throw Error('Player is already on loan');
+  if(controlled&&p.clubId!==s.clubId&&toClubId!==s.clubId)throw Error('Only your club can negotiate a transfer');
+  const from=clubOf(s,p.clubId),to=clubOf(s,toClubId);
+  const q=kind==='Loan'?loanQuote(s,playerId,toClubId):transferQuote(s,playerId,toClubId);
+  feasible(s,p,from,to,q);
+  from.balance+=q.fee;to.balance-=q.fee;p.clubId=to.id;
+  if(kind==='Loan'){p.loanFrom=from.id;p.loanEnd=s.season}
+  else{p.wage=q.wage;p.contract=q.years}
+  const desc=p.name+(kind==='Loan'?' loaned to ':' joined ')+to.name+' from '+from.name;
+  news(s,desc);
+  if(controlled){post(s,{type:kind,player:p.name,from:from.id,to:to.id,amount:q.fee,description:desc});s.lineup=autoLineup(s);s.notice=desc}
+  return s;
+}
+export function transfer(s,playerId,toClubId=s.clubId){return deal(s,playerId,toClubId,'Transfer',true)}
+export function loanQuote(s,playerId,toClubId=s.clubId){
+  const p=playerOf(s,playerId),q=transferQuote(s,playerId,toClubId);
+  return {...q,fee:money(q.fee*.10),wage:p.wage,until:s.season};
+}
+export function loan(s,playerId,toClubId=s.clubId){return deal(s,playerId,toClubId,'Loan',true)}
+function aiDeals(s){
+  if(s.round!==2&&s.round!==23)return;
+  const r=random(hash('ai|'+s.seed+'|'+s.season+'|'+s.round));
+  const clubs=s.clubs.filter(c=>c.id!==s.clubId);
+  for(let i=0;i<12;i++){
+    const a=clubs[Math.floor(r()*clubs.length)],b=clubs[Math.floor(r()*clubs.length)];
+    if(a.id===b.id||a.division!==b.division)continue;
+    const p=permanentSquad(s,a.id).filter(p=>p.role!=='GK').sort((a,b)=>a.fee-b.fee)[0];
+    if(!p)continue;
+    try{deal(s,p.id,b.id,r()<.4?'Loan':'Transfer',false)}catch{ /* rejected simulated negotiations do not change state */ }
+  }
 }
 export function renew(s,id,years=3){
   if(!integer(years,1,4))throw Error('Contract length must be 1–4 years');
-  const p=playerOf(s,id),c=clubOf(s,s.clubId);if(!p||p.clubId!==s.clubId)throw Error('Player is not yours');
+  const p=playerOf(s,id),c=clubOf(s,s.clubId);if(!p||p.clubId!==s.clubId||p.loanFrom)throw Error('Player is not yours to renew');
   const wage=money(p.wage*1.08);
   if(wageBill(s)-p.wage+wage>c.sponsor*4)throw Error('Wage budget exceeded');
   if(c.balance<wage*4)throw Error('Insufficient wage reserve');
@@ -158,6 +191,7 @@ export function advance(s,external=null){
       s.notice=clubOf(s,rr.home).name+' '+rr.hg+'–'+rr.ag+' '+clubOf(s,rr.away).name;
     }
   }
+  aiDeals(s);
   s.round++;if(!my)s.notice='League break — the other divisions have played.';
   return s;
 }
@@ -180,25 +214,35 @@ export function nextSeason(s){
     c.balance+=[8e6,2e6,500000,150000][tier];
     c.openingBalance=c.balance;
   }
+  // Return seasonal loans before allocating the new season's lineups.
+  for(const p of s.players.filter(p=>p.loanFrom)){
+    const old=p.clubId;
+    p.clubId=p.loanFrom;p.loanFrom=null;p.loanEnd=null;
+    news(s,p.name+' returned from loan at '+clubOf(s,old).name);
+  }
   // The first release renews expiring NPC and user contracts automatically at existing wages.
   // This avoids silently deleting any player; explicit renewals remain available.
-  for(const p of s.players){p.contract=Math.max(1,p.contract-1);if(p.age!==null)p.age++;p.fitness=100;p.apps=0}
+  for(const p of s.players){p.contract=Math.max(1,p.contract-1);if(p.age!==null){p.age++;p.ability=clamp(p.ability+(p.age<=23&&p.apps>=20?1:p.age>=34?-1:0),30,94)}p.fitness=100;p.apps=0}
   s.season++;s.round=0;s.results=[];s.lineup=autoLineup(s);s.notice='New season: '+own.division+'. Last season: '+rank.pos+'.';return s;
 }
 export function validateCareer(s){
   if(!s||s.schema!==SCHEMA||typeof s.careerId!=='string'||!/^career-[a-z0-9-]+$/.test(s.careerId)||!integer(s.seed,0,4294967295)||!integer(s.season,2026,2200)||!integer(s.round,0,46)||typeof s.managerName!=='string'||s.managerName.length>60||!Array.isArray(s.clubs)||s.clubs.length!==92||!Array.isArray(s.players)||s.players.length!==1472||!Array.isArray(s.results)||!Array.isArray(s.history)||s.history.length>174||!Array.isArray(s.transactions)||s.transactions.length>30000||!integer(s.updatedAt,0,Number.MAX_SAFE_INTEGER)||!FORMATIONS[s.formation]||!STYLES.includes(s.style))throw Error('Unsupported or corrupt career');
+  // Migration for initial candidate snapshots: new fields are additive.
+  if(s.worldNews===undefined)s.worldNews=[];
+  for(const p of s.players){if(p.loanFrom===undefined)p.loanFrom=null;if(p.loanEnd===undefined)p.loanEnd=null;}
   const ids=new Set(s.clubs.map(c=>c.id)),players=new Set(s.players.map(p=>p.id));
   if(ids.size!==92||players.size!==1472||!ids.has(s.clubId))throw Error('Duplicate or missing identities');
   const validText=x=>typeof x==='string'&&x.length>0&&x.length<=150;
   if(s.clubs.some(c=>!validText(c.id)||!validText(c.name)||!DIVISIONS.includes(c.division)||!Number.isSafeInteger(c.balance)||!Number.isSafeInteger(c.openingBalance)||!integer(c.sponsor,1,1e8)||!integer(c.board,0,100)||!integer(c.target,1,24)))throw Error('Invalid club state');
-  if(s.players.some(p=>!validText(p.id)||!validText(p.name)||!ids.has(p.clubId)||!ROLES.includes(p.role)||!integer(p.ability,1,100)||!integer(p.fitness,0,100)||!integer(p.fee,0,1e9)||!integer(p.wage,0,1e7)||!integer(p.contract,1,4)||!integer(p.apps,0,46)||!(p.age===null||integer(p.age,0,250))||typeof p.sourceLinked!=='boolean'||!(p.sourceValue===null||typeof p.sourceValue==='number'&&Number.isFinite(p.sourceValue)&&p.sourceValue>=0)))throw Error('Invalid player state');
-  if(s.clubs.some(c=>squad(s,c.id).length<13||squad(s,c.id).length>25||!squad(s,c.id).some(p=>p.role==='GK')))throw Error('Invalid squad size or goalkeeper');
+  if(s.players.some(p=>!validText(p.id)||!validText(p.name)||!ids.has(p.clubId)||!ROLES.includes(p.role)||!(p.loanFrom===null&&p.loanEnd===null||ids.has(p.loanFrom)&&p.loanFrom!==p.clubId&&p.loanEnd===s.season)||!integer(p.ability,1,100)||!integer(p.fitness,0,100)||!integer(p.fee,0,1e9)||!integer(p.wage,0,1e7)||!integer(p.contract,1,4)||!integer(p.apps,0,46)||!(p.age===null||integer(p.age,0,250))||typeof p.sourceLinked!=='boolean'||!(p.sourceValue===null||typeof p.sourceValue==='number'&&Number.isFinite(p.sourceValue)&&p.sourceValue>=0)))throw Error('Invalid player state');
+  if(s.clubs.some(c=>permanentSquad(s,c.id).length<13||squad(s,c.id).length>25||ownedCount(s,c.id)>25||!permanentSquad(s,c.id).some(p=>p.role==='GK')))throw Error('Invalid squad size or goalkeeper');
   const expected=fixturesFor(s.clubs).slice(0,s.round).flatMap((r,i)=>r.map(f=>i+'|'+f.home+'|'+f.away+'|'+f.division));
   const expectedSet=new Set(expected);
   const actual=s.results.map(r=>r.round+'|'+r.home+'|'+r.away+'|'+r.division);
   if(expected.length!==actual.length||new Set(actual).size!==actual.length||actual.some(x=>!expectedSet.has(x))||s.results.some(r=>!integer(r.hg,0,30)||!integer(r.ag,0,30)||!['simulated','external'].includes(r.method)))throw Error('Invalid match history');
   if(s.history.some(h=>!h||!integer(h.season,2026,s.season-1)||h.clubId!==s.clubId||!DIVISIONS.includes(h.division)||!integer(h.position,1,24)||!integer(h.points,0,138)||!Array.isArray(h.champions)||h.champions.length!==4||h.champions.some(x=>!validText(x))||!Number.isSafeInteger(h.balance)))throw Error('Invalid career history');
   if(s.history.length!==s.season-2026||new Set(s.history.map(h=>h.season)).size!==s.history.length)throw Error('Missing historical seasons');
-  if(s.transactions.some(t=>!t||!integer(t.season,2026,s.season)||!integer(t.round,0,45)||!['Transfer','Match week'].includes(t.type)||!validText(t.description)||!Number.isSafeInteger(t.amount)||(t.type==='Transfer'&&(!ids.has(t.from)||!ids.has(t.to)||t.from===t.to||t.amount<0))))throw Error('Invalid transaction history');
+  if(s.transactions.some(t=>!t||!integer(t.season,2026,s.season)||!integer(t.round,0,45)||!['Transfer','Loan','Match week'].includes(t.type)||!validText(t.description)||!Number.isSafeInteger(t.amount)||(['Transfer','Loan'].includes(t.type)&&(!ids.has(t.from)||!ids.has(t.to)||t.from===t.to||t.amount<0))))throw Error('Invalid transaction history');
+  if(!Array.isArray(s.worldNews)||s.worldNews.length>80||s.worldNews.some(n=>!n||!integer(n.season,2026,s.season)||!integer(n.round,0,46)||!validText(n.description)))throw Error('Invalid world news');
   chooseLineup(s,s.lineup);return s;
 }

@@ -42,10 +42,21 @@ are explicitly game models; missing source valuations remain null.
   fields. Modelled ratings are not scouting grades.
 - Explicit contract renewals; expiration extends at the current wage to avoid
   deleting players. No automatic external game integration, real DOSBox compatibility
-  certification, loan negotiations, youth academy or board dismissals yet.
+  certification, youth academy or board dismissals yet. Seasonal loans use instant simulated agreements.
 - Current research/editor release pipeline remains separate and installation locked.
 - In-game money is a simulated GBP economy, not a published market value conversion.
 - Browser storage is device-local, so export JSON for durable cross-device backups.
 
 Build with `node scripts/build-production.mjs`; serve `dist/` and open
 `/manager/`. Node-only manager tests: `node scripts/test-manager.mjs` after build.
+
+## Milestone 4 — living world and seasonal loans (2026-12-06)
+- Seasonal incoming/outgoing loans; ownership and wages retained, fee booked,
+  loaned players cannot be sold/renewed, return automatically at season rollover.
+- Minimum permanent squad and goalkeeper safeguards; roster limits account for
+  returning loans. Rejected deals leave the state unchanged.
+- Seeded AI club-to-club transfers and loans during each window; world news feed,
+  modest age/appearance-based player development between seasons.
+- Additive migration accepts initial candidate saves without loan/news fields.
+- Loan return, ownership, fees and determinism validated; no new data or
+  legacy editor modification. Youth academy and dismissal remain future scope.

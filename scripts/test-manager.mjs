@@ -34,6 +34,26 @@ E.transfer(testTransfer,signing.id,seller);assert.equal(signing.clubId,seller);a
 assert.throws(()=>E.transfer(testTransfer,signing.id,seller),/Only your club/);
 testTransfer.round=7;assert.throws(()=>E.transfer(testTransfer,signing.id),/closed/);
 testTransfer.round=21;assert(E.transferWindow(testTransfer));testTransfer.round=26;assert(!E.transferWindow(testTransfer));
+// Additive migration preserves old saved states; loans lock ownership and return.
+const oldCandidate=structuredClone(s);delete oldCandidate.worldNews;for(const p of oldCandidate.players){delete p.loanFrom;delete p.loanEnd}
+E.validateCareer(oldCandidate);assert.deepEqual(oldCandidate.worldNews,[]);assert(oldCandidate.players.every(p=>p.loanFrom===null));
+const borrowing=structuredClone(s);
+const loaned=borrowing.players.find(p=>p.id===signing.id);const origin=loaned.clubId,originalWage=loaned.wage,originalContract=loaned.contract;
+const loanFee=E.loanQuote(borrowing,loaned.id).fee;
+const wallet=borrowing.clubs.find(c=>c.id===borrowing.clubId).balance;
+E.loan(borrowing,loaned.id);assert.equal(loaned.loanFrom,origin);assert.equal(loaned.clubId,borrowing.clubId);assert.equal(loaned.wage,originalWage);
+assert.equal(borrowing.clubs.find(c=>c.id===borrowing.clubId).balance,wallet-loanFee);
+assert.throws(()=>E.transfer(borrowing,loaned.id,origin),/already on loan/);
+assert.throws(()=>E.renew(borrowing,loaned.id),/not yours/);
+E.validateCareer(borrowing);
+const borrowedCopy=structuredClone(borrowing);
+for(let i=0;i<46;i++){E.advance(borrowing);E.advance(borrowedCopy)}
+assert.deepEqual(borrowing.results,borrowedCopy.results);
+assert.deepEqual(borrowing.worldNews,borrowedCopy.worldNews);
+assert(borrowing.worldNews.some(n=>n.description.includes('joined')||n.description.includes('loaned')));
+E.nextSeason(borrowing);E.validateCareer(borrowing);
+assert.equal(loaned.clubId,origin);assert.equal(loaned.loanFrom,null);assert.equal(loaned.contract,Math.max(1,originalContract-1));
+assert(borrowing.players.every(p=>p.loanFrom===null));
 const poor=structuredClone(s);poor.clubs.find(c=>c.id===poor.clubId).balance=0;assert.throws(()=>E.transfer(poor,signing.id),/afford/);
 assert.throws(()=>E.advance(s,{hg:-1,ag:2}),/valid score/);assert.equal(s.round,0);
 const same=structuredClone(s);E.advance(s);E.advance(same);assert.deepEqual(s.results,same.results);
@@ -67,4 +87,4 @@ for(let season=0;season<3;season++){
 assert.equal(world.players.length,1472);assert.equal(JSON.stringify(data),original);
 const html=fs.readFileSync('dist/manager/index.html','utf8');
 assert(html.includes('Touchline Manager'));assert(html.includes('./app.mjs'));assert(!html.includes('installSeasonUpdate'));
-console.log('Touchline Manager: 92 clubs, 1,472 players, 2,036 fixtures/season; lineup and tactics, deterministic simulation, external result, transfers/renewals/finance, three full seasons, promotion/relegation, protected saves, stale-tab and quota errors verified.');
+console.log('Touchline Manager: 92 clubs, 1,472 players, 2,036 fixtures/season; lineup and tactics, deterministic simulation, external result, transfers/renewals/finance, three full seasons, promotion/relegation, loan returns, AI deals, migrated saves, protected saves, stale-tab and quota errors verified.');
