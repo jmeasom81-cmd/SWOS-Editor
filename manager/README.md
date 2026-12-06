@@ -29,7 +29,10 @@ are explicitly game models; missing source valuations remain null.
 - Game-model sponsor income, ticket revenue, payroll, board targets and ledger.
 - Full end-to-end season regression plus transfer, finance, and contract cases.
 
-## Release gates
+## Release gates (updated following user's decision, 2026-12-06)
+- **Mandatory:** a verified automatic handoff into the user's actual external SWOS
+  match engine and automatic result return using a disposable installation copy.
+  The hosted fallback simulator and manual scores do not satisfy this gate.
 - Build + all automated checks green.
 - Preview browser smoke test (create career, match, tactics, transfer, save/reload,
   next season), then user approval of preview before production, as recorded in
@@ -41,8 +44,9 @@ are explicitly game models; missing source valuations remain null.
   calendar; no cups. Existing research still has unverified squad and valuation
   fields. Modelled ratings are not scouting grades.
 - Explicit contract renewals; expiration extends at the current wage to avoid
-  deleting players. No automatic external game integration, real DOSBox compatibility
-  certification, youth academy or board dismissals yet. Seasonal loans use instant simulated agreements.
+  deleting players. Real SWOS/DOSBox compatibility remains a mandatory unresolved
+  gate; youth academy and board dismissals remain outside the first-release scope.
+  Seasonal loans use instant simulated agreements.
 - Current research/editor release pipeline remains separate and installation locked.
 - In-game money is a simulated GBP economy, not a published market value conversion.
 - Browser storage is device-local, so export JSON for durable cross-device backups.
@@ -94,10 +98,9 @@ Build with `node scripts/build-production.mjs`; serve `dist/` and open
 - Final polish records new season grants in the financial ledger and labels
   rollover news as season end rather than week 47. Grant reconciles to prior
   season balance in regression tests. No original game data was changed.
-- Release candidate remains on preview branch pending explicit approval of
-  the independent simulation approach and production rollout. Automatic
-  external match engine integration remains unverified and is not required
-  to play the standalone manager.
+- At that milestone the independent fallback remained playable, but release
+  approval was pending. The subsequent user decision makes real automatic
+  external integration mandatory for release; see Milestone 8.
 
 ## Milestone 7 — concurrent research synchronization (2026-12-06)
 - Main advanced independently to 78fff0205a3fe25f886b61f1b1c407d537c145ae
@@ -107,3 +110,28 @@ Build with `node scripts/build-production.mjs`; serve `dist/` and open
   existing career saves retain their own world state and player identities.
 - The manager's valuation and evidence-count checks now derive from the actual
   audit rather than hard-coding a particular research-gap count.
+
+## Milestone 8 — automatic external match handoff (2026-12-06)
+- User retained automatic external match-engine integration as a release gate.
+- Versioned request includes current fixture, save revision, home and away
+  XI (positions, assignments, ratings and fitness), formations and tactical styles.
+  Validated results must echo career, fixture, request, season and round.
+- Local loopback companion launches only a locally configured, trusted adapter
+  executable with fixed arguments, exchanges JSON via stdin/stdout, isolates
+  working-directory output, bounds payloads and execution time, and refuses
+  cross-origin, unconfigured, invalid, conflicting and concurrent requests.
+  It provides in-process cached successful retries. No browser-provided command.
+- The application uses a distinct automatic result label with adapter identity,
+  locks controls while running and commits exactly one week only after validation
+  and a successful atomic save. Manual and simulated results remain available
+  as labelled development fallbacks, not release acceptance.
+- No proprietary SWOS files copied, touched or distributed. Existing manager
+  backups and legacy editor keys are preserved. Test-only subprocess adapter
+  validated all 92 club requests, HTTP handshake, score import, retries, failures,
+  timeout, stale result, safe persistence and recovery.
+- Actual SWOS/DOSBox version, adapter or supported result export is not available
+  here. The test adapter is not a SWOS engine. The live external gate is **open**;
+  no production release authorized.
+
+See [external engine companion instructions](bridge/README.md) for the
+protocol and safe real-engine acceptance checklist.

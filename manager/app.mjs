@@ -1,10 +1,46 @@
 import * as E from './engine.mjs';
 import * as S from './save.mjs';
+import * as X from './external.mjs';
 const root=document.querySelector('#app');
 const fmt=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n>=1e6?'£'+(n/1e6).toFixed(2)+'m':fmt(n);
 let data, state=null, page='Overview', error='', filter='', searchDivision='', draft=[], tableDivision='', marketRole='', sellClub='';
+let connection=null, engineBusy=false, engineChecking=false, engineNote='';
+const localCompanion=location.protocol==='http:'&&location.hostname==='127.0.0.1';
+async function checkEngine(){
+ if(engineBusy||engineChecking)return;
+ engineChecking=true;render();
+ try{
+  if(!localCompanion)throw Error('Automatic external matches require the local companion. This hosted preview cannot launch your engine.');
+  const r=await fetch('./api/engine/status',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+  if(!r.ok)throw Error('Local companion not available');
+  const status=await r.json();
+  if(status.protocol!==X.PROTOCOL||typeof status.token!=='string'||!Number.isSafeInteger(status.timeout)||status.timeout<100||status.timeout>600000)throw Error('Unsupported companion protocol');
+  connection=status.connected&&X.validEngine(status.engine)?status:null;
+  engineNote=connection?'Adapter configured: '+connection.engine+'. Actual compatibility depends on the adapter.':'No adapter configured in the local companion.';
+ }catch(e){connection=null;engineNote=e.message}
+ finally{engineChecking=false;render()}
+}
+async function playExternal(){
+ if(engineBusy||!connection)return;
+ engineBusy=true;error='';engineNote='Waiting for the external adapter. Your career has not advanced.';render();
+ try{
+  const request=X.matchRequest(state),copy=structuredClone(state);
+  const response=await fetch('./api/engine/match',{method:'POST',headers:{'Content-Type':'application/json','X-Match-Token':connection.token},body:JSON.stringify(request),signal:AbortSignal.timeout(connection.timeout+15000)});
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error||'External match failed');
+  if(result.engine!==connection.engine)throw Error('External adapter identity changed');
+  X.applyExternalResult(copy,request,result);
+  state=S.saveCareer(localStorage,copy);draft=[...state.lineup];
+  engineNote='External result recorded automatically from '+result.engine+'.';
+ }catch(e){error=e.message+' — career not advanced by this request.';engineNote='You can retry the same fixture or check the connection.'}
+ finally{engineBusy=false;render()}
+}
+function enginePanel(){
+ const note=engineNote||(localCompanion?'Check the local companion to connect your configured adapter.':'Hosted preview: automatic matches require a local companion and compatible adapter.');
+ return '<section class="engine-panel"><h3>External match engine</h3><p role="status">'+esc(note)+'</p><div class="row">'+button(engineBusy?'External match running…':'Play via external engine','engineplay','class="primary"',!connection||engineBusy||engineChecking)+button(engineChecking?'Checking…':'Check connection','enginecheck','',engineBusy||engineChecking)+'</div><small>Automatic integration is required before the first release. The internal simulator and manual entry are development fallbacks only.</small></section>';
+}
 const club=id=>state.clubs.find(c=>c.id===id);
 const own=()=>club(state.clubId);
 const player=id=>state.players.find(p=>p.id===id);
@@ -16,7 +52,7 @@ function commit(fn){try{const copy=structuredClone(state);fn(copy);state=S.saveC
 function download(name,json){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function home(){
   let list=[];try{list=S.listCareers(localStorage)}catch(e){error='Local save storage is unavailable. '+e.message}
-  return '<div class="hero"><div class="eyebrow">Start your story</div><h1>Every decision counts.</h1><p>Pick a club. Build a squad. Take charge of 92 clubs across four English divisions in your own evolving career.</p><p>Real-world starting roster research; fictional ratings, financial rules and match results. Unknown researched values remain unknown.</p></div><div class="split"><section class="card"><h2>New career</h2><form id="newcareer"><label for="managerName">Manager name<input id="managerName" name="manager" maxlength="60" placeholder="Your name" required></label><label for="clubSelect" style="margin-top:12px">Club<select id="clubSelect" name="club" required><option value="">Choose your club</option>'+E.DIVISIONS.map(d=>'<optgroup label="'+esc(d)+'">'+data.clubs.filter(c=>c.division===d).map(c=>opt(c.id,c.name)).join('')+'</optgroup>').join('')+'</select></label><br><button class="primary" type="submit">Begin career</button></form></section><section class="card"><h2>Saved careers</h2><p>Saved on this browser. Export a JSON backup to move devices.</p><div class="careerlist">'+(list.length?list.map(s=>'<div class="careeritem"><div><b>'+esc(s.clubs.find(c=>c.id===s.clubId).name)+'</b><br><small>'+esc(s.managerName)+' · '+s.season+'/'+String(s.season+1).slice(-2)+' · Week '+s.round+'</small></div><div class="row">'+button('Resume','load','data-id="'+esc(s.careerId)+'" class="primary small"')+button('Recover previous','recover','data-id="'+esc(s.careerId)+'" class="small"')+'</div></div>').join(''):'<p>No careers saved yet.</p>')+'</div><label class="file" style="margin-top:14px">Import backup <input type="file" id="import" accept=".json,application/json"></label></section></div><section class="card"><h2>What is included?</h2><p>Club selection, league calendar, starting XI, tactical styles, original match simulation, external score entry, promotion and relegation, transfer windows, loans, contracts, finances and career history. League fixtures are generated, not real-world schedules. No external engine or old career files are required.</p></section>';
+  return '<div class="hero"><div class="eyebrow">Start your story</div><h1>Every decision counts.</h1><p>Pick a club. Build a squad. Take charge of 92 clubs across four English divisions in your own evolving career.</p><p>Real-world starting roster research; fictional ratings, financial rules and match results. Unknown researched values remain unknown.</p></div><div class="split"><section class="card"><h2>New career</h2><form id="newcareer"><label for="managerName">Manager name<input id="managerName" name="manager" maxlength="60" placeholder="Your name" required></label><label for="clubSelect" style="margin-top:12px">Club<select id="clubSelect" name="club" required><option value="">Choose your club</option>'+E.DIVISIONS.map(d=>'<optgroup label="'+esc(d)+'">'+data.clubs.filter(c=>c.division===d).map(c=>opt(c.id,c.name)).join('')+'</optgroup>').join('')+'</select></label><br><button class="primary" type="submit">Begin career</button></form></section><section class="card"><h2>Saved careers</h2><p>Saved on this browser. Export a JSON backup to move devices.</p><div class="careerlist">'+(list.length?list.map(s=>'<div class="careeritem"><div><b>'+esc(s.clubs.find(c=>c.id===s.clubId).name)+'</b><br><small>'+esc(s.managerName)+' · '+s.season+'/'+String(s.season+1).slice(-2)+' · Week '+s.round+'</small></div><div class="row">'+button('Resume','load','data-id="'+esc(s.careerId)+'" class="primary small"')+button('Recover previous','recover','data-id="'+esc(s.careerId)+'" class="small"')+'</div></div>').join(''):'<p>No careers saved yet.</p>')+'</div><label class="file" style="margin-top:14px">Import backup <input type="file" id="import" accept=".json,application/json"></label></section></div><section class="card"><h2>What is included?</h2><p>Club selection, league calendar, starting XI, tactical styles, original match simulation, external match adapter support and manual score entry, promotion and relegation, transfer windows, loans, contracts, finances and career history. League fixtures are generated, not real-world schedules. Automatic external integration remains a release requirement; no legacy career files are accessed.</p></section>';
 }
 function top(){
  const c=own(),row=E.table(state,c.division).find(r=>r.id===c.id);
@@ -24,8 +60,8 @@ function top(){
 }
 function overview(){
  const f=E.nextFixture(state),last=state.results.filter(r=>r.home===state.clubId||r.away===state.clubId).slice(-5).reverse(),complete=state.round===46;
- const match=complete?'<div class="eyebrow">Season complete</div><h2>Ready for the next chapter?</h2><p>Final tables determine promotions and relegations. Your career, players and finances carry forward.</p>'+button('Start next season','season','class="primary"'):f?'<div class="eyebrow">Next fixture · '+(state.round+1)+'</div><h2>'+esc(club(f.home).name)+' v '+esc(club(f.away).name)+'</h2><p>'+esc(state.formation)+' · '+esc(state.style)+' · '+state.lineup.length+' selected</p><div class="row">'+button('Play match','advance','class="primary"')+button('Set up squad','nav','data-page="Squad"')+'</div><details><summary>Enter a result played elsewhere</summary><form id="external" class="row" style="margin-top:10px"><label>Home goals<input name="hg" type="number" min="0" max="30" value="0" required></label><label>Away goals<input name="ag" type="number" min="0" max="30" value="0" required></label><button type="submit">Record result & advance</button></form><small>Manual result only. No external game connection is claimed.</small></details>':'<div class="eyebrow">Calendar break</div><h2>No league fixture this week</h2><p>Other divisions continue playing. Your squad recovers fitness.</p>'+button('Advance week','advance','class="primary"');
- return '<section class="hero">'+match+'</section><div class="split"><section class="card"><h2>Recent results</h2>'+(last.length?last.map(r=>'<div class="score"><span>'+esc(club(r.home).name)+'</span><span class="number">'+r.hg+'–'+r.ag+'</span><span>'+esc(club(r.away).name)+'</span></div><small>Week '+(r.round+1)+' · '+esc(r.method)+'</small>').join(''):'<p>No matches played. Begin your season!</p>')+'</section><section class="card"><h2>Manager briefing</h2><p>'+esc(state.notice)+'</p><p>Transfer window: <b class="'+(E.transferWindow(state)?'good':'warn')+'">'+(E.transferWindow(state)?'OPEN':'CLOSED')+'</b></p><p>Squad size: '+E.squad(state).length+' · Weekly wages: '+money(E.wageBill(state))+'</p><p>Contract expiries at season end automatically extend at existing wage in this version.</p><p>League format: home and away; three promoted/relegated automatically; no playoffs or cups in this first release.</p></section></div><section class="card"><h2>Football world news</h2>'+((state.worldNews?.length)?state.worldNews.slice(0,8).map(n=>'<p><small>'+n.season+' · '+(n.round===46?'Season end':'Week '+(n.round+1))+'</small><br>'+esc(n.description)+'</p>').join(''):'<p>Other clubs are preparing for the season. Transfer activity appears here.</p>')+'</section>';
+ const match=complete?'<div class="eyebrow">Season complete</div><h2>Ready for the next chapter?</h2><p>Final tables determine promotions and relegations. Your career, players and finances carry forward.</p>'+button('Start next season','season','class="primary"'):f?'<div class="eyebrow">Next fixture · '+(state.round+1)+'</div><h2>'+esc(club(f.home).name)+' v '+esc(club(f.away).name)+'</h2><p>'+esc(state.formation)+' · '+esc(state.style)+' · '+state.lineup.length+' selected</p><div class="row">'+button('Simulate match (fallback)','advance','',engineBusy)+button('Set up squad','nav','data-page="Squad"')+'</div>'+enginePanel()+'<details><summary>Enter a result played elsewhere</summary><form id="external" class="row" style="margin-top:10px"><label>Home goals<input name="hg" type="number" min="0" max="30" value="0" required></label><label>Away goals<input name="ag" type="number" min="0" max="30" value="0" required></label><button type="submit">Record result & advance</button></form><small>Manual result only. No external game connection is claimed.</small></details>':'<div class="eyebrow">Calendar break</div><h2>No league fixture this week</h2><p>Other divisions continue playing. Your squad recovers fitness.</p>'+button('Advance week','advance','class="primary"');
+ return '<section class="hero">'+match+'</section><div class="split"><section class="card"><h2>Recent results</h2>'+(last.length?last.map(r=>'<div class="score"><span>'+esc(club(r.home).name)+'</span><span class="number">'+r.hg+'–'+r.ag+'</span><span>'+esc(club(r.away).name)+'</span></div><small>Week '+(r.round+1)+' · '+esc(r.method)+(r.engine?' · '+esc(r.engine):'')+'</small>').join(''):'<p>No matches played. Begin your season!</p>')+'</section><section class="card"><h2>Manager briefing</h2><p>'+esc(state.notice)+'</p><p>Transfer window: <b class="'+(E.transferWindow(state)?'good':'warn')+'">'+(E.transferWindow(state)?'OPEN':'CLOSED')+'</b></p><p>Squad size: '+E.squad(state).length+' · Weekly wages: '+money(E.wageBill(state))+'</p><p>Contract expiries at season end automatically extend at existing wage in this version.</p><p>League format: home and away; three promoted/relegated automatically; no playoffs or cups in this first release.</p></section></div><section class="card"><h2>Football world news</h2>'+((state.worldNews?.length)?state.worldNews.slice(0,8).map(n=>'<p><small>'+n.season+' · '+(n.round===46?'Season end':'Week '+(n.round+1))+'</small><br>'+esc(n.description)+'</p>').join(''):'<p>Other clubs are preparing for the season. Transfer activity appears here.</p>')+'</section>';
 }
 function squadPage(){
  let picked=draft.map(player).filter(Boolean), slots=E.formationSlots(picked,state.formation);
@@ -51,15 +87,18 @@ function saves(){return '<section class="card"><h2>Career backups</h2><p>Every c
 function render(){
  if(!data)return;
  root.innerHTML=(error?'<div role="alert" class="notice error">'+esc(error)+'</div>':'')+(!state?home():top()+({Overview:overview,Squad:squadPage,League:league,Transfers:transfers,Club:finances,Saves:saves}[page]||overview)());
+ if(engineBusy)for(const control of root.querySelectorAll('button,input,select'))control.disabled=true;
 }
 function openCareer(s){state=s;page='Overview';error='';draft=[...state.lineup];tableDivision='';filter='';marketRole='';searchDivision='';sellClub='';render()}
 root.addEventListener('click',e=>{
- const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id;
+ const b=e.target.closest('[data-action]');if(!b||b.disabled||engineBusy)return;const a=b.dataset.action,id=b.dataset.id;
  try{
   if(a==='home'){state=null;error='';render()}
   else if(a==='load')openCareer(S.loadCareer(localStorage,id));
   else if(a==='recover'){if(confirm('Recover the previous version into a new career slot? Your current save stays untouched.'))openCareer(S.recoverCareer(localStorage,id))}
   else if(a==='nav'){page=b.dataset.page;error='';if(page==='Squad')draft=[...state.lineup];render()}
+  else if(a==='enginecheck')checkEngine();
+  else if(a==='engineplay')playExternal();
   else if(a==='advance')commit(s=>E.advance(s));
   else if(a==='season')commit(s=>E.nextSeason(s));
   else if(a==='auto'){draft=E.autoLineup(state);render()}
@@ -73,7 +112,7 @@ root.addEventListener('click',e=>{
   else if(a==='export')download(state.careerId+'.json',S.exportCareer(state));
  }catch(err){message(err)}
 });
-root.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+root.addEventListener('submit',e=>{e.preventDefault();if(engineBusy)return;const f=new FormData(e.target);
  try{
   if(e.target.id==='newcareer'){let s=E.createCareer(data,f.get('club'),f.get('manager'));openCareer(S.importCareer(localStorage,S.exportCareer(s)))}
   else if(e.target.id==='tactics')commit(s=>E.changeTactics(s,f.get('formation'),f.get('style')));
@@ -81,9 +120,9 @@ root.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.tar
  }catch(err){message(err)}
 });
 root.addEventListener('change',async e=>{
- const t=e.target;
+ if(engineBusy)return;const t=e.target;
  if(t.id==='league'){tableDivision=t.value;render()}
  else if(t.id==='sellClub'){sellClub=t.value;render()}
  else if(t.id==='import'&&t.files.length){try{const f=t.files[0];if(f.size>6e6)throw Error('File is too large');openCareer(S.importCareer(localStorage,await f.text()))}catch(err){message(err)}}
 });
-fetch('./data.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()}).then(d=>{data=d;render()}).catch(e=>{root.textContent='Unable to load the football world: '+e.message});
+fetch('./data.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()}).then(d=>{data=d;render();if(localCompanion)checkEngine()}).catch(e=>{root.textContent='Unable to load the football world: '+e.message});

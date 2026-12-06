@@ -127,3 +127,13 @@ and all original save files remain unchanged.
 - Barnet (black shorts/socks) and Luton (existing navy shorts, white socks) sourced from a dated official match programme and club product listing respectively. 71/92 complete home component references; 21 outstanding. Only general colour descriptions are recorded; no proprietary artwork copied.
 - Valuations are unchanged: 1,234 recorded, 238 unknown, 599 direct individual value links, 635 recorded values without individual links. All skill profiles remain provisional model output, not scouting verification. No original game binary or saved player data changed; installer remains locked.
 - Production build completed all 39 steps locally. Future milestones: continue large roster/kit batches, independently verify and reconcile active players (including newly flagged departures and numbers), link and validate published market estimates, then improve original evidence-based skill calibration. Keep unknown published market prices distinct from original gameplay estimates. Re-run all regressions and verify deployment commit each time.
+
+## 6 December 2026 — automatic match-engine gate retained
+The user confirmed that the independent manager fallback alone is insufficient
+for release. The manager preview now includes a local-only external adapter
+companion, versioned fixture/lineup and score protocol, automatic validated
+result recording and failure-safe career handling. Subprocess test adapter
+coverage is included in the combined build; existing editor and save
+namespaces remain intact. Real SWOS/Magic DOSBox adapter identification and
+copy-only end-to-end game verification remain required, so the manager is
+not approved for production. See manager/bridge/README.md and milestone 8.
