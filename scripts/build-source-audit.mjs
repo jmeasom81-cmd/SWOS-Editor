@@ -105,6 +105,26 @@ for(const f of rosterU.clubs.flatMap(c=>c.membership)){
  p.researchIssues.push(f.reason);p.researchPriority='URGENT';p.nextResearchAction='Review confirmed loan and choose a replacement slot only with evidence';
  membershipReviewFlags.push(f);
 }
+// Dated supplemental packs are also exposed in the audit and prioritised research queue.
+const supplementalShirtFlags=[];
+for(const name of fs.readdirSync('data').filter(n=>/^roster-reconciliation-.*\.json$/.test(n)).sort()){
+ const pack=JSON.parse(fs.readFileSync('data/'+name,'utf8'));
+ if(pack.season!==master.season)throw Error('Supplemental roster audit season mismatch');
+ for(const f of pack.flags){
+  const p=playerRows.find(p=>p.clubId===f.clubId&&p.player===f.player);
+  if(!p||p.shirt!==f.shirt||p.squadSourceUrl)throw Error('Supplemental discrepancy changed '+f.player);
+  p.researchPriority='URGENT';
+  if(f.kind==='shirt'){
+   if(!Number.isInteger(f.sourceValue)||f.sourceValue===f.stored||f.stored!==p.shirt)throw Error('Invalid shirt discrepancy '+f.player);
+   p.researchIssues.push(f.note);p.nextResearchAction='Reconcile stored shirt number against current club evidence';
+   supplementalShirtFlags.push(f);
+  }else if(f.kind==='membership'){
+   p.membershipReviewStatus=f.reviewStatus;p.membershipReviewSourceUrl=f.sourceUrl;
+   p.researchIssues.push(f.reason);p.nextResearchAction='Review departure and identify a current squad replacement before changing the slot';
+   membershipReviewFlags.push(f);
+  }else throw Error('Unknown supplemental roster discrepancy '+f.player);
+ }
+}
 const sum=rows=>({
  players:rows.length,
  ready:rows.filter(p=>p.essentialReady).length,
@@ -146,7 +166,7 @@ if(officialClubBatch.season!==master.season||officialClubBatch.players.length!==
 const batchS=JSON.parse(fs.readFileSync('data/northampton-rotherham-batch-s-2026-10-20.json','utf8'));
 if(batchS.season!==master.season||batchS.clubs.length!==2)throw new Error('Batch S season mismatch');
 for(const issue of batchS.discrepancyFlags){const source=master.clubs.find(c=>c.clubId===issue.clubId)?.players.find(p=>p.player===issue.player);if(!source||source[issue.field]!==issue.stored)throw new Error('Unresolved shirt conflict altered: '+issue.player);}
-const data={season:master.season,generatedAt:master.generatedAt,summary,divisions,clubs,valuationReviewFlags:[...batchO.discrepancyFlags,...batchS.discrepancyFlags.map(x=>({...x,sourceValue:x.sourceNumber})),...rosterUShirtFlags],membershipReviewFlags,verifiedNameCorrections:[{club:officialClubBatch.club,...officialClubBatch.nameFix,sourceUrl:officialClubBatch.players.find(p=>p.player===officialClubBatch.nameFix.to)?.sourceUrl}],players:playerRows};
+const data={season:master.season,generatedAt:master.generatedAt,summary,divisions,clubs,valuationReviewFlags:[...batchO.discrepancyFlags,...batchS.discrepancyFlags.map(x=>({...x,sourceValue:x.sourceNumber})),...rosterUShirtFlags,...supplementalShirtFlags],membershipReviewFlags,verifiedNameCorrections:[{club:officialClubBatch.club,...officialClubBatch.nameFix,sourceUrl:officialClubBatch.players.find(p=>p.player===officialClubBatch.nameFix.to)?.sourceUrl}],players:playerRows};
 fs.mkdirSync('dist/data',{recursive:true});
 fs.mkdirSync('dist/downloads',{recursive:true});
 fs.writeFileSync('dist/data/source-audit-2026-27.json',JSON.stringify(data,null,2)+'\n');

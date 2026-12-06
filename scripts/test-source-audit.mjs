@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const data=JSON.parse(fs.readFileSync('dist/data/source-audit-2026-27.json','utf8'));
 const master=JSON.parse(fs.readFileSync('dist/data/master-2026-27.json','utf8'));
+const supplemental=fs.readdirSync('data').filter(n=>/^roster-reconciliation-.*\.json$/.test(n)).map(n=>JSON.parse(fs.readFileSync('data/'+n,'utf8')));
+const totals=supplemental.reduce((a,p)=>({newLinks:a.newLinks+p.summary.newLinks,official:a.official+p.summary.official,independent:a.independent+p.summary.independent,shirtFlags:a.shirtFlags+p.summary.shirtFlags,membershipFlags:a.membershipFlags+p.summary.membershipFlags}),{newLinks:0,official:0,independent:0,shirtFlags:0,membershipFlags:0});
 assert.equal(data.season,'2026/27');
 assert.equal(data.summary.players,1472);
 assert.equal(data.clubs.length,92);
@@ -36,9 +38,9 @@ assert.equal(data.summary.urgent,data.players.filter(p=>p.researchPriority==='UR
 assert.equal(data.summary.high,data.players.filter(p=>p.researchPriority==='HIGH').length);
 assert.equal(data.players.filter(p=>p.reviewStatus==='membership_check').length,0);
 assert.equal(data.players.filter(p=>p.reviewStatus==='membership_source_matched').length,2);
-assert.equal(data.summary.urgent,10);
+assert.equal(data.summary.urgent,10+totals.shirtFlags+totals.membershipFlags);
 assert.equal(data.summary.ready,1234);
-assert.equal(data.summary.squadLinked,868);
+assert.equal(data.summary.squadLinked,868+totals.newLinks);
 assert.ok(data.players.filter(p=>p.researchPriority==='REVIEWED').every(p=>p.reviewStatus==='value_unpublished'&&p.marketValueM===null));
 assert.ok(page.includes('Next 15 clubs to research'));
 assert.ok(page.includes('SWOS_Research_Priority_2026-27.csv'));
@@ -64,8 +66,8 @@ for(const group of verification.newlyVerified){const c=master.clubs.find(c=>c.cl
 console.log('Official 2026/27 Premier League roster crosscheck: 320 player shirt numbers across all 20 clubs.');
 
 const batchO=JSON.parse(fs.readFileSync('data/valuation-verification-batch-o-2026-10-20.json','utf8'));
-assert.equal(data.valuationReviewFlags.length,batchO.discrepancyFlags.length+1+4);
-assert.equal(new Set(data.valuationReviewFlags.map(v=>v.clubId+'|'+v.player)).size,8);
+assert.equal(data.valuationReviewFlags.length,batchO.discrepancyFlags.length+1+4+totals.shirtFlags);
+assert.equal(new Set(data.valuationReviewFlags.map(v=>v.clubId+'|'+v.player)).size,8+totals.shirtFlags);
 for(const v of batchO.valued){const p=data.players.find(p=>p.clubId===v.clubId&&p.player===v.player);assert.ok(p);assert.equal(p.marketValueM,v.convertedGbpM);assert.equal(p.valueSourceUrl,v.sourceUrl);}
 for(const v of batchO.noPublishedValue){const p=data.players.find(p=>p.clubId===v.clubId&&p.player===v.player);assert.ok(p);assert.equal(p.marketValueM,null);assert.equal(p.reviewStatus,'value_unpublished');}
 assert.ok(page.includes('Player shirt-number discrepancies'));
@@ -73,7 +75,7 @@ assert.ok(page.includes('Player shirt-number discrepancies'));
 // Batch P: new first-party club evidence must not be mistaken for a valuation.
 const clubBatch=JSON.parse(fs.readFileSync('data/leicester-official-16-player-audit-2026-10-20.json','utf8'));
 assert.equal(clubBatch.players.length,16);
-assert.equal(data.summary.officialClubLinked,65);
+assert.equal(data.summary.officialClubLinked,65+totals.official);
 assert.equal(data.clubs.find(c=>c.clubId===clubBatch.clubId).officialClubLinked,16);
 assert.equal(data.verifiedNameCorrections.length,1);
 assert.equal(data.verifiedNameCorrections[0].to,'Tommy Watson');
@@ -98,8 +100,8 @@ assert.equal(barnBatch.season,'2026/27');
 assert.equal(barnBatch.players.length,16);
 assert.equal(data.summary.independentMatchLinked,16);
 assert.equal(data.clubs.find(c=>c.clubId===barnBatch.clubId).independentMatchLinked,16);
-assert.equal(data.summary.officialClubLinked,65,'Independent match sheets cannot inflate first-party club verification');
-assert.equal(data.summary.squadLinked,868);
+assert.equal(data.summary.officialClubLinked,65+totals.official,'Independent match sheets cannot inflate first-party club verification');
+assert.equal(data.summary.squadLinked,868+totals.newLinks);
 for(const e of barnBatch.players){
  const p=data.players.find(p=>p.clubId==='barnsley'&&p.player===e.player);
  assert.ok(p,'Missing Barnsley player '+e.player);
@@ -120,11 +122,11 @@ const batchR=JSON.parse(fs.readFileSync('data/bromley-wigan-squad-evidence-batch
 assert.equal(batchR.season,'2026/27');
 assert.equal(batchR.clubs.length,2);
 assert.equal(batchR.clubs.reduce((n,c)=>n+c.players.length,0),32);
-assert.equal(data.summary.independentSeasonRosterLinked,164);
+assert.equal(data.summary.independentSeasonRosterLinked,164+totals.independent);
 assert.equal(data.clubs.find(c=>c.clubId==='bromley').officialClubLinked,16);
 assert.equal(data.clubs.find(c=>c.clubId==='wigan-athletic').independentSeasonRosterLinked,16);
 assert.equal(data.clubs.find(c=>c.clubId==='wigan-athletic').officialClubLinked,2);
-assert.equal(data.summary.officialClubLinked,65);
+assert.equal(data.summary.officialClubLinked,65+totals.official);
 for(const c of batchR.clubs){
  const actual=data.players.filter(p=>p.clubId===c.clubId);
  assert.equal(actual.length,16);
@@ -156,9 +158,9 @@ const batchS=JSON.parse(fs.readFileSync('data/northampton-rotherham-batch-s-2026
 assert.equal(batchS.season,'2026/27');
 assert.equal(batchS.clubs.length,2);
 assert.equal(batchS.clubs.reduce((n,c)=>n+c.players.length,0),32);
-assert.equal(data.summary.independentSeasonRosterLinked,164);
-assert.equal(data.summary.squadLinked,868);
-assert.equal(data.summary.officialClubLinked,65);
+assert.equal(data.summary.independentSeasonRosterLinked,164+totals.independent);
+assert.equal(data.summary.squadLinked,868+totals.newLinks);
+assert.equal(data.summary.officialClubLinked,65+totals.official);
 assert.equal(data.summary.priced,1234);
 for(const c of batchS.clubs){
  const cdata=data.clubs.find(r=>r.clubId===c.clubId);
@@ -190,12 +192,12 @@ const integrationT=JSON.parse(fs.readFileSync('data/york-crawley-exeter-integrat
 assert.equal(integrationT.clubs.length,3);
 assert.equal(integrationT.summary.sourceMatched,43);
 assert.equal(integrationT.summary.needsClubMembershipCheck,5);
-assert.equal(data.summary.squadLinked,868);
-assert.equal(data.summary.officialClubLinked,65);
-assert.equal(data.summary.independentSeasonRosterLinked,164);
-assert.equal(data.summary.membershipReviewCount,6);
-assert.equal(data.summary.urgent,10);
-assert.equal(data.membershipReviewFlags.length,6);
+assert.equal(data.summary.squadLinked,868+totals.newLinks);
+assert.equal(data.summary.officialClubLinked,65+totals.official);
+assert.equal(data.summary.independentSeasonRosterLinked,164+totals.independent);
+assert.equal(data.summary.membershipReviewCount,6+totals.membershipFlags);
+assert.equal(data.summary.urgent,10+totals.shirtFlags+totals.membershipFlags);
+assert.equal(data.membershipReviewFlags.length,6+totals.membershipFlags);
 for(const c of integrationT.clubs){
  const players=data.players.filter(p=>p.clubId===c.clubId);
  assert.equal(players.length,16);

@@ -36,7 +36,7 @@ const csv=fs.readFileSync('dist/downloads/SWOS_Kits_2026-27.csv','utf8');
 assert.ok(csv.includes('Shorts evidence URL')&&csv.includes('Socks evidence URL'));
 console.log('SWOS kit evidence F: 5 2026/27 home kits source-checked; '+complete+' complete / '+(92-complete)+' pending.');
 
-for(const p of batch.partial){const c=research.clubs.find(x=>x.clubId===p.clubId);assert.equal(c.home[p.component],p.value);assert.equal(c.componentSources[p.component],p.url);assert.ok(!c.fullComponentsSourced);}
+for(const p of batch.partial){const c=research.clubs.find(x=>x.clubId===p.clubId);assert.equal(c.home[p.component],p.value);assert.equal(c.componentSources[p.component],p.url);assert.equal(c.fullComponentsSourced,c.home.shorts!==null&&c.home.socks!==null);}
 for(const p of batch.leads){const c=research.clubs.find(x=>x.clubId===p.clubId);assert.equal(c.componentResearchLead,p.url);assert.ok(!c.fullComponentsSourced);}
 assert.ok(research.clubs.find(c=>c.clubId===batch.conflict.clubId).note.startsWith('REVIEW:'));
 assert.equal(research.clubs.find(c=>c.clubId===batch.conflict.clubId).fullComponentsSourced,false);

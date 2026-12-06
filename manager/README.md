@@ -98,3 +98,12 @@ Build with `node scripts/build-production.mjs`; serve `dist/` and open
   the independent simulation approach and production rollout. Automatic
   external match engine integration remains unverified and is not required
   to play the standalone manager.
+
+## Milestone 7 — concurrent research synchronization (2026-12-06)
+- Main advanced independently to 78fff0205a3fe25f886b61f1b1c407d537c145ae
+  (50 additional roster evidence links and two home-kit references).
+- The preview branch merges that checkpoint; both handover records and both
+  sets of tests are preserved. New careers use the current audit snapshot;
+  existing career saves retain their own world state and player identities.
+- The manager's valuation and evidence-count checks now derive from the actual
+  audit rather than hard-coding a particular research-gap count.

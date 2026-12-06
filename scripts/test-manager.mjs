@@ -6,12 +6,15 @@ const data=JSON.parse(fs.readFileSync('dist/manager/data.json'));
 const original=JSON.stringify(data);
 const counts=E.DIVISIONS.map(d=>data.clubs.filter(c=>c.division===d).length);
 assert.deepEqual(counts,[20,24,24,24]);assert.equal(data.clubs.flatMap(c=>c.players).length,1472);
-assert.equal(data.clubs.flatMap(c=>c.players).filter(p=>p.value===null).length,238);
+const audit=JSON.parse(fs.readFileSync('dist/data/source-audit-2026-27.json','utf8'));
+const unknown=audit.players.filter(p=>p.marketValueM===null).length;
+assert.equal(data.clubs.flatMap(c=>c.players).filter(p=>p.value===null).length,unknown);
+assert.equal(data.clubs.flatMap(c=>c.players).filter(p=>p.sourceLinked).length,audit.players.filter(p=>!!p.squadSourceUrl).length);
 class Store{
   map=new Map();fail=false;get length(){return this.map.size}key(i){return [...this.map.keys()][i]??null}getItem(k){return this.map.get(k)??null}setItem(k,v){if(this.fail)throw Error('Quota exceeded');this.map.set(k,String(v))}
 }
 const s=E.createCareer(data,'arsenal','James',42);
-assert.equal(JSON.stringify(data),original);assert.equal(s.players.filter(p=>p.sourceValue===null).length,238);
+assert.equal(JSON.stringify(data),original);assert.equal(s.players.filter(p=>p.sourceValue===null).length,unknown);
 assert.equal(s.lineup.length,11);assert.equal(new Set(s.lineup).size,11);assert(s.lineup.some(id=>s.players.find(p=>p.id===id).role==='GK'));
 for(const c of s.clubs){assert.equal(E.autoLineup(s,c.id).length,11);assert(E.squad(s,c.id).some(p=>p.role==='GK'))}
 const wide=s.players.filter(p=>p.sourcePosition===4||p.sourcePosition===5);

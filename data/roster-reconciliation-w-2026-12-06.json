@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-06",
+  "summary": {
+    "reviewed": 64,
+    "newLinks": 50,
+    "official": 25,
+    "independent": 25,
+    "shirtFlags": 6,
+    "membershipFlags": 8
+  },
+  "entries": [
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Aynsley Pears",
+      "shirt": 1,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Balazs Toth",
+      "shirt": 22,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Hayden Carter",
+      "shirt": 17,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Scott Wharton",
+      "shirt": 16,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Harry Pickering",
+      "shirt": 3,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Ryan Alebiosu",
+      "shirt": 2,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Moussa Baradji",
+      "shirt": 24,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Todd Cantwell",
+      "shirt": 10,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Ryoya Morishita",
+      "shirt": 25,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Mathias Jorgensen",
+      "shirt": 29,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Oladapo Afolayan",
+      "shirt": 21,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Yuki Ohashi",
+      "shirt": 23,
+      "kind": "independent",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Max Weiss",
+      "shirt": 1,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Ben Amos",
+      "shirt": 13,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Bashir Humphreys",
+      "shirt": 6,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Lucas Pires",
+      "shirt": 23,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Oliver Sonne",
+      "shirt": 22,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Connor Roberts",
+      "shirt": 14,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Josh Laurent",
+      "shirt": 29,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Josh Cullen",
+      "shirt": 24,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Aaron Ramsey",
+      "shirt": 21,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Ugo Raghouber",
+      "shirt": 8,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Marcus Edwards",
+      "shirt": 10,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Zeki Amdouni",
+      "shirt": 11,
+      "kind": "official",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+      "sourceName": "Burnley FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Thomas Kaminski",
+      "shirt": 1,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Will Mannion",
+      "shirt": 25,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Lloyd Jones",
+      "shirt": 5,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Kayne Ramsay",
+      "shirt": 2,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Amari'i Bell",
+      "shirt": 17,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Joe Rankin-Costello",
+      "shirt": 26,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Conor Coventry",
+      "shirt": 6,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Sonny Carey",
+      "shirt": 14,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Karlan Grant",
+      "shirt": 9,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Tyreece Campbell",
+      "shirt": 7,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Rob Apter",
+      "shirt": 30,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Charlie Kelman",
+      "shirt": 23,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Miles Leaburn",
+      "shirt": 11,
+      "kind": "independent",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "classification": "independent_season_roster"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Jacob Widell Zetterstrom",
+      "shirt": 1,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Richard O'Donnell",
+      "shirt": 12,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Derry Murkin",
+      "shirt": 2,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Matt Clarke",
+      "shirt": 5,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Sondre Langas",
+      "shirt": 6,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Max Johnston",
+      "shirt": 22,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Dion Sanderson",
+      "shirt": 28,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Lewis Travis",
+      "shirt": 27,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Oscar Fraulo",
+      "shirt": 29,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Joe Ward",
+      "shirt": 23,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Patrick Agyemang",
+      "shirt": 7,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Carlton Morris",
+      "shirt": 9,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Rhian Brewster",
+      "shirt": 10,
+      "kind": "official",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "sourceName": "Derby County FC",
+      "sourceDate": "2026-08-07",
+      "classification": "official_club_squad_number_announcement"
+    }
+  ],
+  "flags": [
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Lewis Miller",
+      "shirt": 12,
+      "stored": 12,
+      "sourceValue": 33,
+      "kind": "shirt",
+      "sourceUrl": "https://www.rovers.co.uk/news/2026/november/29/-he-s-chomping-at-the-bit----miller-closing-in-on-a-rovers-return/",
+      "note": "Club injury update of 29 November explicitly identifies Miller as number 33; season roster corroborates."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Andri Gudjohnsen",
+      "shirt": 11,
+      "stored": 11,
+      "sourceValue": 9,
+      "kind": "shirt",
+      "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+      "note": "Season roster assigns number 9, not the stored number 11."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Sidnei Tavares",
+      "shirt": 8,
+      "kind": "membership",
+      "reviewStatus": "loan_away_review",
+      "reason": "Club loan roundup reports Tavares playing for Wisla Plock on loan; review the stale Blackburn slot.",
+      "sourceUrl": "https://www.rovers.co.uk/news/2026/november/23/loan-rovers--houghton-nets-his-first-senior-goal-/"
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Axel Henriksson",
+      "shirt": 18,
+      "kind": "membership",
+      "reviewStatus": "loan_away_review",
+      "reason": "Club loan roundup reports Henriksson playing for Randers on loan; review the stale Blackburn slot.",
+      "sourceUrl": "https://www.rovers.co.uk/news/2026/november/23/loan-rovers--houghton-nets-his-first-senior-goal-/"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Maxime Esteve",
+      "shirt": 5,
+      "kind": "membership",
+      "reviewStatus": "transfer_away_review",
+      "reason": "Official 17 July announcement confirms permanent transfer to RB Leipzig.",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/esteve-joins-rb-leipzig"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Florentino Luis",
+      "shirt": 16,
+      "kind": "membership",
+      "reviewStatus": "transfer_away_review",
+      "reason": "Official 4 August announcement confirms permanent transfer to Ipswich.",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/florentino-joins-ipswich-town"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Zian Flemming",
+      "shirt": 19,
+      "kind": "membership",
+      "reviewStatus": "transfer_away_review",
+      "reason": "Official 1 September announcement confirms permanent transfer to Ipswich.",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/flemming-departs-for-ipswich-town"
+    },
+    {
+      "clubId": "burnley",
+      "player": "Lyle Foster",
+      "shirt": 9,
+      "kind": "membership",
+      "reviewStatus": "loan_away_review",
+      "reason": "Official 3 September announcement confirms loan to Houston Dynamo until June 2027.",
+      "sourceUrl": "https://www.burnleyfootballclub.com/media-article/foster-makes-houston-dynamo-move"
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Josh Edwards",
+      "shirt": 16,
+      "stored": 16,
+      "sourceValue": 3,
+      "kind": "shirt",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "note": "Season roster assigns number 3; stored number 16 now identifies Timothy Ouma."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Harvey Knibbs",
+      "shirt": 41,
+      "stored": 41,
+      "sourceValue": 8,
+      "kind": "shirt",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+      "note": "Season roster assigns number 8 rather than 41."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "shirt": 10,
+      "kind": "membership",
+      "reviewStatus": "transfer_away_review",
+      "reason": "Season roster reports departure to Preston North End; contemporaneous Preston reporting corroborates November signing.",
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm"
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Bobby Clark",
+      "shirt": 42,
+      "stored": 42,
+      "sourceValue": 8,
+      "kind": "shirt",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "note": "Official 7 August squad number announcement assigns number 8."
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Corey Blackett-Taylor",
+      "shirt": 11,
+      "stored": 11,
+      "sourceValue": 33,
+      "kind": "shirt",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+      "note": "Official 7 August squad number announcement assigns number 33."
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Liam Thompson",
+      "shirt": 16,
+      "kind": "membership",
+      "reviewStatus": "transfer_away_review",
+      "reason": "Mansfield Town club preview confirms Thompson is receiving treatment as a Stags player; Derby reported his departure in August.",
+      "sourceUrl": "https://www.mansfieldtown.net/news/2026/december/03/preview--colchester-v-stags/"
+    }
+  ],
+  "notes": [
+    "The dated squad number announcements establish the listed historical number, not current registration. Current LiveScore and club sources cross-check Burnley and Derby; later transfer announcements supersede the August lists for confirmed departures.",
+    "Independent FootballSquads pages were checked on 6 December. Longer source name forms, spelling diacritics and documented short names refer to the same players. No shirt, valuation, position or nationality fields were overwritten.",
+    "Ben Amos, Bashir Humphreys and Marcus Edwards were listed in August and the season roster, but reported omitted from the September EFL registration list; do not infer current EFL eligibility from these links."
+  ]
+}

@@ -1142,21 +1142,23 @@
       "clubId": "luton-town",
       "description": "Orange body with contrasting black sleeves",
       "sourceUrl": "https://shop.lutontown.co.uk/kit/homekit/adulthomekit/1523_2627-Home-Adult-Shirt.html",
-      "checkedAt": "2026-11-18",
+      "checkedAt": "2026-12-06",
       "home": {
         "type": 1,
         "shirt1": 3,
         "shirt2": 2,
         "shorts": 2,
-        "socks": null
+        "socks": 1
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official 25/27 product confirms navy shorts with orange panels. Navy uses the dark SWOS black approximation; current matching socks still unverified.",
+      "note": "The official shop describes its 25/27 home socks as white, completing the documented navy shorts and orange home shirt pairing. Navy is represented by the existing dark palette approximation.",
       "componentSources": {
-        "shorts": "https://shop.lutontown.co.uk/kit/kit/allkit/1249_2526-home-jun-shorts.html"
-      }
+        "shorts": "https://shop.lutontown.co.uk/kit/kit/allkit/1249_2526-home-jun-shorts.html",
+        "socks": "https://shop.lutontown.co.uk/kit/kit/allkit/1254_2526-home-socks.html"
+      },
+      "secondarySourceUrl": "https://www.footballkitarchive.com/luton-town-2026-27-home-kit-498313/"
     },
     {
       "clubId": "mansfield-town",
@@ -1415,19 +1417,23 @@
       "clubId": "barnet",
       "description": "Amber-orange and black vertical stripes with subtle rose motif",
       "sourceUrl": "https://barnetfc.com/introducing-our-2026-27-home-and-away-shirts",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-06",
       "home": {
         "type": 2,
         "shirt1": 3,
         "shirt2": 2,
-        "shorts": null,
-        "socks": null
+        "shorts": 2,
+        "socks": 2
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Barnet's 18 July official 2026/27 Capelli announcement confirms continued stripes and a club-crest rose motif. Current season kit reference identifies amber/orange and black stripes with black sleeves. SWOS orange/black stripes omit rose pattern and white trim.",
-      "secondarySourceUrl": "https://www.footballkitarchive.com/barnet-fc-2026-27-home-kit-497716/"
+      "note": "The official 21 November 2026 Barnet match programme shows orange-and-black home shirts with black shorts and black socks in dated match photographs. The simple colour representation omits trim and branding.",
+      "secondarySourceUrl": "https://barnetfc.com/introducing-our-2026-27-home-and-away-shirts",
+      "componentSources": {
+        "shorts": "https://barnetfc.com/wp-content/uploads/2026/11/New-programme-template-for-Port-Vale.pdf#page=1",
+        "socks": "https://barnetfc.com/wp-content/uploads/2026/11/New-programme-template-for-Port-Vale.pdf#page=14"
+      }
     },
     {
       "clubId": "bristol-rovers",
