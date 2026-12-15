@@ -15,6 +15,12 @@ export function validateRequest(r){
  if(new Set([...r.home.lineup,...r.away.lineup].map(p=>p.id)).size!==22)throw Error('Duplicate match players');
  return r;
 }
+// Apply the selected slot's skill adjustment before dispatch. Protocol 1 stays unchanged.
+// Legacy careers with no offsets keep their saved ability.
+export function matchAbility(p,slot){
+ const index=E.ROLES.indexOf(slot);
+ return Math.max(1,Math.min(100,Math.round(p.ability+.55*(p.skills?.[index]??0))));
+}
 export function matchRequest(s){
  const fixture=E.nextFixture(s);
  if(!fixture)throw Error('No fixture to send to an external engine');
@@ -22,7 +28,7 @@ export function matchRequest(s){
   const club=s.clubs.find(c=>c.id===clubId),own=clubId===s.clubId;
   const formation=own?s.formation:'4-4-2',style=own?s.style:'Balanced';
   const ids=own?s.lineup:E.autoLineup(s,clubId,formation);
-  return {id:club.id,name:club.name,formation,style,lineup:E.formationSlots(ids.map(id=>s.players.find(p=>p.id===id)),formation).map(({role:slot,player:p})=>({id:p.id,name:p.name,role:p.role,slot,ability:p.ability,fitness:p.fitness}))};
+  return {id:club.id,name:club.name,formation,style,lineup:E.formationSlots(ids.map(id=>s.players.find(p=>p.id===id)),formation).map(({role:slot,player:p})=>({id:p.id,name:p.name,role:p.role,slot,ability:matchAbility(p,slot),fitness:p.fitness}))};
  };
  return validateRequest({protocol:PROTOCOL,requestId:[s.careerId,s.season,s.round,s.updatedAt].join(':'),careerId:s.careerId,revision:s.updatedAt,season:s.season,round:s.round,division:fixture.division,managedClubId:s.clubId,home:side(fixture.home),away:side(fixture.away)});
 }

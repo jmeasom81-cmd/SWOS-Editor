@@ -32,7 +32,7 @@ export function play(r){
   const goal=aim&&random()<limit(.31+(shooter.strength-b.keeper)/265,.08,.62)&&a.goals<30;
   if(aim)a.onTarget++;
   if(goal)a.goals++;
-  events.push({minute,side:i,player:shooter.name,outcome:goal?'Goal':aim?'Saved':'Wide'});
+  events.push({minute,side:i,playerId:shooter.id,player:shooter.name,outcome:goal?'Goal':aim?'Saved':'Wide'});
  }
  const result={protocol,requestId,careerId,season,round,home:home.id,away:away.id,engine:ENGINE,hg:teams[0].goals,ag:teams[1].goals};
  return {result,events,stats:teams.map(({shots,onTarget,ball})=>({shots,onTarget,ball}))};
