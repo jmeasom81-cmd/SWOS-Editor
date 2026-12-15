@@ -37,6 +37,6 @@ assert.ok(csv.includes('Shorts evidence URL')&&csv.includes('Socks evidence URL'
 console.log('SWOS kit evidence F: 5 2026/27 home kits source-checked; '+complete+' complete / '+(92-complete)+' pending.');
 
 for(const p of batch.partial){const c=research.clubs.find(x=>x.clubId===p.clubId);assert.equal(c.home[p.component],p.value);assert.equal(c.componentSources[p.component],p.url);assert.equal(c.fullComponentsSourced,c.home.shorts!==null&&c.home.socks!==null);}
-for(const p of batch.leads){const c=research.clubs.find(x=>x.clubId===p.clubId);assert.equal(c.componentResearchLead,p.url);assert.ok(!c.fullComponentsSourced);}
+for(const p of batch.leads){const c=research.clubs.find(x=>x.clubId===p.clubId);assert.equal(c.componentResearchLead??c.previousResearchLead,p.url);if(c.fullComponentsSourced){assert.ok(c.checkedAt>batch.checkedAt);assert.ok(c.componentSources.shorts&&c.componentSources.socks)}else assert.ok(c.home.shorts===null||c.home.socks===null);}
 assert.ok(research.clubs.find(c=>c.clubId===batch.conflict.clubId).note.startsWith('REVIEW:'));
 assert.equal(research.clubs.find(c=>c.clubId===batch.conflict.clubId).fullComponentsSourced,false);

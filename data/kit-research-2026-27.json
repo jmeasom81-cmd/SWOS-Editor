@@ -1124,19 +1124,23 @@
       "clubId": "leyton-orient",
       "description": "Red shirt with white vertical stripes and white sleeve detailing",
       "sourceUrl": "https://shop.leytonorient.com/products/home-replica-jersey-26-27",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 2,
         "shirt1": 4,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 4,
+        "socks": 4
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "The club's official 26/27 replica confirms current-season shirt, with red-white stripe pattern documented in Football Kit Archive. SWOS regular broad stripes simplify late-1970s-style striping and shoulder motifs. Shorts/socks unconfirmed. Current-season product listing located; colours still require confirmation.",
-      "componentResearchLead": "https://shop.leytonorient.com/collections/home-kit-26-27"
+      "note": "Leyton Orient match preview (27 November 2026) identifies the home kit with red shorts and red socks. Shirt pattern approximated.",
+      "componentSources": {
+        "shorts": "https://www.leytonorient.com/news/2026/november/27/Match-Preview--Stockport-County--A--/",
+        "socks": "https://www.leytonorient.com/news/2026/november/27/Match-Preview--Stockport-County--A--/"
+      },
+      "previousResearchLead": "https://shop.leytonorient.com/collections/home-kit-26-27"
     },
     {
       "clubId": "luton-town",
@@ -1336,20 +1340,24 @@
       "clubId": "stockport-county",
       "description": "Deeper royal-blue Puma shirt inspired by club designs from 1980s and 1990s",
       "sourceUrl": "https://www.stockportcounty.com/",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
-        "shorts": null,
-        "socks": null
+        "shorts": 1,
+        "socks": 1
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "The club's official 2026/27 home-kit launch, corroborated by contemporaneous local reporting, identifies deeper royal blue. SWOS standard blue simplifies the retro detailing. Home shorts/socks colours not verified. Current-season product listing located; colours still require confirmation.",
+      "note": "Leyton Orient match preview (27 November 2026) identifies the home kit with white shorts and white socks. Shirt pattern approximated.",
       "secondarySourceUrl": "https://marketingstockport.co.uk/news/stockport-county-unveils-2026-27-home-kit/",
-      "componentResearchLead": "https://www.stockportcounty.com/?p=73199"
+      "componentSources": {
+        "shorts": "https://www.leytonorient.com/news/2026/november/27/Match-Preview--Stockport-County--A--/",
+        "socks": "https://www.leytonorient.com/news/2026/november/27/Match-Preview--Stockport-County--A--/"
+      },
+      "previousResearchLead": "https://www.stockportcounty.com/?p=73199"
     },
     {
       "clubId": "wigan-athletic",
@@ -1693,19 +1701,23 @@
       "clubId": "port-vale",
       "description": "Black-and-white diagonally halved home shirt with gold crest and RW logo",
       "sourceUrl": "https://store.port-vale.co.uk/products/26-27-home-shirt-kids",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 0,
         "shirt1": 1,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 2,
+        "socks": 1
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official 2026/27 Puma home listing and dated kit documentation confirm diagonal black-white split. SWOS has no diagonal halves, so white is used as a deliberately incomplete base, NOT false broad stripes. Gold branding cannot be shown; shorts/socks colours need confirmation.",
-      "secondarySourceUrl": "https://www.footballkitarchive.com/port-vale-2026-27-home-kit-488528/"
+      "note": "Leyton Orient match preview (27 November 2026) identifies the home kit with black shorts and white socks. Shirt pattern approximated.",
+      "secondarySourceUrl": "https://www.footballkitarchive.com/port-vale-2026-27-home-kit-488528/",
+      "componentSources": {
+        "shorts": "https://www.leytonorient.com/news/2026/november/27/Emirates-FA-Cup-Match-Preview--Port-Vale--A--/",
+        "socks": "https://www.leytonorient.com/news/2026/november/27/Emirates-FA-Cup-Match-Preview--Port-Vale--A--/"
+      }
     },
     {
       "clubId": "rochdale",
