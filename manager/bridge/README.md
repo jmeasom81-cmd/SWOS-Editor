@@ -97,3 +97,12 @@ actually ran SWOS; the real engine acceptance procedure below is required.
 Regression: `node scripts/test-manager-external.mjs` runs a clearly labelled
 test-only executable over the real process and HTTP boundary. It does not run
 SWOS or prove SWOS match compatibility.
+
+## Original Touchline 90 adapter
+After building, run from repository root on a POSIX system with Node installed.
+
+```sh
+node manager/bridge/server.mjs --engine-command "$(command -v node)" --engine-id touchline-90-v1 --engine-arg "$PWD/manager/bridge/touchline.mjs"
+```
+
+Play via external engine sends the selected match to that independent local process. Play automatic match runs Touchline 90 in a browser worker and includes the event report. Neither option launches SWOS. A real game adapter remains required for that release test.

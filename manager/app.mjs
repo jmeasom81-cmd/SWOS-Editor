@@ -38,8 +38,8 @@ async function playExternal(){
  finally{engineBusy=false;render()}
 }
 function enginePanel(){
- const note=engineNote||(localCompanion?'Check the local companion to connect your configured adapter.':'Hosted preview: automatic matches require a local companion and compatible adapter.');
- return '<section class="engine-panel"><h3>External match engine</h3><p role="status">'+esc(note)+'</p><div class="row">'+button(engineBusy?'External match running…':'Play via external engine','engineplay','class="primary"',!connection||engineBusy||engineChecking)+button(engineChecking?'Checking…':'Check connection','enginecheck','',engineBusy||engineChecking)+'</div><small>Automatic integration is required before the first release. The internal simulator and manual entry are development fallbacks only.</small></section>';
+ const note=engineNote||(localCompanion?'Check the local companion to connect your configured adapter.':'Touchline 90 runs here. Connecting a separate game requires the local companion and a compatible adapter.');
+ return '<section class="engine-panel"><h3>External match engine</h3><p role="status">'+esc(note)+'</p><div class="row">'+button(engineBusy?'External match running…':'Play via external engine','engineplay','class="primary"',!connection||engineBusy||engineChecking)+button(engineChecking?'Checking…':'Check connection','enginecheck','',engineBusy||engineChecking)+'</div><small>Touchline 90 simulates a full match with your XI and tactics. Original SWOS compatibility remains unverified.</small></section>';
 }
 const club=id=>state.clubs.find(c=>c.id===id);
 const own=()=>club(state.clubId);
@@ -50,9 +50,48 @@ const opt=(value,label,sel)=>'<option value="'+esc(value)+'"'+selected(value,sel
 function message(e){error=e instanceof Error?e.message:String(e);render()}
 function commit(fn){try{const copy=structuredClone(state);fn(copy);state=S.saveCareer(localStorage,copy);error='';draft=[...state.lineup];render()}catch(e){message(e)}}
 function download(name,json){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function playAutomatic(){
+ if(engineBusy||engineChecking)return;
+ let worker,timer;
+ engineBusy=true;error='';render();
+ try{
+  const req=X.matchRequest(state),copy=structuredClone(state);
+  worker=new Worker(new URL('./match-worker.mjs',import.meta.url),{type:'module'});
+  const report=await new Promise((resolve,reject)=>{
+   timer=setTimeout(()=>reject(Error('Timed out waiting for match')),15000);
+   worker.onerror=()=>reject(Error('Match worker unavailable'));
+   worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
+   worker.postMessage(req);
+  });
+  if(report.result.engine!=='touchline-90-v1')throw Error('Unexpected simulator');
+  X.applyExternalResult(copy,req,report.result);
+  const match=copy.results.find(m=>m.requestId===req.requestId);
+  match.method='simulated';
+  copy.lastReport=report;
+  state=S.saveCareer(localStorage,copy);draft=[...state.lineup];
+ }catch(e){error=e.message+' — no new result saved.'}
+ finally{clearTimeout(timer);worker?.terminate();engineBusy=false;render()}
+}
+function reportPanel(last){
+ const r=state.lastReport;
+ if(!r?.result||r.result.season!==state.season||!last||last.requestId!==r.result.requestId||!Array.isArray(r.stats)||r.stats.length!==2||!r.stats.every(Boolean)||!Array.isArray(r.events))return '';
+ const [h,a]=r.stats,names=[club(last.home).name,club(last.away).name];
+ const ball=Math.round(Number(h.ball)*100/90);
+ return '<section class="card report"><div class="eyebrow">Full time · Touchline 90</div><h2>'+esc(names[0])+' '+last.hg+' – '+last.ag+' '+esc(names[1])+'</h2>'+
+ [[ball+'%','Possession',100-ball+'%'],[h.shots,'Shots',a.shots],[h.onTarget,'On target',a.onTarget]].map(([l,k,v])=>'<div class="score"><b>'+esc(l)+'</b><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+
+ '<details><summary>Match timeline</summary>'+r.events.filter(Boolean).slice(0,90).map(e=>'<p><b>'+esc(e.minute)+'′ · '+esc(e.outcome)+'</b> '+esc(e.player)+' · '+esc(names[Number(e.side)])+'</p>').join('')+'</details></section>';
+}
+let researchClub='';
+function researchPanel(){
+ const c=data.clubs.find(c=>c.id===researchClub)||data.clubs[0],k=c.kit;
+ const link=(url,t)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':'Check';
+ const amount=v=>v==null?'—':'€'+v.toLocaleString('en-GB');
+ return '<section class="card report"><div class="eyebrow">2026/27 · Starting database</div><div class="row spaced"><h2>'+esc(c.name)+'</h2>'+button('Back to careers','home')+'</div><div class="row"><select aria-label="Research club" id="researchClub">'+[...data.clubs].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>opt(x.id,x.name,c.id)).join('')+'</select><a href="./research.csv" download>Download all 92 clubs (CSV)</a></div><p>'+link(k.url,'Home kit')+' · '+esc(k.shirt)+'<br>Shorts · '+esc(k.shorts)+' &nbsp; Socks · '+esc(k.socks)+' (game palette)</p><p>'+link(c.priceUrl,'FootballTransfers')+' positions and estimated transfer values in euros · checked '+esc(data.checked)+'. Older sterling figures are separate. A dash means unknown. Ratings are game estimates.</p><div class="scroll"><table><thead><tr><th>No.</th><th>Player</th><th>Game</th><th>Published</th><th>ETV</th><th>Prior £m</th><th>Rating</th><th>Squad</th></tr></thead><tbody>'+c.players.map(p=>'<tr><td>'+esc(p.shirt)+'</td><td>'+esc(p.name)+'<br><small>'+esc(p.nationality)+'</small></td><td>'+p.label+'</td><td>'+esc(p.publishedPosition||'—')+'</td><td>'+amount(p.etv)+'</td><td>'+esc(p.value??'—')+'</td><td><details><summary>'+p.profile.rating+'</summary>Pass '+p.profile.passing+' · Finish '+p.profile.finishing+' · Defend '+p.profile.defending+' · GK '+p.profile.keeping+'</details></td><td>'+ (p.review?esc(p.review):link(p.squadUrl,'Evidence'))+'</td></tr>').join('')+'</tbody></table></div></section>';
+}
 function home(){
+ if(researchClub)return researchPanel();
   let list=[];try{list=S.listCareers(localStorage)}catch(e){error='Local save storage is unavailable. '+e.message}
-  return '<div class="hero"><div class="eyebrow">Start your story</div><h1>Every decision counts.</h1><p>Pick a club. Build a squad. Take charge of 92 clubs across four English divisions in your own evolving career.</p><p>Real-world starting roster research; fictional ratings, financial rules and match results. Unknown researched values remain unknown.</p></div><div class="split"><section class="card"><h2>New career</h2><form id="newcareer"><label for="managerName">Manager name<input id="managerName" name="manager" maxlength="60" placeholder="Your name" required></label><label for="clubSelect" style="margin-top:12px">Club<select id="clubSelect" name="club" required><option value="">Choose your club</option>'+E.DIVISIONS.map(d=>'<optgroup label="'+esc(d)+'">'+data.clubs.filter(c=>c.division===d).map(c=>opt(c.id,c.name)).join('')+'</optgroup>').join('')+'</select></label><br><button class="primary" type="submit">Begin career</button></form></section><section class="card"><h2>Saved careers</h2><p>Saved on this browser. Export a JSON backup to move devices.</p><div class="careerlist">'+(list.length?list.map(s=>'<div class="careeritem"><div><b>'+esc(s.clubs.find(c=>c.id===s.clubId).name)+'</b><br><small>'+esc(s.managerName)+' · '+s.season+'/'+String(s.season+1).slice(-2)+' · Week '+s.round+'</small></div><div class="row">'+button('Resume','load','data-id="'+esc(s.careerId)+'" class="primary small"')+button('Recover previous','recover','data-id="'+esc(s.careerId)+'" class="small"')+'</div></div>').join(''):'<p>No careers saved yet.</p>')+'</div><label class="file" style="margin-top:14px">Import backup <input type="file" id="import" accept=".json,application/json"></label></section></div><section class="card"><h2>What is included?</h2><p>Club selection, league calendar, starting XI, tactical styles, original match simulation, external match adapter support and manual score entry, promotion and relegation, transfer windows, loans, contracts, finances and career history. League fixtures are generated, not real-world schedules. Automatic external integration remains a release requirement; no legacy career files are accessed.</p></section>';
+  return '<div class="hero"><div class="eyebrow">Start your story</div><h1>Every decision counts.</h1><p>Pick a club. Build a squad. Take charge of 92 clubs across four English divisions in your own evolving career.</p><p>Real-world starting roster research; fictional ratings, financial rules and match results. Unknown researched values remain unknown.</p>'+button('Browse 92 clubs & player data','research')+'</div><div class="split"><section class="card"><h2>New career</h2><form id="newcareer"><label for="managerName">Manager name<input id="managerName" name="manager" maxlength="60" placeholder="Your name" required></label><label for="clubSelect" style="margin-top:12px">Club<select id="clubSelect" name="club" required><option value="">Choose your club</option>'+E.DIVISIONS.map(d=>'<optgroup label="'+esc(d)+'">'+data.clubs.filter(c=>c.division===d).map(c=>opt(c.id,c.name)).join('')+'</optgroup>').join('')+'</select></label><br><button class="primary" type="submit">Begin career</button></form></section><section class="card"><h2>Saved careers</h2><p>Saved on this browser. Export a JSON backup to move devices.</p><div class="careerlist">'+(list.length?list.map(s=>'<div class="careeritem"><div><b>'+esc(s.clubs.find(c=>c.id===s.clubId).name)+'</b><br><small>'+esc(s.managerName)+' · '+s.season+'/'+String(s.season+1).slice(-2)+' · Week '+s.round+'</small></div><div class="row">'+button('Resume','load','data-id="'+esc(s.careerId)+'" class="primary small"')+button('Recover previous','recover','data-id="'+esc(s.careerId)+'" class="small"')+'</div></div>').join(''):'<p>No careers saved yet.</p>')+'</div><label class="file" style="margin-top:14px">Import backup <input type="file" id="import" accept=".json,application/json"></label></section></div><section class="card"><h2>What is included?</h2><p>Club selection, league calendar, starting XI, tactical styles, original match simulation, external match adapter support and manual score entry, promotion and relegation, transfer windows, loans, contracts, finances and career history. League fixtures are generated, not real-world schedules. Automatic external integration remains a release requirement; no legacy career files are accessed.</p></section>';
 }
 function top(){
  const c=own(),row=E.table(state,c.division).find(r=>r.id===c.id);
@@ -60,8 +99,8 @@ function top(){
 }
 function overview(){
  const f=E.nextFixture(state),last=state.results.filter(r=>r.home===state.clubId||r.away===state.clubId).slice(-5).reverse(),complete=state.round===46;
- const match=complete?'<div class="eyebrow">Season complete</div><h2>Ready for the next chapter?</h2><p>Final tables determine promotions and relegations. Your career, players and finances carry forward.</p>'+button('Start next season','season','class="primary"'):f?'<div class="eyebrow">Next fixture · '+(state.round+1)+'</div><h2>'+esc(club(f.home).name)+' v '+esc(club(f.away).name)+'</h2><p>'+esc(state.formation)+' · '+esc(state.style)+' · '+state.lineup.length+' selected</p><div class="row">'+button('Simulate match (fallback)','advance','',engineBusy)+button('Set up squad','nav','data-page="Squad"')+'</div>'+enginePanel()+'<details><summary>Enter a result played elsewhere</summary><form id="external" class="row" style="margin-top:10px"><label>Home goals<input name="hg" type="number" min="0" max="30" value="0" required></label><label>Away goals<input name="ag" type="number" min="0" max="30" value="0" required></label><button type="submit">Record result & advance</button></form><small>Manual result only. No external game connection is claimed.</small></details>':'<div class="eyebrow">Calendar break</div><h2>No league fixture this week</h2><p>Other divisions continue playing. Your squad recovers fitness.</p>'+button('Advance week','advance','class="primary"');
- return '<section class="hero">'+match+'</section><div class="split"><section class="card"><h2>Recent results</h2>'+(last.length?last.map(r=>'<div class="score"><span>'+esc(club(r.home).name)+'</span><span class="number">'+r.hg+'–'+r.ag+'</span><span>'+esc(club(r.away).name)+'</span></div><small>Week '+(r.round+1)+' · '+esc(r.method)+(r.engine?' · '+esc(r.engine):'')+'</small>').join(''):'<p>No matches played. Begin your season!</p>')+'</section><section class="card"><h2>Manager briefing</h2><p>'+esc(state.notice)+'</p><p>Transfer window: <b class="'+(E.transferWindow(state)?'good':'warn')+'">'+(E.transferWindow(state)?'OPEN':'CLOSED')+'</b></p><p>Squad size: '+E.squad(state).length+' · Weekly wages: '+money(E.wageBill(state))+'</p><p>Contract expiries at season end automatically extend at existing wage in this version.</p><p>League format: home and away; three promoted/relegated automatically; no playoffs or cups in this first release.</p></section></div><section class="card"><h2>Football world news</h2>'+((state.worldNews?.length)?state.worldNews.slice(0,8).map(n=>'<p><small>'+n.season+' · '+(n.round===46?'Season end':'Week '+(n.round+1))+'</small><br>'+esc(n.description)+'</p>').join(''):'<p>Other clubs are preparing for the season. Transfer activity appears here.</p>')+'</section>';
+ const match=complete?'<div class="eyebrow">Season complete</div><h2>Ready for the next chapter?</h2><p>Final tables determine promotions and relegations. Your career, players and finances carry forward.</p>'+button('Start next season','season','class="primary"'):f?'<div class="eyebrow">Next fixture · '+(state.round+1)+'</div><h2>'+esc(club(f.home).name)+' v '+esc(club(f.away).name)+'</h2><p>'+esc(state.formation)+' · '+esc(state.style)+' · '+state.lineup.length+' selected</p><div class="row">'+button(engineBusy?'Playing…':'Play automatic match','automatic','class="primary"',engineBusy||engineChecking)+button('Quick sim','advance','',engineBusy)+button('Set up squad','nav','data-page="Squad"')+'</div>'+enginePanel()+'<details><summary>Enter a result played elsewhere</summary><form id="external" class="row" style="margin-top:10px"><label>Home goals<input name="hg" type="number" min="0" max="30" value="0" required></label><label>Away goals<input name="ag" type="number" min="0" max="30" value="0" required></label><button type="submit">Record result & advance</button></form><small>Manual result only. No external game connection is claimed.</small></details>':'<div class="eyebrow">Calendar break</div><h2>No league fixture this week</h2><p>Other divisions continue playing. Your squad recovers fitness.</p>'+button('Advance week','advance','class="primary"');
+ return '<section class="hero">'+match+'</section>'+reportPanel(last[0])+'<div class="split"><section class="card"><h2>Recent results</h2>'+(last.length?last.map(r=>'<div class="score"><span>'+esc(club(r.home).name)+'</span><span class="number">'+r.hg+'–'+r.ag+'</span><span>'+esc(club(r.away).name)+'</span></div><small>Week '+(r.round+1)+' · '+esc(r.method)+(r.engine?' · '+esc(r.engine):'')+'</small>').join(''):'<p>No matches played. Begin your season!</p>')+'</section><section class="card"><h2>Manager briefing</h2><p>'+esc(state.notice)+'</p><p>Transfer window: <b class="'+(E.transferWindow(state)?'good':'warn')+'">'+(E.transferWindow(state)?'OPEN':'CLOSED')+'</b></p><p>Squad size: '+E.squad(state).length+' · Weekly wages: '+money(E.wageBill(state))+'</p><p>Contract expiries at season end automatically extend at existing wage in this version.</p><p>League format: home and away; three promoted/relegated automatically; no playoffs or cups in this first release.</p></section></div><section class="card"><h2>Football world news</h2>'+((state.worldNews?.length)?state.worldNews.slice(0,8).map(n=>'<p><small>'+n.season+' · '+(n.round===46?'Season end':'Week '+(n.round+1))+'</small><br>'+esc(n.description)+'</p>').join(''):'<p>Other clubs are preparing for the season. Transfer activity appears here.</p>')+'</section>';
 }
 function squadPage(){
  let picked=draft.map(player).filter(Boolean), slots=E.formationSlots(picked,state.formation);
@@ -93,7 +132,9 @@ function openCareer(s){state=s;page='Overview';error='';draft=[...state.lineup];
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b||b.disabled||engineBusy)return;const a=b.dataset.action,id=b.dataset.id;
  try{
-  if(a==='home'){state=null;error='';render()}
+  if(a==='home'){researchClub='';state=null;error='';render()}
+  else if(a==='research'){researchClub=data.clubs[0].id;render()}
+  else if(a==='automatic')playAutomatic();
   else if(a==='load')openCareer(S.loadCareer(localStorage,id));
   else if(a==='recover'){if(confirm('Recover the previous version into a new career slot? Your current save stays untouched.'))openCareer(S.recoverCareer(localStorage,id))}
   else if(a==='nav'){page=b.dataset.page;error='';if(page==='Squad')draft=[...state.lineup];render()}
@@ -121,7 +162,8 @@ root.addEventListener('submit',e=>{e.preventDefault();if(engineBusy)return;const
 });
 root.addEventListener('change',async e=>{
  if(engineBusy)return;const t=e.target;
- if(t.id==='league'){tableDivision=t.value;render()}
+ if(t.id==='researchClub'){researchClub=t.value;render()}
+ else if(t.id==='league'){tableDivision=t.value;render()}
  else if(t.id==='sellClub'){sellClub=t.value;render()}
  else if(t.id==='import'&&t.files.length){try{const f=t.files[0];if(f.size>6e6)throw Error('File is too large');openCareer(S.importCareer(localStorage,await f.text()))}catch(err){message(err)}}
 });

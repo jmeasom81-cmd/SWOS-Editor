@@ -40,8 +40,8 @@ export function createCareer(data,clubId,managerName='Manager',seed=Date.now()>>
   const players=data.clubs.flatMap(c=>c.players.map((p,i)=>{
     const tier=DIVISIONS.indexOf(c.division), r=random(hash(p.name+c.id));
     const base=p.value===null?[66,58,50,44][tier]:[60,53,46,42][tier]+Math.log10(1+p.value)*12;
-    const ability=clamp(Math.round(base+(r()-.5)*10),30,94);
-    const fee=money(clamp((p.value===null?[3e6,900000,250000,80000][tier]:p.value*850000),20000,100e6));
+    const ability=p.profile?.rating??clamp(Math.round(base+(r()-.5)*10),30,94);
+    const fee=money(clamp((p.etv!=null?p.etv*.846328:p.value===null?[3e6,900000,250000,80000][tier]:p.value*850000),20000,100e6));
     return {id:c.id+':'+i,clubId:c.id,name:p.name,shirt:p.shirt,nationality:p.nationality,role:role(p.position),sourcePosition:p.position,sourceValue:p.value,sourceLinked:p.sourceLinked,ability,fee,wage:money(Math.max(250,fee*.0014)),contract:2+Math.floor(r()*3),loanFrom:null,loanEnd:null,fitness:100,age:p.age??null,apps:0};
   }));
   // Model revenue from each club's starting wage obligations, with league-specific headroom.

@@ -11,7 +11,7 @@ import {validateRequest,validateResult,validEngine} from '../external.mjs';
 const LIMIT=100000;
 const MAX_CACHE=256;
 const rootDefault=fileURLToPath(new URL('../../dist/manager/',import.meta.url));
-const files=new Map([['','text/html'],['index.html','text/html'],['style.css','text/css'],['app.mjs','text/javascript'],['engine.mjs','text/javascript'],['save.mjs','text/javascript'],['external.mjs','text/javascript'],['data.json','application/json']]);
+const files=new Map([['','text/html'],['index.html','text/html'],['style.css','text/css'],['app.mjs','text/javascript'],['engine.mjs','text/javascript'],['save.mjs','text/javascript'],['external.mjs','text/javascript'],['match.mjs','text/javascript'],['match-worker.mjs','text/javascript'],['research.csv','text/csv'],['data.json','application/json']]);
 function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value))}
 async function readBody(req){
  let size=0,chunks=[];

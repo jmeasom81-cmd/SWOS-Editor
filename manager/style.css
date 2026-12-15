@@ -3,3 +3,4 @@
 .engine-panel h3 {margin:0 0 8px;font-size:1rem}
 .engine-panel p {margin:0 0 12px}
 .engine-panel small {display:block;margin-top:9px}
+.report{margin:18px 0}.report a{color:var(--primary);text-underline-offset:3px}.report select{max-width:100%}.report details{margin-top:8px}.report td{vertical-align:top}.report .score{grid-template-columns:1fr auto 1fr}.report .score b:last-child{text-align:right}
