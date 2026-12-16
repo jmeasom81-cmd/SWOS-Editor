@@ -460,20 +460,21 @@
       "clubId": "birmingham-city",
       "description": "Royal blue home shirt with city-inspired detail",
       "sourceUrl": "https://www.youtube.com/watch?v=ahwhjVnLip4",
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
-        "shorts": null,
+        "shorts": 1,
         "socks": 5
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Premier League Daily, source 2, describes blue socks with white stripes. SWOS uses blue. The junior kit and reseller descriptions disagree on shorts. Adult shorts remain unknown.",
+      "note": "The official season-specific adult product lists white as its colour. The existing blue sock evidence is preserved. The product has no published date; checked 16 December.",
       "componentSources": {
-        "socks": "https://premier-cl.jp/clubs/birmingham-city/"
+        "socks": "https://premier-cl.jp/clubs/birmingham-city/",
+        "shorts": "https://clubstore.bcfc.com/replica-kit/homekit/mens/2503_2627-home-short-adult.html"
       }
     },
     {
@@ -1468,19 +1469,23 @@
       "clubId": "bristol-rovers",
       "description": "Traditional blue and white quartered Puma home shirt",
       "sourceUrl": "https://www.bristolrovers.co.uk/news/new-era-introducing-bristol-rovers-202627-primary-kit",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-16",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
-        "shorts": null,
-        "socks": null
+        "shorts": 5,
+        "socks": 5
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official Bristol Rovers 12 June 2026 Puma primary-kit launch explicitly confirms blue-and-white quarters. SWOS lacks quartering, so plain blue is a deliberately incomplete mapping rather than fake vertical stripes. Home shorts/socks need verification. Current-season product listing located; colours still require confirmation.",
-      "componentResearchLead": "https://brfcdirect.co.uk/collections/home-kit"
+      "note": "Rotherham published the Bristol Rovers blue-and-white shirt, blue shorts and blue socks pairing before the 5 December FA Cup match. Its body incorrectly names November; the dated heading and independent fixture confirm December. The club primary shirt and official primary components are already identified. SWOS approximates quartering with plain blue.",
+      "componentSources": {
+        "shorts": "https://www.themillers.co.uk/news/2026/december/04/matchday-information---bristol-rovers--h-/",
+        "socks": "https://www.themillers.co.uk/news/2026/december/04/matchday-information---bristol-rovers--h-/"
+      },
+      "previousResearchLead": "https://brfcdirect.co.uk/collections/home-kit"
     },
     {
       "clubId": "cheltenham-town",

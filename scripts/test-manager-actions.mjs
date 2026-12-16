@@ -28,7 +28,7 @@ for(const club of data.clubs){
 }
 await events.change({target:{id:'researchFilter',value:'prices'}});
 assert.ok(root.innerHTML.includes(data.clubs.flatMap(t=>t.players).filter(p=>p.etv==null&&p.value==null).length+' across 92 clubs'));
-for(const [filter,count] of Object.entries({official:888,performance:409,membership:30,countries:2,observations:79,roles:77})){
+for(const [filter,count] of Object.entries({official:891,performance:409,membership:27,countries:2,observations:79,roles:75})){
  await events.change({target:{id:'researchFilter',value:filter}});
  assert.ok(root.innerHTML.includes(count+' across 92 clubs'),filter);
 }

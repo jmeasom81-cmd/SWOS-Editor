@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "checkedAt": "2026-12-16",
-  "policy": "Club and Premier League squad snapshots, not permanent registrations. Football country as displayed, never an inference about citizenship. Undated pages use retrieval date only.",
+  "policy": "Club and Premier League squad snapshots, not permanent registrations. Football country as displayed, never an inference about citizenship. Undated pages use retrieval date only. Club-hosted dated match sheets are also accepted for named shirt corrections with corroboration; dates and name normalisation are documented in batch J.",
   "columns": [
     "player",
     "publishedName",
@@ -1245,6 +1245,17 @@
         ["Ollie Pearce", "Ollie Pearce", 10, "F", null],
         ["Dipo Akinyemi", "Dipo Akinyemi", 20, "F", null]
       ]
+    },
+    {
+      "id": "birmingham-city",
+      "url": "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647320",
+      "sourceType": "official club match sheet",
+      "sourceDate": "2026-09-09",
+      "rows": [
+        ["Bradley Mayo", "Bradley Mayo", 30, "G", null],
+        ["Carlos Vicente", "Carlos Vicente", 7, "M", null],
+        ["August Priske", "August Priske", 9, "F", null]
+      ]
     }
   ],
   "aliases": [
@@ -1285,6 +1296,27 @@
       11,
       33,
       "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed"
+    ],
+    [
+      "birmingham-city",
+      "Bradley Mayo",
+      48,
+      30,
+      "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647320"
+    ],
+    [
+      "birmingham-city",
+      "Carlos Vicente",
+      23,
+      7,
+      "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647495"
+    ],
+    [
+      "birmingham-city",
+      "August Priske",
+      29,
+      9,
+      "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647495"
     ]
   ],
   "roleChanges": [

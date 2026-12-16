@@ -31,7 +31,7 @@ for (const r of kitRows) {
     assert.equal(c.componentSources[field],r.sourceUrl);
     assert.ok(guide.includes(r.sourceUrl) && csv.includes(r.sourceUrl));
   }
-  assert.equal(c.fullComponentsSourced,['barnsley','lincoln-city','bristol-city'].includes(c.clubId));
+  assert.equal(c.fullComponentsSourced,['barnsley','lincoln-city','bristol-city','birmingham-city'].includes(c.clubId));
 }
 
 for (const r of rows('roster-reconciliation-y-2026-12-15',6)) {

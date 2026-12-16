@@ -39,6 +39,7 @@ const steps = [
   "scripts/test-game-qa.mjs",
   "scripts/build-manager.mjs",
   "scripts/test-manager.mjs",
+  "scripts/test-database-evidence-2026-12-16-batch-j.mjs",
   "scripts/test-manager-external.mjs",
   "scripts/test-touchline.mjs",
   "scripts/test-season-run.mjs",

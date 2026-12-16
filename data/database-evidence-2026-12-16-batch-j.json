@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-16",
+  "baseCommit": "5467ff6e71f041170d3af85a32e0183f42242776",
+  "policy": "Apply only verified component and shirt changes. Pending observations and candidate replacements are research leads, not active database modifications. Source date is publication/match date, null if undated; access date is separate. No value promotions.",
+  "previousFullKits": 79,
+  "newFullKits": 81,
+  "kits": [
+    {
+      "clubId": "birmingham-city",
+      "changes": {
+        "shorts": 1
+      },
+      "sourceUrl": "https://clubstore.bcfc.com/replica-kit/homekit/mens/2503_2627-home-short-adult.html",
+      "sourceDate": null,
+      "classification": "official 2026/27 adult home product listing",
+      "crossChecks": [
+        "https://clubstore.bcfc.com/replica-kit/homekit/junior/2509_2627-home-short-junior.html"
+      ],
+      "note": "The official season-specific adult product lists white as its colour. The existing blue sock evidence is preserved. The product has no published date; checked 16 December."
+    },
+    {
+      "clubId": "bristol-rovers",
+      "changes": {
+        "shorts": 5,
+        "socks": 5
+      },
+      "sourceUrl": "https://www.themillers.co.uk/news/2026/december/04/matchday-information---bristol-rovers--h-/",
+      "sourceDate": "2026-12-04",
+      "classification": "opponent club matchday kit guide",
+      "crossChecks": [
+        "https://www.footballwebpages.co.uk/match/2026-2027/fa-cup/rotherham-united/bristol-rovers/596778",
+        "https://brfcdirect.co.uk/collections/home-kit"
+      ],
+      "note": "Rotherham published the Bristol Rovers blue-and-white shirt, blue shorts and blue socks pairing before the 5 December FA Cup match. Its body incorrectly names November; the dated heading and independent fixture confirm December. The club primary shirt and official primary components are already identified. SWOS approximates quartering with plain blue."
+    }
+  ],
+  "shirtChanges": [
+    {
+      "clubId": "birmingham-city",
+      "player": "Bradley Mayo",
+      "storedShirt": 48,
+      "observedShirt": 30,
+      "role": "G",
+      "sourceUrl": "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647320",
+      "sourceDate": "2026-09-09",
+      "crossChecks": [
+        "https://web-new-bir-fa.yinzcam.com/media-article/matchday-team-news-charlton-athletic-v-birmingham-city",
+        "https://www.skysports.com/football/norwich-city-vs-birmingham-city/teams/560568"
+      ],
+      "note": "Official club match centre uses surname Mayo and lists 30, goalkeeper. Club team news on 5 December names Brad Mayo among substitutes; Sky uses B Mayo. Stored full name is the same player."
+    },
+    {
+      "clubId": "birmingham-city",
+      "player": "Carlos Vicente",
+      "storedShirt": 23,
+      "observedShirt": 7,
+      "role": "M",
+      "sourceUrl": "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647495",
+      "sourceDate": "2026-12-12",
+      "crossChecks": [
+        "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647320",
+        "https://www.footballwebpages.co.uk/match/2026-2027/championship/stoke-city/birmingham-city/568062"
+      ],
+      "note": "Club match centre lists Vicente as midfielder 7 and Fry as defender 23. The 9 September club match sheet also lists Vicente 7. Only shirt changed; game role still subject to comparison."
+    },
+    {
+      "clubId": "birmingham-city",
+      "player": "August Priske",
+      "storedShirt": 29,
+      "observedShirt": 9,
+      "role": "F",
+      "sourceUrl": "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647495",
+      "sourceDate": "2026-12-12",
+      "crossChecks": [
+        "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647320",
+        "https://www.footballwebpages.co.uk/match/2026-2027/championship/stoke-city/birmingham-city/568062"
+      ],
+      "note": "Club match centre lists Priske as forward 9; the 9 September club match sheet and 21 November independent match sheet agree."
+    }
+  ],
+  "shirtReviews": [
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Ruben Rodrigues",
+      "storedShirt": 27,
+      "observedShirt": 20,
+      "sourceDate": "2026-12-05",
+      "sourceUrl": "https://www.skysports.com/football/bolton-wanderers-vs-blackburn-rovers/teams/560714",
+      "crossChecks": [
+        "https://www.livescore.com/en/football/team/bolton-wanderers/3102/squad/"
+      ],
+      "note": "Sky lists Rodrigues at 20 and Stephenson at 27. Independent season list agrees. Await club-hosted numbered sheet to resolve the last selected duplicate shirt."
+    },
+    {
+      "clubId": "bristol-city",
+      "player": "Sam Bell",
+      "storedShirt": 20,
+      "observedShirt": 11,
+      "sourceDate": "2026-12-09",
+      "sourceUrl": "https://sbkscores.com/en-GB/football/2026-12-09/derby-vs-bristol-city",
+      "crossChecks": [
+        "https://www.footballwebpages.co.uk/match/2026-2027/championship/bristol-city/wolverhampton-wanderers/568038",
+        "https://www.livescore.com/en/football/team/bristol-city/3016/squad/"
+      ],
+      "note": "Two dated match sheets show shirt 11; current roster lists number 20 as Sam Greenwood. Await official number confirmation."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Josh Edwards",
+      "storedShirt": 16,
+      "observedShirt": 3,
+      "sourceDate": "2026-11-24",
+      "sourceUrl": "https://www.skysports.com/football/charlton-athletic-vs-lincoln-city/teams/560692",
+      "crossChecks": [
+        "https://www.fotmob.com/de/matches/charlton-athletic-vs-sheffield-united/2f4zcz",
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm"
+      ],
+      "note": "Sky 24 November and FotMob 7 November list 3; FootballSquads lists 3. Await official numbered team list."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Harvey Knibbs",
+      "storedShirt": 41,
+      "observedShirt": 8,
+      "sourceDate": "2026-11-24",
+      "sourceUrl": "https://www.skysports.com/football/charlton-athletic-vs-lincoln-city/teams/560692",
+      "crossChecks": [
+        "https://www.fotmob.com/de/matches/charlton-athletic-vs-sheffield-united/2f4zcz",
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm"
+      ],
+      "note": "Sky 24 November and FotMob 7 November list 8; FootballSquads lists 8. Await official numbered team list."
+    },
+    {
+      "clubId": "preston-north-end",
+      "player": "Thierry Small",
+      "storedShirt": 11,
+      "observedShirt": 11,
+      "sourceDate": "2026-12-12",
+      "sourceUrl": "https://www.tntsports.co.uk/football/championship/2026-2027/preston-north-end-middlesbrough_mtc21887487/live-lineup.shtml",
+      "crossChecks": [
+        "https://www.footballwebpages.co.uk/match/2026-2027/championship/preston-north-end/portsmouth/568112"
+      ],
+      "note": "Two dated matches agree with stored 11 rather than the published club list 26. Keep review flag."
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Lewis Freestone",
+      "storedShirt": 6,
+      "observedShirt": 6,
+      "sourceDate": "2026-12-12",
+      "sourceUrl": "https://www.boroguide.co.uk/seasons/match/2546/",
+      "crossChecks": [
+        "https://sbkscores.com/en-US/soccer/2026-12-12/stevenage-vs-stockport",
+        "https://www.stevenagefc.com/teams/"
+      ],
+      "note": "Match sheets show 6 rather than current club list 16, which the match sheet assigns to Kaelan Casey. Keep review flag."
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Daniel Phillips",
+      "storedShirt": 8,
+      "observedShirt": 8,
+      "sourceDate": "2026-12-12",
+      "sourceUrl": "https://www.boroguide.co.uk/seasons/match/2546/",
+      "crossChecks": [
+        "https://sbkscores.com/en-US/soccer/2026-12-12/stevenage-vs-stockport",
+        "https://www.stevenagefc.com/teams/"
+      ],
+      "note": "Match sheets show 8 rather than current club list 22. Keep review flag."
+    },
+    {
+      "clubId": "crawley-town",
+      "player": "Justin Ferizaj",
+      "storedShirt": 21,
+      "observedShirt": 21,
+      "sourceDate": "2026-11-10",
+      "sourceUrl": "https://stadiro.com/matches/england/efl-trophy/2026-11-10/crawley-v-brentford-u21/",
+      "crossChecks": [
+        "https://www.bettingacademyus.com/stats/match/england/efl-trophy/mk-dons/crawley/EGoYjpGd2mqba/live",
+        "https://www.crawleytownfc.com/teams/"
+      ],
+      "note": "Dated November and September matches list 21. Club team page repeats 20 for him and Jude Arthurs. Keep review flag."
+    }
+  ],
+  "otherReviews": [
+    {
+      "clubId": "wrexham",
+      "player": "Arthur Okonkwo",
+      "kind": "replacement_candidate",
+      "candidate": "Anthony Patterson",
+      "candidateShirt": 22,
+      "sourceDate": "2026-08-11",
+      "sourceUrl": "https://www.wrexhamafc.co.uk/teams/mens-team/anthonypatterson",
+      "crossChecks": [
+        "https://www.wrexhamafc.co.uk/news/2026/december/07/Phil-Parkinson---The-challenge-is-to-keep-the-run-going-/",
+        "https://www.footballshirtandprint.co.uk/players/anthony-patterson"
+      ],
+      "note": "Club profile states Patterson signed 11 August; Wrexham confirm Okonkwo is on loan at Charlton. Candidate only, do not inherit the outgoing valuation or ratings."
+    },
+    {
+      "clubId": "shrewsbury-town",
+      "player": "Jay Snook",
+      "kind": "loan_review",
+      "sourceDate": "2026-08-03",
+      "sourceUrl": "https://www.shrewsburytown.com/news/2026/august/03/striker-jay-snook-joins-nuneaton-town-on-loan",
+      "crossChecks": [
+        "https://panda-fiddle-fmas.squarespace.com/news/jay-snook-in-on-loan",
+        "https://www.footballwebpages.co.uk/match/2026-2027/northern-premier-league-west-division/lower-breck/newcastle-town/596739"
+      ],
+      "note": "Both clubs reported Nuneaton loan; December 11 match sheet lists Jay Snook scoring for Newcastle Town. Current loan terms need confirmation. No attributable market valuation; do not treat salary as value."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "George Williams",
+      "kind": "valuation_identity_review",
+      "sourceDate": "2026-07",
+      "sourceUrl": "https://grecianarchive.exeter.ac.uk/items/show/20664",
+      "crossChecks": [
+        "https://www.goal.com/en-gb/team/exeter/squad/dv9l02o316cd9hbkxaho2u12f",
+        "https://www.soccerway.com/player/williams-george/tthX26nd/"
+      ],
+      "note": "Exeter scholar, #44 in independent roster. Soccerway value is for senior Hednesford namesake, not this person. Keep market value null; Wales nationality also requires independent confirmation."
+    }
+  ]
+}
