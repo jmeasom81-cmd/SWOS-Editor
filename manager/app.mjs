@@ -23,24 +23,35 @@ async function checkEngine(){
  }catch(e){connection=null;engineNote=e.message}
  finally{engineChecking=false;render()}
 }
-async function playExternal(){
- if(engineBusy||!connection)return;
- engineBusy=true;error='';engineNote='Waiting for the external adapter. Your career has not advanced.';render();
- try{
-  const request=X.matchRequest(state),copy=structuredClone(state);
-  const response=await fetch('./api/engine/match',{method:'POST',headers:{'Content-Type':'application/json','X-Match-Token':connection.token},body:JSON.stringify(request),signal:AbortSignal.timeout(connection.timeout+15000)});
+async function playExternal(weeks=1){
+ if(engineBusy||engineChecking||!connection||!localCompanion)return;
+ const adapter=connection,start=state.round;
+ engineBusy=true;stopRun=false;runningBatch=weeks>1;error='';runNote='';
+ engineNote='Waiting for the external adapter. Your career has not advanced.';render();
+ const dispatch=async request=>{
+  const response=await fetch('./api/engine/match',{method:'POST',headers:{'Content-Type':'application/json','X-Match-Token':adapter.token},body:JSON.stringify(request),signal:AbortSignal.timeout(adapter.timeout+15000)});
   const result=await response.json();
   if(!response.ok)throw Error(result.error||'External match failed');
-  if(result.engine!==connection.engine)throw Error('External adapter identity changed');
-  X.applyExternalResult(copy,request,result);
-  state=S.saveCareer(localStorage,copy);draft=[...state.lineup];
-  engineNote='External result recorded automatically from '+result.engine+'.';
- }catch(e){error=e.message+' — career not advanced by this request.';engineNote='You can retry the same fixture or check the connection.'}
- finally{engineBusy=false;render()}
+  return result;
+ };
+ try{
+  await X.runAdapterWeeks({initial:state,weeks,engine:adapter.engine,dispatch,stop:()=>stopRun,
+   save:s=>S.saveCareer(localStorage,s),
+   onWeek:(s,count)=>{
+    state=s;draft=[...s.lineup];
+    engineNote='Saved through week '+s.round+' · '+count+' adapter results from '+adapter.engine+'.';
+    if(runningBatch)render();
+   }});
+  if(weeks===1)engineNote='External result recorded automatically from '+adapter.engine+'.';
+  if(stopRun)engineNote+=' Stopped.';
+ }catch(e){
+  error=e.message+(start===state.round?' — career not advanced by this request.':' — saved through week '+state.round+'. No score substituted.');
+  engineNote='Check the connection before retrying the outstanding match.';
+ }finally{engineBusy=false;runningBatch=false;render()}
 }
 function enginePanel(){
  const note=engineNote||(localCompanion?'Check the local companion to connect your configured adapter.':'Touchline 90 runs here. Connecting a separate game requires the local companion and a compatible adapter.');
- return '<section class="engine-panel"><h3>External match engine</h3><p role="status">'+esc(note)+'</p><div class="row">'+button(engineBusy?'External match running…':'Play via external engine','engineplay','class="primary"',!connection||engineBusy||engineChecking)+button(engineChecking?'Checking…':'Check connection','enginecheck','',engineBusy||engineChecking)+'</div><small>Touchline 90 simulates a full match with your XI and tactics. Original SWOS compatibility remains unverified.</small></section>';
+ return '<section class="engine-panel"><h3>External match engine</h3><p role="status">'+esc(note)+'</p><div class="row">'+button(engineBusy?'External match running…':'Play via external engine','engineplay','class="primary"',!connection||engineBusy||engineChecking||!E.nextFixture(state))+(connection?button('Adapter · up to 5 weeks','enginefive','',engineBusy||engineChecking):'')+button(engineChecking?'Checking…':'Check connection','enginecheck','',engineBusy||engineChecking)+'</div><small>Adapter batches keep your XI and tactics, save each week and skip breaks. Other fixtures are simulated. Original SWOS compatibility remains unverified.</small></section>';
 }
 const club=id=>state.clubs.find(c=>c.id===id);
 const own=()=>club(state.clubId);
@@ -97,11 +108,26 @@ let researchClub='',researchFilter='all';
 function researchPanel(){
  const c=data.clubs.find(c=>c.id===researchClub)||data.clubs[0],k=c.kit;
  const link=(url,t)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':'Check';
- const filter=p=>researchFilter==='all'||(researchFilter==='roles'?p.roleStatus!=='Compatible':researchFilter==='prices'?p.etv==null&&p.value==null:!!p.review);
+ const filters={all:()=>true,roles:p=>['No source','Check role'].includes(p.roleStatus),prices:p=>p.etv==null&&p.value==null,
+  membership:p=>!!p.review,countries:p=>p.countryReview,observations:p=>p.estimates?.length,performance:p=>p.performance?.length,official:p=>p.official};
+ const filter=filters[researchFilter]||filters.all;
+ const evidence=p=>{
+  const o=p.official;
+  const items=[];
+  if(o)items.push(link(o.url,'Official list')+' · '+esc(o.name)+' #'+o.shirt+' · '+o.role+' '+esc(o.country||'')+' · '+o.checked);
+  if(p.countryReview)items.push('Football country differs from stored nationality. Check before editing.');
+  if(p.changeUrl)items.push(link(p.changeUrl,'Selection evidence')+(p.previousShirt?' · was #'+p.previousShirt:'')+(p.previousName?' · '+link(p.departureUrl,'Replaced '+p.previousName):''));
+  if(p.followUp)items.push(link(p.followUp.sourceUrl,p.followUp.evidenceDate)+' · '+esc(p.followUp.note));
+  if(p.estimateStatus)items.push('Review only · '+esc(p.estimateStatus.replaceAll('_',' '))+' · checked '+p.estimateChecked+' '+esc(p.estimateNote));
+  for(const e of p.estimates||[])items.push(link(e.url,e.provider)+' · '+esc(e.sourceName)+' · '+amount(e.eur)+' · '+(e.lastChange||'date unknown'));
+  const labels={goals90:'Goals / 90',passes90:'Accurate passes / 90',tackles90:'Tackles / 90',savePct:'Save %',goals:'League goals'};
+  for(const e of p.performance||[])items.push(link(e.url,labels[e.metric])+' · '+e.value+(e.bonus?' · model +'+e.bonus+' '+e.skill:''));
+  return items.length?'<details><summary>Sources ('+items.length+')</summary>'+items.map(v=>'<p>'+v+'</p>').join('')+'</details>':'—';
+ };
  const filtered=c.players.filter(filter);
  const all=data.clubs.flatMap(t=>t.players).filter(filter).length;
  const amount=v=>v==null?'—':'€'+v.toLocaleString('en-GB');
- return '<section class="card report"><div class="eyebrow">2026/27 · Starting database</div><div class="row spaced"><h2>'+esc(c.name)+'</h2>'+button('Back to careers','home')+'</div><div class="row"><select aria-label="Research club" id="researchClub">'+[...data.clubs].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>opt(x.id,x.name,c.id)).join('')+'</select><select id="researchFilter" aria-label="Evidence filter">'+[['all','All players'],['roles','Check positions'],['prices','No value in either source'],['membership','Check registration']].map(([id,label])=>opt(id,label,researchFilter)).join('')+'</select><a href="./research.csv"  download>Download all 92 clubs (CSV)</a></div><p>'+link(k.url,'Home kit')+' · '+esc(k.shirt)+'<br>Shorts · '+esc(k.shorts)+' &nbsp; Socks · '+esc(k.socks)+' (game palette)</p><p>'+link(c.priceUrl,'FootballTransfers')+' positions and estimated transfer values in euros · checked '+esc(data.checked)+'. Older sterling figures are separate. A dash means unknown. Ratings are game estimates.</p><p>'+(c.roleUrl?link(c.roleUrl,'FootballSquads')+' · G keeper, D defender, M midfield, F forward. Football nation may differ from citizenship.':'')+'</p><b>'+filtered.length+' here · '+all+' across 92 clubs</b><div class="scroll"><table><thead><tr><th>No.</th><th>Player</th><th>Game</th><th>ETV role</th><th>Season role</th><th>Review</th><th>ETV</th><th>Prior £m</th><th>Rating</th><th>Squad</th></tr></thead><tbody>'+filtered.map(p=>'<tr><td>'+esc(p.shirt)+'</td><td>'+esc(p.name)+'<br><small>'+esc(p.nationality)+'</small></td><td>'+p.label+'</td><td>'+esc(p.publishedPosition||'—')+'</td><td>'+esc(p.seasonRole||'—')+' '+esc(p.nationCode||'')+'</td><td>'+esc(p.roleStatus)+'</td><td>'+amount(p.etv)+'</td><td>'+esc(p.value??'—')+'</td><td><details><summary>'+p.profile.rating+'</summary>Pass '+p.profile.passing+' · Finish '+p.profile.finishing+' · Defend '+p.profile.defending+' · GK '+p.profile.keeping+'</details></td><td>'+ (p.review?esc(p.review):link(p.squadUrl,'Evidence'))+'</td></tr>').join('')+'</tbody></table></div></section>';
+ return '<section class="card report"><div class="eyebrow">2026/27 · Starting database</div><div class="row spaced"><h2>'+esc(c.name)+'</h2>'+button('Back to careers','home')+'</div><div class="row"><select aria-label="Research club" id="researchClub">'+[...data.clubs].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>opt(x.id,x.name,c.id)).join('')+'</select><select id="researchFilter" aria-label="Evidence filter">'+[['all','All players'],['roles','Check positions'],['prices','No value in either source'],['membership','Check registration'],['countries','Country differences'],['official','Official lists'],['observations','Other estimates'],['performance','Performance data']].map(([id,label])=>opt(id,label,researchFilter)).join('')+'</select><a href="./research.csv"  download>Download all 92 clubs (CSV)</a></div><p>'+link(k.url,'Home kit')+' · '+esc(k.shirt)+'<br>Shorts · '+(k.components.shorts?link(k.components.shorts,k.shorts):esc(k.shorts))+' &nbsp; Socks · '+(k.components.socks?link(k.components.socks,k.socks):esc(k.socks))+' (game palette)</p><p>'+link(c.priceUrl,'FootballTransfers')+' positions and estimated transfer values in euros · checked '+esc(data.checked)+'. Older sterling figures are separate. A dash means unknown. Other estimates are for review only. FotMob league observations checked 16 December 2026 inform provisional skills. Football country does not establish citizenship.</p><p>'+(c.roleUrl?link(c.roleUrl,'FootballSquads')+' · G keeper, D defender, M midfield, F forward. Football nation may differ from citizenship.':'')+'</p><b>'+filtered.length+' here · '+all+' across 92 clubs</b><div class="scroll"><table><thead><tr><th>No.</th><th>Player</th><th>Game</th><th>ETV role</th><th>Season role</th><th>Review</th><th>ETV</th><th>Prior £m</th><th>Rating</th><th>Squad</th><th>Evidence</th></tr></thead><tbody>'+filtered.map(p=>'<tr><td>'+esc(p.shirt)+'</td><td>'+esc(p.name)+'<br><small>'+esc(p.nationality)+'</small></td><td>'+p.label+'</td><td>'+esc(p.publishedPosition||'—')+'</td><td>'+esc(p.seasonRole||'—')+' '+esc(p.nationCode||'')+'</td><td>'+esc(p.roleStatus)+'</td><td>'+amount(p.etv)+'</td><td>'+esc(p.value??'—')+'</td><td><details><summary>'+p.profile.rating+'</summary>Pass '+p.profile.passing+' · Finish '+p.profile.finishing+' · Defend '+p.profile.defending+' · GK '+p.profile.keeping+'</details></td><td>'+ (p.review?esc(p.review):link(p.squadUrl,'Evidence'))+'</td><td>'+evidence(p)+'</td></tr>').join('')+'</tbody></table></div></section>';
 }
 function home(){
  if(researchClub)return researchPanel();
@@ -114,7 +140,7 @@ function top(){
 }
 function overview(){
  const f=E.nextFixture(state),last=state.results.filter(r=>r.home===state.clubId||r.away===state.clubId).slice(-5).reverse(),complete=state.round===46;
- const match=complete?'<div class="eyebrow">Season complete</div><h2>Ready for the next chapter?</h2><p>Final tables determine promotions and relegations. Your career, players and finances carry forward.</p>'+button('Start next season','season','class="primary"'):f?'<div class="eyebrow">Next fixture · '+(state.round+1)+'</div><h2>'+esc(club(f.home).name)+' v '+esc(club(f.away).name)+'</h2><p>'+esc(state.formation)+' · '+esc(state.style)+' · '+state.lineup.length+' selected</p><div class="row">'+button(engineBusy?'Playing…':'Play automatic match','automatic','class="primary"',engineBusy||engineChecking)+button('Quick sim','advance','',engineBusy)+button('Set up squad','nav','data-page="Squad"')+'</div>'+enginePanel()+'<details><summary>Enter a result played elsewhere</summary><form id="external" class="row" style="margin-top:10px"><label>Home goals<input name="hg" type="number" min="0" max="30" value="0" required></label><label>Away goals<input name="ag" type="number" min="0" max="30" value="0" required></label><button type="submit">Record result & advance</button></form><small>Manual result only. No external game connection is claimed.</small></details>':'<div class="eyebrow">Calendar break</div><h2>No league fixture this week</h2><p>Other divisions continue playing. Your squad recovers fitness.</p>'+button('Advance week','advance','class="primary"');
+ const match=complete?'<div class="eyebrow">Season complete</div><h2>Ready for the next chapter?</h2><p>Final tables determine promotions and relegations. Your career, players and finances carry forward.</p>'+button('Start next season','season','class="primary"'):f?'<div class="eyebrow">Next fixture · '+(state.round+1)+'</div><h2>'+esc(club(f.home).name)+' v '+esc(club(f.away).name)+'</h2><p>'+esc(state.formation)+' · '+esc(state.style)+' · '+state.lineup.length+' selected</p><div class="row">'+button(engineBusy?'Playing…':'Play automatic match','automatic','class="primary"',engineBusy||engineChecking)+button('Quick sim','advance','',engineBusy)+button('Set up squad','nav','data-page="Squad"')+'</div>'+enginePanel()+'<details><summary>Enter a result played elsewhere</summary><form id="external" class="row" style="margin-top:10px"><label>Home goals<input name="hg" type="number" min="0" max="30" value="0" required></label><label>Away goals<input name="ag" type="number" min="0" max="30" value="0" required></label><button type="submit">Record result & advance</button></form><small>Manual result only. No external game connection is claimed.</small></details>':'<div class="eyebrow">Calendar break</div><h2>No league fixture this week</h2><p>Other divisions continue playing. Your squad recovers fitness.</p>'+button('Advance week','advance','class="primary"')+(localCompanion?enginePanel():'');
  return '<section class="hero">'+match+(complete?'':batchPanel())+'</section>'+reportPanel(last[0])+statsPanel()+'<div class="split"><section class="card"><h2>Recent results</h2>'+(last.length?last.map(r=>'<div class="score"><span>'+esc(club(r.home).name)+'</span><span class="number">'+r.hg+'–'+r.ag+'</span><span>'+esc(club(r.away).name)+'</span></div><small>Week '+(r.round+1)+' · '+esc(r.method)+(r.engine?' · '+esc(r.engine):'')+'</small>').join(''):'<p>No matches played. Begin your season!</p>')+'</section><section class="card"><h2>Manager briefing</h2><p>'+esc(state.notice)+'</p><p>Transfer window: <b class="'+(E.transferWindow(state)?'good':'warn')+'">'+(E.transferWindow(state)?'OPEN':'CLOSED')+'</b></p><p>Squad size: '+E.squad(state).length+' · Weekly wages: '+money(E.wageBill(state))+'</p><p>Contract expiries at season end automatically extend at existing wage in this version.</p><p>League format: home and away; three promoted/relegated automatically; no playoffs or cups in this first release.</p></section></div><section class="card"><h2>Football world news</h2>'+((state.worldNews?.length)?state.worldNews.slice(0,8).map(n=>'<p><small>'+n.season+' · '+(n.round===46?'Season end':'Week '+(n.round+1))+'</small><br>'+esc(n.description)+'</p>').join(''):'<p>Other clubs are preparing for the season. Transfer activity appears here.</p>')+'</section>';
 }
 function squadPage(){
@@ -157,6 +183,7 @@ root.addEventListener('click',e=>{
   else if(a==='nav'){page=b.dataset.page;error='';if(page==='Squad')draft=[...state.lineup];render()}
   else if(a==='enginecheck')checkEngine();
   else if(a==='engineplay')playExternal();
+  else if(a==='enginefive')playExternal(5);
   else if(a==='advance')commit(s=>E.advance(s));
   else if(a==='season')commit(s=>E.nextSeason(s));
   else if(a==='auto'){draft=E.autoLineup(state);render()}

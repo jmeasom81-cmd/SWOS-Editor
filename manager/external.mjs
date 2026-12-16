@@ -46,3 +46,23 @@ export function applyExternalResult(s,req,result){
  own.method='external-automatic';own.engine=r.engine;own.requestId=r.requestId;
  return E.validateCareer(s);
 }
+
+// Local adapter only. No fallback result, simulator or generated event data.
+export async function runAdapterWeeks({initial,weeks,engine,dispatch,save,stop=()=>false,onWeek=()=>{}}){
+ if(!validEngine(engine)||!Number.isSafeInteger(weeks)||weeks<1||weeks>5)throw Error('Invalid adapter batch');
+ let current=initial,played=0;
+ const end=Math.min(46,initial.round+weeks);
+ while(current.round<end&&!stop()){
+  const next=structuredClone(current);
+  if(E.nextFixture(next)){
+   const request=matchRequest(next);
+   const result=await dispatch(structuredClone(request));
+   if(result?.engine!==engine)throw Error('External adapter identity changed');
+   applyExternalResult(next,request,result);
+   played++;
+  }else E.advance(next);
+  current=await save(next);
+  onWeek(current,played);
+ }
+ return current;
+}

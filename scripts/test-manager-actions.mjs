@@ -28,6 +28,15 @@ for(const club of data.clubs){
 }
 await events.change({target:{id:'researchFilter',value:'prices'}});
 assert.ok(root.innerHTML.includes(data.clubs.flatMap(t=>t.players).filter(p=>p.etv==null&&p.value==null).length+' across 92 clubs'));
+for(const [filter,count] of Object.entries({official:888,performance:409,membership:30,countries:2,observations:79,roles:77})){
+ await events.change({target:{id:'researchFilter',value:filter}});
+ assert.ok(root.innerHTML.includes(count+' across 92 clubs'),filter);
+}
+await events.change({target:{id:'researchFilter',value:'all'}});
+await events.change({target:{id:'researchClub',value:'tranmere-rovers'}});
+assert.match(root.innerHTML,/Coniah Boyce-Clarke/);
+assert.match(root.innerHTML,/125,000/);
+assert.match(root.innerHTML,/Replaced Joe Murphy/);
 click('home');click('load',c.careerId);
 click('runfive');
 assert.match(root.innerHTML,/Stop after this week/);

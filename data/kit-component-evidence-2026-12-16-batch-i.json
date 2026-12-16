@@ -1,0 +1,33 @@
+{
+  "season": "2026/27",
+  "checkedAt": "2026-12-16",
+  "entries": [
+    {
+      "clubId": "afc-wimbledon",
+      "shorts": 5,
+      "socks": 5,
+      "componentSources": {
+        "shorts": "https://www.barnsleyfc.co.uk/news/2026/november/27/afc-wimbledon-v-barnsley---how-to-watch--team-news--kit-colours--key-information/",
+        "socks": "https://www.barnsleyfc.co.uk/news/2026/november/27/afc-wimbledon-v-barnsley---how-to-watch--team-news--kit-colours--key-information/"
+      },
+      "coverageDate": "2026-11-27",
+      "corroboration": [],
+      "note": "Barnsley identify the Wimbledon home pairing as navy shirts, shorts and socks. SWOS uses blue throughout and omits the yellow trim."
+    },
+    {
+      "clubId": "west-bromwich-albion",
+      "shorts": 1,
+      "socks": 2,
+      "componentSources": {
+        "shorts": "https://shop.wba.co.uk/kit/home-kit/adults/5797_wba-2627-adult-home-shorts.html",
+        "socks": "https://about.macron.com/en/news/kit-launches/west-bromwich-albion-fc-2026-27-home-kit/"
+      },
+      "coverageDate": "2026-07-16",
+      "corroboration": [
+        "https://www.thekitman.co.uk/west-bromwich-albion-unveil-2026-27-macron-home-kit/",
+        "https://about.macron.com/en/news/kit-launches/west-bromwich-albion-fc-2026-27-home-kit/"
+      ],
+      "note": "The club shop lists white adult home shorts. The Kitman identifies white as the standard pairing on 16 July. Macron also offers navy shorts. Navy socks are approximated with black."
+    }
+  ]
+}

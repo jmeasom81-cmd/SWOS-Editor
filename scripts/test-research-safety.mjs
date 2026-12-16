@@ -237,7 +237,12 @@ assert.ok(master.clubs.filter(c=>c.division==='Premier League').every(c=>kitRese
 assert.ok(master.clubs.filter(c=>c.division==='Championship').every(c=>kitResearch.clubs.some(k=>k.clubId===c.clubId)),'All 24 Championship clubs must now have sourced home shirts');
 assert.equal(checkKit('watford').socks,9,'Official Watford yellow socks');
 assert.equal(checkKit('portsmouth').shorts,1,'Official Portsmouth white shorts');
-assert.equal(checkKit('west-bromwich-albion').shorts,null,'West Brom shorts have two official alternatives: retain explicit uncertainty');
+assert.equal(checkKit('west-bromwich-albion').shorts,1,'Standard white shorts with navy alternative');
+const wba=kitResearch.clubs.find(c=>c.clubId==='west-bromwich-albion');
+assert.match(wba.note,/also offers navy shorts/);
+assert.match(wba.componentSources.shorts,/^https:\/\/shop\.wba\.co\.uk\//);
+assert.equal(checkKit('afc-wimbledon').shorts,5);
+assert.equal(checkKit('afc-wimbledon').socks,5);
 assert.ok(master.clubs.filter(c=>c.division==='League One').slice(0,15).every(c=>kitResearch.clubs.some(k=>k.clubId===c.clubId)),'First 15 League One clubs must have sourced 2026/27 home shirts');
 assert.equal(checkKit('bradford-city').shorts,2,'Bradford City official black shorts');
 assert.equal(checkKit('blackpool').socks,3,'Blackpool official tangerine socks');

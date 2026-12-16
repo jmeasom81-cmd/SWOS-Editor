@@ -1,0 +1,1323 @@
+{
+  "season": "2026/27",
+  "checkedAt": "2026-12-16",
+  "policy": "Club and Premier League squad snapshots, not permanent registrations. Football country as displayed, never an inference about citizenship. Undated pages use retrieval date only.",
+  "columns": [
+    "player",
+    "publishedName",
+    "shirt",
+    "role",
+    "footballCountry"
+  ],
+  "clubs": [
+    {
+      "id": "arsenal",
+      "url": "https://www.premierleague.com/en/clubs/3/arsenal/squad",
+      "rows": [
+        ["David Raya", "David Raya", 1, "G", "Spain"],
+        ["Kepa Arrizabalaga", "Kepa Arrizabalaga", 13, "G", "Spain"],
+        ["William Saliba", "William Saliba", 2, "D", "France"],
+        ["Gabriel Magalhaes", "Gabriel Magalhães", 6, "D", "Brazil"],
+        ["Jurrien Timber", "Jurriën Timber", 12, "D", "Netherlands"],
+        ["Riccardo Calafiori", "Riccardo Calafiori", 33, "D", "Italy"],
+        ["Piero Hincapie", "Piero Hincapié", 5, "D", "Ecuador"],
+        ["Cristhian Mosquera", "Cristhian Mosquera", 3, "D", "Spain"],
+        ["Declan Rice", "Declan Rice", 41, "M", "England"],
+        ["Martin Zubimendi", "Martín Zubimendi", 36, "M", "Spain"],
+        ["Martin Odegaard", "Martin Ødegaard", 8, "M", "Norway"],
+        ["Eberechi Eze", "Eberechi Eze", 10, "M", "England"],
+        ["Noni Madueke", "Noni Madueke", 20, "F", "England"],
+        ["Mikel Merino", "Mikel Merino", 23, "M", "Spain"],
+        ["Bukayo Saka", "Bukayo Saka", 7, "F", "England"],
+        ["Viktor Gyokeres", "Viktor Gyökeres", 14, "F", "Sweden"]
+      ]
+    },
+    {
+      "id": "liverpool",
+      "url": "https://www.premierleague.com/en/clubs/14/liverpool/squad",
+      "rows": [
+        ["Alisson Becker", "Alisson Becker", 1, "G", "Brazil"],
+        ["Giorgi Mamardashvili", "Giorgi Mamardashvili", 25, "G", "Georgia"],
+        ["Virgil van Dijk", "Virgil van Dijk", 4, "D", "Netherlands"],
+        ["Milos Kerkez", "Milos Kerkez", 6, "D", "Hungary"],
+        ["Jeremie Frimpong", "Jeremie Frimpong", 30, "D", "Netherlands"],
+        ["Joe Gomez", "Joe Gomez", 2, "D", "England"],
+        ["Jeremy Jacquet", "Jérémy Jacquet", 5, "D", "France"],
+        ["Florian Wirtz", "Florian Wirtz", 7, "M", "Germany"],
+        ["Dominik Szoboszlai", "Dominik Szoboszlai", 8, "M", "Hungary"],
+        ["Alexis Mac Allister", "Alexis Mac Allister", 10, "M", "Argentina"],
+        ["Ryan Gravenberch", "Ryan Gravenberch", 38, "M", "Netherlands"],
+        ["Victor Munoz", "Víctor Muñoz", 23, "F", "Spain"],
+        ["Alexander Isak", "Alexander Isak", 9, "F", "Sweden"],
+        ["Cody Gakpo", "Cody Gakpo", 18, "F", "Netherlands"],
+        ["Hugo Ekitike", "Hugo Ekitiké", 22, "F", "France"],
+        ["Federico Chiesa", "Federico Chiesa", 14, "F", "Italy"]
+      ]
+    },
+    {
+      "id": "aston-villa",
+      "url": "https://www.premierleague.com/en/clubs/7/aston-villa/squad",
+      "rows": [
+        ["Zion Suzuki", "Zion Suzuki", 1, "G", "Japan"],
+        ["Marco Bizot", "Marco Bizot", 40, "G", "Netherlands"],
+        ["Matty Cash", "Matty Cash", 2, "D", "Poland"],
+        ["Pau Torres", "Pau Torres", 14, "D", "Spain"],
+        ["Ian Maatsen", "Ian Maatsen", 22, "D", "Netherlands"],
+        ["Aaron Wan-Bissaka", "Aaron Wan-Bissaka", 29, "D", "DR Congo"],
+        ["Matteo Ruggeri", "Matteo Ruggeri", 13, "D", "Italy"],
+        ["Boubacar Kamara", "Boubacar Kamara", 8, "M", "France"],
+        ["John McGinn", "John McGinn", 7, "M", "Scotland"],
+        ["Leon Goretzka", "Leon Goretzka", 27, "M", "Germany"],
+        ["Joao Gomes", "João Gomes", 35, "M", "Brazil"],
+        ["Lamare Bogarde", "Lamare Bogarde", 26, "M", "Netherlands"],
+        ["Emiliano Buendia", "Emiliano Buendía", 10, "M", "Argentina"],
+        ["Nicolas Jackson", "Nicolas Jackson", 11, "F", "Senegal"],
+        ["Alejandro Garnacho", "Alejandro Garnacho", 17, "F", "Argentina"],
+        ["Tammy Abraham", "Tammy Abraham", 18, "F", "England"]
+      ]
+    },
+    {
+      "id": "man-city",
+      "url": "https://www.premierleague.com/en/clubs/43/manchester-city/squad",
+      "rows": [
+        ["Gianluigi Donnarumma", "Gianluigi Donnarumma", 1, "G", "Italy"],
+        ["Geronimo Rulli", "Gerónimo Rulli", 28, "G", "Argentina"],
+        ["Ruben Dias", "Rúben Dias", 3, "D", "Portugal"],
+        ["Marc Guehi", "Marc Guéhi", 6, "D", "England"],
+        ["Rayan Ait-Nouri", "Rayan Aït-Nouri", 21, "D", "Algeria"],
+        ["Josko Gvardiol", "Josko Gvardiol", 24, "D", "Croatia"],
+        ["Rico Lewis", "Rico Lewis", 82, "D", "England"],
+        ["Elliot Anderson", "Elliot Anderson", 5, "M", "England"],
+        ["Enzo Fernandez", "Enzo Fernández", 17, "M", "Argentina"],
+        ["Rayan Cherki", "Rayan Cherki", 10, "M", "France"],
+        ["Phil Foden", "Phil Foden", 47, "M", "England"],
+        ["Matheus Nunes", "Matheus Nunes", 27, "M", "Portugal"],
+        ["Jeremy Doku", "Jérémy Doku", 11, "F", "Belgium"],
+        ["Iliman Ndiaye", "Iliman Ndiaye", 7, "F", "Senegal"],
+        ["Antoine Semenyo", "Antoine Semenyo", 42, "F", "Ghana"],
+        ["Erling Haaland", "Erling Haaland", 9, "F", "Norway"]
+      ]
+    },
+    {
+      "id": "man-utd",
+      "url": "https://www.premierleague.com/en/clubs/1/manchester-united/squad",
+      "rows": [
+        ["Senne Lammens", "Senne Lammens", 1, "G", "Belgium"],
+        ["Karl Darlow", "Karl Darlow", 12, "G", "Wales"],
+        ["Diogo Dalot", "Diogo Dalot", 2, "D", "Portugal"],
+        ["Matthijs de Ligt", "Matthijs de Ligt", 4, "D", "Netherlands"],
+        ["Lisandro Martinez", "Lisandro Martínez", 6, "D", "Argentina"],
+        ["Patrick Dorgu", "Patrick Dorgu", 13, "D", "Denmark"],
+        ["Noussair Mazraoui", "Noussair Mazraoui", 3, "D", "Morocco"],
+        ["Bruno Fernandes", "Bruno Fernandes", 8, "M", "Portugal"],
+        ["Youri Tielemans", "Youri Tielemans", 18, "M", "Belgium"],
+        ["Andrey Santos", "Andrey Santos", 17, "M", "Brazil"],
+        ["Carlos Baleba", "Carlos Baleba", 20, "M", "Cameroon"],
+        ["Manuel Ugarte", "Manuel Ugarte", 25, "M", "Uruguay"],
+        ["Bryan Mbeumo", "Bryan Mbeumo", 19, "F", "Cameroon"],
+        ["Matheus Cunha", "Matheus Cunha", 10, "F", "Brazil"],
+        ["Benjamin Sesko", "Benjamin Sesko", 30, "F", "Slovenia"],
+        ["Amad Diallo", "Amad Diallo", 16, "F", "Cote d’Ivoire"]
+      ]
+    },
+    {
+      "id": "everton",
+      "url": "https://www.premierleague.com/en/clubs/11/everton/squad",
+      "rows": [
+        ["Jordan Pickford", "Jordan Pickford", 1, "G", "England"],
+        ["Mark Travers", "Mark Travers", 12, "G", "Ireland"],
+        ["Jarrad Branthwaite", "Jarrad Branthwaite", 4, "D", "England"],
+        ["James Tarkowski", "James Tarkowski", 6, "D", "England"],
+        ["Michael Keane", "Michael Keane", 5, "D", "England"],
+        ["Vitalii Mykolenko", "Vitalii Mykolenko", 16, "D", "Ukraine"],
+        ["Jake O'Brien", "Jake O'Brien", 15, "D", "Ireland"],
+        ["James Garner", "James Garner", 37, "M", "England"],
+        ["Hayden Hackney", "Hayden Hackney", 30, "M", "England"],
+        ["Kiernan Dewsbury-Hall", "Kiernan Dewsbury-Hall", 8, "M", "England"],
+        ["Merlin Rohl", "Merlin Röhl", 34, "M", "Germany"],
+        ["Tyrique George", "Tyrique George", 19, "F", "England"],
+        ["Tyler Dibling", "Tyler Dibling", 20, "F", "England"],
+        ["Thierno Barry", "Thierno Barry", 11, "F", "France"],
+        ["Harrison Armstrong", "Harrison Armstrong", 45, "M", "England"]
+      ]
+    },
+    {
+      "id": "newcastle",
+      "url": "https://www.premierleague.com/en/clubs/4/newcastle-united/squad",
+      "rows": [
+        ["Lukas Hornicek", "Lukás Hornícek", 21, "G", "Czech Republic"],
+        ["Nick Pope", "Nick Pope", 1, "G", "England"],
+        ["Malick Thiaw", "Malick Thiaw", 12, "D", "Germany"],
+        ["Sven Botman", "Sven Botman", 4, "D", "Netherlands"],
+        ["Fabian Schar", "Fabian Schär", 5, "D", "Switzerland"],
+        ["Dan Burn", "Dan Burn", 33, "D", "England"],
+        ["Lewis Hall", "Lewis Hall", 3, "D", "England"],
+        ["Tino Livramento", "Tino Livramento", 2, "D", "England"],
+        ["Jacob Ramsey", "Jacob Ramsey", 41, "M", "England"],
+        ["Joelinton", "Joelinton", 7, "M", "Brazil"],
+        ["Joe Willock", "Joe Willock", 28, "M", "England"],
+        ["Harvey Barnes", "Harvey Barnes", 11, "M", "England"],
+        ["Anthony Elanga", "Anthony Elanga", 19, "F", "Sweden"],
+        ["Jacob Murphy", "Jacob Murphy", 23, "M", "England"],
+        ["William Osula", "William Osula", 10, "F", "Denmark"],
+        ["Yoane Wissa", "Yoane Wissa", 9, "F", "DR Congo"]
+      ]
+    },
+    {
+      "id": "tottenham",
+      "url": "https://www.premierleague.com/en/clubs/6/tottenham-hotspur/squad",
+      "rows": [
+        ["Antonin Kinsky", "Antonín Kinsky", 31, "G", "Czech Republic"],
+        ["Martin Dubravka", "Martin Dúbravka", 39, "G", "Slovakia"],
+        ["Jan Paul van Hecke", "Jan Paul van Hecke", 6, "D", "Netherlands"],
+        ["Marcos Senesi", "Marcos Senesi", 5, "D", "Argentina"],
+        ["Destiny Udogie", "Destiny Udogie", 13, "D", "Italy"],
+        ["Andy Robertson", "Andy Robertson", 3, "D", "Scotland"],
+        ["Pedro Porro", "Pedro Porro", 23, "D", "Spain"],
+        ["Sandro Tonali", "Sandro Tonali", 16, "M", "Italy"],
+        ["Rodrigo Bentancur", "Rodrigo Bentancur", 30, "M", "Uruguay"],
+        ["Mateus Fernandes", "Mateus Fernandes", 18, "M", "Portugal"],
+        ["Conor Gallagher", "Conor Gallagher", 8, "M", "England"],
+        ["Xavi Simons", "Xavi Simons", 7, "M", "Netherlands"],
+        ["Mohammed Kudus", "Mohammed Kudus", 20, "M", "Ghana"],
+        ["Dejan Kulusevski", "Dejan Kulusevski", 21, "M", "Sweden"],
+        ["Wilson Odobert", "Wilson Odobert", 28, "F", "France"],
+        ["Dominic Solanke", "Dominic Solanke", 19, "F", "England"]
+      ]
+    },
+    {
+      "id": "chelsea",
+      "url": "https://www.premierleague.com/en/clubs/8/chelsea/squad",
+      "rows": [
+        ["Cole Palmer", "Cole Palmer", 10, "M", "England"],
+        ["Moises Caicedo", "Moisés Caicedo", 25, "M", "Ecuador"],
+        ["Morgan Rogers", "Morgan Rogers", 17, "M", "England"],
+        ["Joao Pedro", "João Pedro", 9, "F", "Brazil"],
+        ["Pedro Neto", "Pedro Neto", 7, "F", "Portugal"],
+        ["Jamie Gittens", "Jamie Gittens", 11, "F", "England"],
+        ["Reece James", "Reece James", 24, "D", "England"],
+        ["Levi Colwill", "Levi Colwill", 6, "D", "England"],
+        ["Wesley Fofana", "Wesley Fofana", 3, "D", "France"],
+        ["Malo Gusto", "Malo Gusto", 27, "D", "France"],
+        ["Maxence Lacroix", "Maxence Lacroix", 5, "D", "France"],
+        ["Valentin Barco", "Valentín Barco", 4, "M", "Argentina"],
+        ["Romeo Lavia", "Roméo Lavia", 45, "M", "Belgium"],
+        ["Emmanuel Emegha", "Emmanuel Emegha", 22, "F", "Netherlands"],
+        ["Teddy Sharman-Lowe", "Teddy Sharman-Lowe", 28, "G", "England"],
+        ["Gaga Slonina", "Gabriel Slonina", 44, "G", "United States"]
+      ]
+    },
+    {
+      "id": "nottingham-forest",
+      "url": "https://www.premierleague.com/en/clubs/17/nottingham-forest/squad",
+      "rows": [
+        ["Morgan Gibbs-White", "Morgan Gibbs-White", 10, "M", "England"],
+        ["Murillo", "Murillo", 5, "D", "Brazil"],
+        ["Neco Williams", "Neco Williams", 3, "D", "Wales"],
+        ["Nikola Milenkovic", "Nikola Milenkovic", 31, "D", "Serbia"],
+        ["Ousmane Diomande", "Ousmane Diomande", 2, "D", "Cote d’Ivoire"],
+        ["Dan Ndoye", "Dan Ndoye", 14, "F", "Switzerland"],
+        ["Liam Delap", "Liam Delap", 19, "F", "England"],
+        ["Callum Hudson-Odoi", "Callum Hudson-Odoi", 7, "F", "England"],
+        ["Ibrahim Sangare", "Ibrahim Sangaré", 6, "M", "Cote d’Ivoire"],
+        ["Xaver Schlager", "Xaver Schlager", 21, "M", "Austria"],
+        ["Nicolas Dominguez", "Nicolás Domínguez", 8, "M", "Argentina"],
+        ["Daniel Munoz", "Daniel Muñoz", 27, "D", "Colombia"],
+        ["Chris Wood", "Chris Wood", 9, "F", "New Zealand"],
+        ["Matz Sels", "Matz Sels", 26, "G", "Belgium"],
+        ["Ola Aina", "Ola Aina", 34, "D", "Nigeria"],
+        ["Arnaud Kalimuendo", "Arnaud Kalimuendo", 15, "F", "France"]
+      ]
+    },
+    {
+      "id": "bournemouth",
+      "url": "https://www.premierleague.com/en/clubs/91/bournemouth/squad",
+      "rows": [
+        ["Djordje Petrovic", "Djordje Petrovic", 1, "G", "Serbia"],
+        ["Michele Di Gregorio", "Michele Di Gregorio", 20, "G", "Italy"],
+        ["Julian Araujo", "Julián Araujo", 2, "D", "Mexico"],
+        ["Adrien Truffert", "Adrien Truffert", 3, "D", "France"],
+        ["Antonio Silva", "António Silva", 14, "D", "Portugal"],
+        ["Bafode Diakite", "Bafodé Diakité", 18, "D", "France"],
+        ["Juanlu Sanchez", "Juanlu Sánchez", 24, "M", "Spain"],
+        ["Lewis Cook", "Lewis Cook", 4, "M", "England"],
+        ["David Brooks", "David Brooks", 7, "M", "Wales"],
+        ["Alex Scott", "Alex Scott", 8, "M", "England"],
+        ["Ryan Christie", "Ryan Christie", 10, "M", "Scotland"],
+        ["Tyler Adams", "Tyler Adams", 12, "M", "United States"],
+        ["Evanilson", "Evanilson", 9, "F", "Brazil"],
+        ["Justin Kluivert", "Justin Kluivert", 19, "F", "Netherlands"],
+        ["Amine Adli", "Amine Adli", 21, "F", "Morocco"],
+        ["Junior Kroupi", "Junior Kroupi", 22, "F", "France"]
+      ]
+    },
+    {
+      "id": "brentford",
+      "url": "https://www.premierleague.com/en/clubs/94/brentford/squad",
+      "rows": [
+        ["Caoimhin Kelleher", "Caoimhín Kelleher", 1, "G", "Ireland"],
+        ["Hakon Valdimarsson", "Hákon Valdimarsson", 12, "G", "Iceland"],
+        ["Aaron Hickey", "Aaron Hickey", 2, "D", "Scotland"],
+        ["Rico Henry", "Rico Henry", 3, "D", "Jamaica"],
+        ["Sepp van den Berg", "Sepp van den Berg", 4, "D", "Netherlands"],
+        ["Kristoffer Ajer", "Kristoffer Ajer", 20, "D", "Norway"],
+        ["Nathan Collins", "Nathan Collins", 22, "D", "Ireland"],
+        ["Yehor Yarmoliuk", "Yehor Yarmoliuk", 6, "M", "Ukraine"],
+        ["Mathias Jensen", "Mathias Jensen", 8, "M", "Denmark"],
+        ["Fabio Carvalho", "Fábio Carvalho", 14, "M", "Portugal"],
+        ["Antoni Milambo", "Antoni Milambo", 17, "M", "Netherlands"],
+        ["Mikkel Damsgaard", "Mikkel Damsgaard", 24, "M", "Denmark"],
+        ["Kevin Schade", "Kevin Schade", 7, "M", "Germany"],
+        ["Igor Thiago", "Igor Thiago", 9, "F", "Brazil"],
+        ["Dango Ouattara", "Dango Ouattara", 11, "F", "Burkina Faso"],
+        ["Callum Wilson", "Callum Wilson", 13, "F", "England"]
+      ]
+    },
+    {
+      "id": "brighton",
+      "url": "https://www.premierleague.com/en/clubs/36/brighton/squad",
+      "rows": [
+        ["Bart Verbruggen", "Bart Verbruggen", 1, "G", "Netherlands"],
+        ["Jason Steele", "Jason Steele", 23, "G", "England"],
+        ["Lewis Dunk", "Lewis Dunk", 5, "D", "England"],
+        ["Pascal Struijk", "Pascal Struijk", 4, "D", "Netherlands"],
+        ["Olivier Boscagli", "Olivier Boscagli", 21, "D", "France"],
+        ["Maxim De Cuyper", "Maxim De Cuyper", 29, "D", "Belgium"],
+        ["Ferdi Kadioglu", "Ferdi Kadıoğlu", 24, "D", "Turkey"],
+        ["Mats Wieffer", "Mats Wieffer", 27, "M", "Netherlands"],
+        ["Pascal Gross", "Pascal Groß", 13, "M", "Germany"],
+        ["Diego Gomez", "Diego Gómez", 25, "M", "Paraguay"],
+        ["Yasin Ayari", "Yasin Ayari", 26, "M", "Sweden"],
+        ["Matt O'Riley", "Matt O'Riley", 33, "M", "Denmark"],
+        ["Kaoru Mitoma", "Kaoru Mitoma", 7, "M", "Japan"],
+        ["Yankuba Minteh", "Yankuba Minteh", 11, "F", "Gambia"],
+        ["Georginio Rutter", "Georginio Rutter", 10, "F", "France"],
+        ["Evan Ferguson", "Evan Ferguson", 28, "F", "Ireland"]
+      ]
+    },
+    {
+      "id": "crystal-palace",
+      "url": "https://www.premierleague.com/en/clubs/31/crystal-palace/squad",
+      "rows": [
+        ["Dean Henderson", "Dean Henderson", 1, "G", "England"],
+        ["Walter Benitez", "Walter Benítez", 44, "G", "Argentina"],
+        ["Tyrick Mitchell", "Tyrick Mitchell", 3, "D", "England"],
+        ["Axel Disasi", "Axel Disasi", 5, "D", "France"],
+        ["Takehiro Tomiyasu", "Takehiro Tomiyasu", 17, "D", "Japan"],
+        ["Chris Richards", "Chris Richards", 26, "D", "United States"],
+        ["Oscar Mingueza", "Óscar Mingueza", 30, "D", "Spain"],
+        ["Jefferson Lerma", "Jefferson Lerma", 8, "M", "Colombia"],
+        ["Yeremy Pino", "Yéremy Pino", 10, "M", "Spain"],
+        ["Adam Wharton", "Adam Wharton", 20, "M", "England"],
+        ["Quinten Timber", "Quinten Timber", 23, "M", "Netherlands"],
+        ["Dwight McNeil", "Dwight McNeil", 11, "F", "England"],
+        ["Eddie Nketiah", "Eddie Nketiah", 9, "F", "England"],
+        ["Jean-Philippe Mateta", "Jean-Philippe Mateta", 14, "F", "France"],
+        ["Jorgen Strand Larsen", "Jørgen Strand Larsen", 22, "F", "Norway"],
+        ["Evann Guessand", "Evann Guessand", 29, "F", "Cote d’Ivoire"]
+      ]
+    },
+    {
+      "id": "fulham",
+      "url": "https://www.premierleague.com/en/clubs/54/fulham/squad",
+      "rows": [
+        ["Bernd Leno", "Bernd Leno", 1, "G", "Germany"],
+        ["Benjamin Lecomte", "Benjamin Lecomte", 23, "G", "France"],
+        ["Kenny Tete", "Kenny Tete", 2, "D", "Netherlands"],
+        ["Calvin Bassey", "Calvin Bassey", 3, "D", "Nigeria"],
+        ["Joachim Andersen", "Joachim Andersen", 5, "D", "Denmark"],
+        ["Antonee Robinson", "Antonee Robinson", 33, "D", "United States"],
+        ["David Affengruber", "David Affengruber", 22, "D", "Austria"],
+        ["Harrison Reed", "Harrison Reed", 6, "M", "England"],
+        ["Hugo Larsson", "Hugo Larsson", 15, "M", "Sweden"],
+        ["Sander Berge", "Sander Berge", 16, "M", "Norway"],
+        ["Alex Iwobi", "Alex Iwobi", 17, "F", "Nigeria"],
+        ["Emile Smith Rowe", "Emile Smith Rowe", 32, "M", "England"],
+        ["Gonzalo Garcia", "Gonzalo García", 7, "F", "Spain"],
+        ["Rodrigo Muniz", "Rodrigo Muniz", 9, "F", "Brazil"],
+        ["Kevin", "Kevin", 11, "F", "Brazil"],
+        ["Oscar Bobb", "Oscar Bobb", 14, "M", "Norway"]
+      ]
+    },
+    {
+      "id": "coventry",
+      "url": "https://www.premierleague.com/en/clubs/9/coventry-city/squad",
+      "rows": [
+        ["Ben Wilson", "Ben Wilson", 13, "G", "England"],
+        ["Carl Rushworth", "Carl Rushworth", 19, "G", "England"],
+        ["Ethan Pinnock", "Ethan Pinnock", 2, "D", "Jamaica"],
+        ["Jay Dasilva", "Jay Dasilva", 3, "D", "Wales"],
+        ["Bobby Thomas", "Bobby Thomas", 4, "D", "England"],
+        ["Kaine Kesler-Hayden", "Kaine Kesler-Hayden", 20, "D", "England"],
+        ["Milan van Ewijk", "Milan van Ewijk", 27, "D", "Netherlands"],
+        ["Jack Rudoni", "Jack Rudoni", 5, "M", "England"],
+        ["Matt Grimes", "Matt Grimes", 6, "M", "England"],
+        ["Frank Onyeka", "Frank Onyeka", 16, "M", "Nigeria"],
+        ["Gustavo Hamer", "Gustavo Hamer", 38, "M", "Netherlands"],
+        ["Josh Eccles", "Josh Eccles", 28, "M", "England"],
+        ["Tatsuhiro Sakamoto", "Tatsuhiro Sakamoto", 7, "M", "Japan"],
+        ["Ellis Simms", "Ellis Simms", 9, "F", "England"],
+        ["Haji Wright", "Haji Wright", 11, "F", "United States"],
+        ["Taiwo Awoniyi", "Taiwo Awoniyi", 14, "F", "Nigeria"]
+      ]
+    },
+    {
+      "id": "hull",
+      "url": "https://www.premierleague.com/en/clubs/88/hull-city/squad",
+      "rows": [
+        ["Jack Butland", "Jack Butland", 1, "G", "England"],
+        ["Konstantinos Tzolakis", "Konstantinos Tzolakis", 19, "G", "Greece"],
+        ["Charlie Hughes", "Charlie Hughes", 4, "D", "England"],
+        ["Semi Ajayi", "Semi Ajayi", 6, "D", "Nigeria"],
+        ["Ryan Giles", "Ryan Giles", 3, "D", "England"],
+        ["Lewie Coyle", "Lewie Coyle", 2, "D", "England"],
+        ["Paddy McNair", "Paddy McNair", 17, "D", "Northern Ireland"],
+        ["Regan Slater", "Regan Slater", 27, "M", "England"],
+        ["Tim Iroegbunam", "Tim Iroegbunam", 42, "M", "England"],
+        ["Hidemasa Morita", "Hidemasa Morita", 5, "M", "Japan"],
+        ["Abdulkadir Omur", "Abdülkadir Ömür", 33, "M", "Turkey"],
+        ["Matt Crooks", "Matt Crooks", 25, "M", "England"],
+        ["Mohamed Belloumi", "Mohamed Belloumi", 10, "F", "Algeria"],
+        ["Mohamed-Ali Cho", "Mohamed-Ali Cho", 50, "F", "France"],
+        ["Oliver McBurnie", "Oliver McBurnie", 9, "F", "Scotland"],
+        ["Joe Gelhardt", "Joe Gelhardt", 11, "F", "England"]
+      ]
+    },
+    {
+      "id": "ipswich",
+      "url": "https://www.premierleague.com/en/clubs/40/ipswich-town/squad",
+      "rows": [
+        ["Alex Palmer", "Alex Palmer", 1, "G", "England"],
+        ["Christian Walton", "Christian Walton", 28, "G", "England"],
+        ["Leif Davis", "Leif Davis", 3, "D", "England"],
+        ["Darnell Furlong", "Darnell Furlong", 2, "D", "England"],
+        ["Jacob Greaves", "Jacob Greaves", 24, "D", "England"],
+        ["Dara O'Shea", "Dara O'Shea", 26, "D", "Ireland"],
+        ["Issa Diop", "Issa Diop", 6, "D", "Morocco"],
+        ["Sasa Lukic", "Sasa Lukic", 23, "M", "Serbia"],
+        ["Exequiel Palacios", "Exequiel Palacios", 25, "M", "Argentina"],
+        ["Marcelino Nunez", "Marcelino Núñez", 32, "M", "Chile"],
+        ["Azor Matusiwa", "Azor Matusiwa", 5, "M", "Netherlands"],
+        ["Anis Mehmeti", "Anis Mehmeti", 33, "M", "Albania"],
+        ["Julio Enciso", "Julio Enciso", 10, "M", "Paraguay"],
+        ["Daizen Maeda", "Daizen Maeda", 38, "F", "Japan"],
+        ["Chuba Akpom", "Chuba Akpom", 29, "F", "England"]
+      ]
+    },
+    {
+      "id": "leeds",
+      "url": "https://www.premierleague.com/en/clubs/2/leeds-united/squad",
+      "rows": [
+        ["James Trafford", "James Trafford", 1, "G", "England"],
+        ["Michael Zetterer", "Michael Zetterer", 16, "G", "Germany"],
+        ["Jayden Bogle", "Jayden Bogle", 2, "D", "England"],
+        ["Gabriel Gudmundsson", "Gabriel Gudmundsson", 3, "D", "Sweden"],
+        ["Tarik Muharemovic", "Tarik Muharemovic", 5, "D", "Bosnia & Herzegovina"],
+        ["Joe Rodon", "Joe Rodon", 6, "D", "Wales"],
+        ["James Justin", "James Justin", 24, "D", "England"],
+        ["Ethan Ampadu", "Ethan Ampadu", 4, "M", "Wales"],
+        ["Sean Longstaff", "Sean Longstaff", 8, "M", "England"],
+        ["Anton Stach", "Anton Stach", 18, "M", "Germany"],
+        ["Ao Tanaka", "Ao Tanaka", 22, "M", "Japan"],
+        ["Brenden Aaronson", "Brenden Aaronson", 11, "M", "United States"],
+        ["Dominic Calvert-Lewin", "Dominic Calvert-Lewin", 9, "F", "England"],
+        ["Harry Wilson", "Harry Wilson", 10, "F", "Wales"],
+        ["Lukas Nmecha", "Lukas Nmecha", 14, "F", "Germany"],
+        ["Noah Okafor", "Noah Okafor", 19, "F", "Switzerland"]
+      ]
+    },
+    {
+      "id": "sunderland",
+      "url": "https://www.premierleague.com/en/clubs/56/sunderland/squad",
+      "rows": [
+        ["Robin Roefs", "Robin Roefs", 22, "G", "Netherlands"],
+        ["Simon Moore", "Simon Moore", 21, "G", "England"],
+        ["Kevin Danso", "Kevin Danso", 4, "D", "Austria"],
+        ["Daniel Ballard", "Dan Ballard", 5, "D", "Northern Ireland"],
+        ["Thomas Meunier", "Thomas Meunier", 12, "D", "Belgium"],
+        ["Omar Alderete", "Omar Alderete", 15, "D", "Paraguay"],
+        ["Nordi Mukiele", "Nordi Mukiele", 20, "D", "France"],
+        ["Trai Hume", "Trai Hume", 32, "D", "Northern Ireland"],
+        ["Granit Xhaka", "Granit Xhaka", 34, "M", "Switzerland"],
+        ["Enzo Le Fee", "Enzo Le Fée", 28, "M", "France"],
+        ["Noah Sadiki", "Noah Sadiki", 27, "M", "DR Congo"],
+        ["Habib Diarra", "Habib Diarra", 19, "M", "Senegal"],
+        ["Brian Brobbey", "Brian Brobbey", 9, "F", "Netherlands"],
+        ["Nilson Angulo", "Nilson Angulo", 10, "F", "Ecuador"],
+        ["Romaine Mundle", "Romaine Mundle", 14, "F", "England"],
+        ["Wilson Isidor", "Wilson Isidor", 18, "F", "Haiti"]
+      ]
+    },
+    {
+      "id": "blackburn-rovers",
+      "url": "https://www.rovers.co.uk/teams/first-team",
+      "rows": [
+        ["Aynsley Pears", "Aynsley Pears", 1, "G", null],
+        ["Balazs Toth", "Balázs Tóth", 22, "G", null],
+        ["Hayden Carter", "Hayden Carter", 17, "D", null],
+        ["Scott Wharton", "Scott Wharton", 16, "D", null],
+        ["Harry Pickering", "Harry Pickering", 3, "D", null],
+        ["Ryan Alebiosu", "Ryan Alebiosu", 2, "D", null],
+        ["Lewis Miller", "Lewis Miller", 33, "D", null],
+        ["Moussa Baradji", "Moussa Baradji", 24, "M", null],
+        ["Todd Cantwell", "Todd Cantwell", 10, "M", null],
+        ["Ryoya Morishita", "Ryoya Morishita", 25, "M", null],
+        ["Mathias Jorgensen", "Mathias Jørgensen", 29, "F", null],
+        ["Oladapo Afolayan", "Oladapo Afolayan", 21, "F", null],
+        ["Andri Gudjohnsen", "Andri Gudjohnsen", 9, "F", null],
+        ["Yuki Ohashi", "Yuki Ohashi", 23, "F", null]
+      ]
+    },
+    {
+      "id": "derby-county",
+      "url": "https://www.dcfc.co.uk/teams/1st-team",
+      "rows": [
+        ["Jacob Widell Zetterstrom", "Jacob Widell Zetterström", 1, "G", null],
+        ["Richard O'Donnell", "Richard O'Donnell", 12, "G", null],
+        ["Derry Murkin", "Derry Murkin", 2, "D", null],
+        ["Matt Clarke", "Matt Clarke", 5, "D", null],
+        ["Sondre Langas", "Sondre Langås", 6, "D", null],
+        ["Max Johnston", "Max Johnston", 22, "D", null],
+        ["Dion Sanderson", "Dion Sanderson", 28, "D", null],
+        ["Joe Ward", "Joe Ward", 23, "D", null],
+        ["Lewis Travis", "Lewis Travis", 27, "M", null],
+        ["Oscar Fraulo", "Oscar Fraulo", 29, "M", null],
+        ["Bobby Clark", "Bobby Clark", 8, "M", null],
+        ["Patrick Agyemang", "Patrick Agyemang", 7, "F", null],
+        ["Carlton Morris", "Carlton Morris", 9, "F", null],
+        ["Rhian Brewster", "Rhian Brewster", 10, "F", null],
+        ["Corey Blackett-Taylor", "Corey Blackett-Taylor", 33, "F", null]
+      ]
+    },
+    {
+      "id": "millwall",
+      "url": "https://www.millwallfc.co.uk/teams/",
+      "rows": [
+        ["Jordi Osei-Tutu", "Jordi Osei-Tutu", 2, "D", null],
+        ["Zak Sturge", "Zak Sturge", 3, "D", null],
+        ["Jake Cooper", "Jake Cooper", 5, "D", null],
+        ["Caleb Taylor", "Caleb Taylor", 6, "D", null],
+        ["Danny Batth", "Danny Batth", 23, "D", null],
+        ["Ryan Leonard", "Ryan Leonard", 18, "D", null],
+        ["Lukas Jensen", "Lukas Jensen", 1, "G", null],
+        ["Max Crocombe", "Max Crocombe", 15, "G", null],
+        ["Alfie Doughty", "Alfie Doughty", 45, "M", null],
+        ["Luke Cundle", "Luke Cundle", 25, "M", null],
+        ["Jenson Metcalfe", "Jenson Metcalfe", 14, "M", null],
+        ["Camiel Neghli", "Camiel Neghli", 10, "M", null],
+        ["Josh Coburn", "Josh Coburn", 19, "F", null],
+        ["Kyrell Lisbie", "Kyrell Lisbie", 22, "F", null],
+        ["Mihailo Ivanovic", "Mihailo Ivanović", 9, "F", null],
+        ["Lyndon Dykes", "Lyndon Dykes", 13, "F", null]
+      ]
+    },
+    {
+      "id": "portsmouth",
+      "url": "https://www.portsmouthfc.co.uk/teams/",
+      "rows": [
+        ["Nicolas Schmid", "Nicolas Schmid", 1, "G", null],
+        ["Regan Poole", "Regan Poole", 5, "D", null],
+        ["Connor Ogilvie", "Connor Ogilvie", 3, "D", null],
+        ["Zak Swanson", "Zak Swanson", 22, "D", null],
+        ["Terry Devlin", "Terry Devlin", 24, "M", null],
+        ["Rocco Shein", "Rocco Shein", 19, "M", null],
+        ["Mark Kosznovszky", "Márk Kosznovszky", 18, "M", null],
+        ["Ebou Adams", "Ebou Adams", 38, "M", null],
+        ["John Swift", "John Swift", 8, "M", null],
+        ["Adrian Segecic", "Adrian Segečić", 10, "M", null],
+        ["Josh Murphy", "Josh Murphy", 23, "F", null],
+        ["Colby Bishop", "Colby Bishop", 9, "F", null]
+      ]
+    },
+    {
+      "id": "preston-north-end",
+      "url": "https://www.pnefc.net/teams/",
+      "rows": [
+        ["Daniel Iversen", "Daniel Iversen", 1, "G", null],
+        ["Lee Nicholls", "Lee Nicholls", 21, "G", null],
+        ["Harry Clarke", "Harry Clarke", 4, "D", null],
+        ["Jordan Storey", "Jordan Storey", 14, "D", null],
+        ["Andrew Hughes", "Andrew Hughes", 16, "D", null],
+        ["Lewis Gibson", "Lewis Gibson", 19, "D", null],
+        ["Thierry Small", "Thierry Small", 26, "M", null],
+        ["Alfie Devine", "Alfie Devine", 7, "M", null],
+        ["Liam Gibbs", "Liam Gibbs", 20, "M", null],
+        ["Brad Potts", "Brad Potts", 44, "M", null],
+        ["Ali McCann", "Ali McCann", 8, "M", null],
+        ["Stanley Mills", "Stanley Mills", 17, "M", null],
+        ["Callum Lang", "Callum Lang", 10, "F", null],
+        ["Jusef Erabi", "Jusef Erabi", 9, "F", null],
+        ["Delano Burgzorg", "Delano Burgzorg", 37, "F", null],
+        ["Johnny Kenny", "Johnny Kenny", 38, "F", null]
+      ]
+    },
+    {
+      "id": "queens-park-rangers",
+      "url": "https://www.qpr.co.uk/teams/",
+      "rows": [
+        ["Ronnie Edwards", "Ronnie Edwards", 5, "D", null],
+        ["Jake Clarke-Salter", "Jake Clarke-Salter", 6, "D", null],
+        ["Jimmy Dunne", "Jimmy Dunne", 3, "D", null],
+        ["Dennis Cirkin", "Dennis Cirkin", 19, "D", null],
+        ["Tariq Lamptey", "Tariq Lamptey", 48, "D", null],
+        ["Calum Ward", "Calum Ward", 13, "G", null],
+        ["Pierce Charles", "Pierce Charles", 1, "G", null],
+        ["Ilias Chair", "Ilias Chair", 10, "M", null],
+        ["Karamoko Dembele", "Karamoko Dembele", 7, "M", null],
+        ["Koki Saito", "Koki Saito", 14, "M", null],
+        ["Kwame Poku", "Kwame Poku", 17, "M", null],
+        ["Paul Smyth", "Paul Smyth", 11, "M", null],
+        ["Rumarn Burrell", "Rumarn Burrell", 16, "F", null],
+        ["Richard Kone", "Richard Kone", 22, "F", null],
+        ["Justin Obikwu", "Justin Obikwu", 25, "F", null],
+        ["Alfie Lloyd", "Alfie Lloyd", 15, "F", null]
+      ]
+    },
+    {
+      "id": "sheffield-united",
+      "url": "https://www.sufc.co.uk/teams/",
+      "rows": [
+        ["Japhet Tanganga", "Japhet Tanganga", 5, "D", null],
+        ["Harrison Burrows", "Harrison Burrows", 14, "D", null],
+        ["Liam Kitching", "Liam Kitching", 15, "D", null],
+        ["Matt Doherty", "Matt Doherty", 2, "D", null],
+        ["Sam McCallum", "Sam McCallum", 3, "D", null],
+        ["Jamie Shackleton", "Jamie Shackleton", 16, "D", null],
+        ["Michael Cooper", "Michael Cooper", 1, "G", null],
+        ["Adam Davies", "Adam Davies", 17, "G", null],
+        ["Joe Rothwell", "Joe Rothwell", 7, "M", null],
+        ["Kalvin Phillips", "Kalvin Phillips", 27, "M", null],
+        ["Sydie Peck", "Sydie Peck", 42, "M", null],
+        ["Tyrese Campbell", "Tyrese Campbell", 23, "F", null],
+        ["Patrick Bamford", "Patrick Bamford", 45, "F", null],
+        ["Jordan Ayew", "Jordan Ayew", 10, "F", null]
+      ]
+    },
+    {
+      "id": "stoke-city",
+      "url": "https://www.stokecityfc.com/teams/",
+      "rows": [
+        ["Ben Wilmot", "Ben Wilmot", 16, "D", null],
+        ["Bosun Lawal", "Bosun Lawal", 18, "D", null],
+        ["Maksym Talovierov", "Maksym Talovierov", 40, "D", null],
+        ["Junior Tchamadeu", "Junior Tchamadeu", 22, "D", null],
+        ["Aaron Cresswell", "Aaron Cresswell", 3, "D", null],
+        ["Viktor Johansson", "Viktor Johansson", 1, "G", null],
+        ["Josh Griffiths", "Josh Griffiths", 24, "G", null],
+        ["Ethan Galbraith", "Ethan Galbraith", 8, "M", null],
+        ["Tomas Rigo", "Tomás Rigo", 19, "M", null],
+        ["Jack McGlynn", "Jack McGlynn", 7, "M", null],
+        ["Bae Jun-Ho", "Bae Jun-Ho", 10, "M", null],
+        ["Justin Devenny", "Justin Devenny", 13, "M", null],
+        ["Lamine Cisse", "Lamine Cissé", 11, "F", null],
+        ["Million Manhoef", "Million Manhoef", 42, "F", null],
+        ["Robert Bozenik", "Róbert Bozeník", 9, "F", null],
+        ["George Hirst", "George Hirst", 15, "F", null]
+      ]
+    },
+    {
+      "id": "watford",
+      "url": "https://www.watfordfc.com/teams/",
+      "rows": [
+        ["Jeremy Ngakia", "Jeremy Ngakia", 2, "D", null],
+        ["Soumaila Coulibaly", "Soumaïla Coulibaly", 3, "D", null],
+        ["Kevin Keben", "Kévin Keben", 4, "D", null],
+        ["Mattie Pollock", "Mattie Pollock", 6, "D", null],
+        ["Jordan Zemura", "Jordan Zemura", 33, "D", null],
+        ["Federico Ravaglia", "Federico Ravaglia", 1, "G", null],
+        ["Daniel Bachmann", "Daniel Bachmann", 26, "G", null],
+        ["Hector Kyprianou", "Hector Kyprianou", 5, "M", null],
+        ["Edoardo Bove", "Edoardo Bove", 8, "M", null],
+        ["Edo Kayembe", "Edo Kayembe", 39, "M", null],
+        ["Rocco Vata", "Rocco Vata", 11, "F", null],
+        ["Kwadwo Baah", "Kwadwo Baah", 14, "F", null],
+        ["Othmane Maamma", "Othmane Maamma", 7, "F", null],
+        ["Luca Kjerrumgaard", "Luca Kjerrumgaard", 9, "F", null],
+        ["Myron Boadu", "Myron Boadu", 10, "F", null],
+        ["Mamadou Doumbia", "Mamadou Doumbia", 20, "F", null]
+      ]
+    },
+    {
+      "id": "west-ham-united",
+      "url": "https://www.whufc.com/en/teams/mens-team",
+      "rows": [
+        ["Mads Hermansen", "Mads Hermansen", 1, "G", null],
+        ["Alphonse Areola", "Alphonse Areola", 23, "G", null],
+        ["Kyle Walker-Peters", "Kyle Walker-Peters", 2, "D", null],
+        ["Maximilian Kilman", "Maximilian Kilman", 3, "D", null],
+        ["Morato", "Morato", 5, "D", null],
+        ["Konstantinos Mavropanos", "Konstantinos Mavropanos", 15, "D", null],
+        ["Ollie Scarles", "Ollie Scarles", 30, "D", null],
+        ["Edson Alvarez", "Edson​Álvarez", 4, "M", null],
+        ["Arne Engels", "Arne Engels", 7, "M", null],
+        ["Soungoutou Magassa", "Soungoutou Magassa", 27, "M", null],
+        ["Tomas Soucek", "Tomáš Souček", 28, "M", null],
+        ["Lewis Orford", "Lewis Orford", 61, "M", null],
+        ["Joel Piroe", "Joël Piroe", 9, "F", null],
+        ["Manor Solomon", "Manor Solomon", 10, "F", null],
+        ["Taty Castellanos", "Taty Castellanos", 11, "F", null],
+        ["Jarrod Bowen", "Jarrod Bowen", 20, "F", null]
+      ]
+    },
+    {
+      "id": "wrexham",
+      "url": "https://www.wrexhamafc.co.uk/teams/mens-team",
+      "rows": [
+        ["Danny Ward", "Danny Ward", 21, "G", null],
+        ["Callum Doyle", "Callum Doyle", 2, "D", null],
+        ["Jacques Ekomie", "Jacques Ekomié", 3, "D", null],
+        ["Max Cleworth", "Max Cleworth", 4, "D", null],
+        ["Dominic Hyam", "Dominic Hyam", 5, "D", null],
+        ["Issa Kabore", "Issa Kaboré", 12, "D", null],
+        ["Benjamin Whiteman", "Benjamin Whiteman", 8, "M", null],
+        ["Josh Windass", "Josh Windass", 10, "M", null],
+        ["George Thomason", "George Thomason", 14, "M", null],
+        ["Callum O'Hare", "Callum O'Hare", 17, "M", null],
+        ["Ben Sheaf", "Ben Sheaf", 18, "M", null],
+        ["Bailey Cadamarteri", "Bailey Cadamarteri", 11, "F", null],
+        ["Kieffer Moore", "Kieffer Moore", 19, "F", null],
+        ["Sam Smith", "Sam Smith", 28, "F", null],
+        ["Nathan Broadhead", "Nathan Broadhead", 33, "F", null]
+      ]
+    },
+    {
+      "id": "afc-wimbledon",
+      "url": "https://www.afcwimbledon.co.uk/teams/men",
+      "rows": [
+        ["Nathan Bishop", "Nathan Bishop", 1, "G", null],
+        ["Joe McDonnell", "Joe McDonnell", 20, "G", null],
+        ["Steven Sessegnon", "Steven Sessegnon", 2, "D", null],
+        ["Steve Seddon", "Steve Seddon", 3, "D", null],
+        ["Ryan Johnson", "Ryan Johnson", 6, "D", null],
+        ["Andy Yiadom", "Andy Yiadom", 17, "D", null],
+        ["James Tilley", "James Tilley", 7, "D", null],
+        ["Ollie Harrison", "Ollie Harrison", 5, "M", null],
+        ["Callum Maycock", "Callum Maycock", 8, "M", null],
+        ["Zack Nelson", "Zack Nelson", 10, "M", null],
+        ["Alistair Smith", "Alistair Smith", 12, "M", null],
+        ["Marcus Browne", "Marcus Browne", 11, "M", null],
+        ["Myles Hippolyte", "Myles Hippolyte", 21, "M", null],
+        ["Jayden Stockley", "Jayden Stockley", 9, "F", null],
+        ["Donnell McNeilly", "Donnell McNeilly", 19, "F", null]
+      ]
+    },
+    {
+      "id": "barnsley",
+      "url": "https://www.barnsleyfc.co.uk/teams/",
+      "rows": [
+        ["Cieran Slicker", "Cieran Slicker", 1, "G", null],
+        ["Rogan Ravenhill", "Rogan Ravenhill", 25, "G", null],
+        ["Ziyad Larkeche", "Ziyad Larkeche", 3, "D", null],
+        ["Sam Gale", "Sam Gale", 4, "D", null],
+        ["Jack Shepherd", "Jack Shepherd", 5, "D", null],
+        ["Connor O'Riordan", "Connor O'Riordan", 6, "D", null],
+        ["Jubril Okedina", "Jubril Okedina", 12, "D", null],
+        ["Tyrese Noslin", "Tyrese Noslin", 11, "D", null],
+        ["Cameron McGeehan", "Cameron McGeehan", 8, "M", null],
+        ["Patrick Kelly", "Patrick Kelly", 22, "M", null],
+        ["Luca Connell", "Luca Connell", 48, "M", null],
+        ["Clayton Taylor", "Clayton Taylor", 13, "F", null],
+        ["Makenzie Kirk", "Makenzie Kirk", 9, "F", null],
+        ["Ben Hamed Toure", "Ben Hamed Touré", 10, "F", null],
+        ["Amani Richards", "Amani Richards", 17, "F", null],
+        ["Reyes Cleary", "Reyes Cleary", 19, "F", null]
+      ]
+    },
+    {
+      "id": "bradford-city",
+      "url": "https://www.bradfordcityafc.com/teams/mens",
+      "rows": [
+        ["Reece Welch", "Reece Welch", 2, "D", null],
+        ["Ibou Touray", "Ibou Touray", 3, "D", null],
+        ["Macaulay Gillesphey", "Macaulay Gillesphey", 5, "D", null],
+        ["Hayden Matthews", "Hayden Matthews", 14, "D", null],
+        ["Aden Baldwin", "Aden Baldwin", 15, "D", null],
+        ["Josh Neufville", "Josh Neufville", 7, "D", null],
+        ["Cameron Dawson", "Cameron Dawson", 1, "G", null],
+        ["Jon McCracken", "Jon McCracken", 21, "G", null],
+        ["Callum Connolly", "Callum Connolly", 6, "M", null],
+        ["Adam Phillips", "Adam Phillips", 8, "M", null],
+        ["Antoni Sarcevic", "Antoni Sarcevic", 10, "M", null],
+        ["Tyreik Wright", "Tyreik Wright", 17, "M", null],
+        ["Kieran Morgan", "Kieran Morgan", 22, "M", null],
+        ["Jake Beesley", "Jake Beesley", 9, "F", null],
+        ["Stephen Humphrys", "Stephen Humphrys", 11, "F", null],
+        ["Kayden Jackson", "Kayden Jackson", 19, "F", null]
+      ]
+    },
+    {
+      "id": "bromley",
+      "url": "https://www.bromleyfc.co.uk/teams/first-team",
+      "rows": [
+        ["Grant Smith", "Grant Smith", 1, "G", null],
+        ["Dillon Addai", "Dillon Addai", 23, "G", null],
+        ["Chanse Headman", "Chanse Headman", 2, "D", null],
+        ["Richard Taylor", "Richard Taylor", 3, "D", null],
+        ["Omar Sowunmi", "Omar Sowunmi", 5, "D", null],
+        ["Deon Woodman", "Deon Woodman", 15, "D", null],
+        ["Jacob Mendy", "Jacob Mendy", 17, "D", null],
+        ["Ashley Charles", "Ashley Charles", 4, "M", null],
+        ["George Saville", "George Saville", 6, "M", null],
+        ["Ethon Archer", "Ethon Archer", 7, "M", null],
+        ["Ben Thompson", "Ben Thompson", 8, "M", null],
+        ["Mitch Pinnock", "Mitch Pinnock", 11, "M", null],
+        ["Corey Whitely", "Corey Whitely", 18, "M", null],
+        ["Michael Cheek", "Michael Cheek", 9, "F", null],
+        ["Nicke Kabamba", "Nicke Kabamba", 14, "F", null],
+        ["Victor Adeboyejo", "Victor Adeboyejo", 20, "F", null]
+      ]
+    },
+    {
+      "id": "burton-albion",
+      "url": "https://www.burtonalbionfc.co.uk/teams/",
+      "rows": [
+        ["Kamil Dudek", "Kamil Dudek", 27, "G", null],
+        ["Corey Addai", "Corey Addai", 34, "G", null],
+        ["Jack Armer", "Jack Armer", 3, "D", null],
+        ["Toby Sibbick", "Toby Sibbick", 6, "D", null],
+        ["Curtis Tilt", "Curtis Tilt", 16, "D", null],
+        ["Jason Sraha", "Jason Sraha", 20, "D", null],
+        ["Harvey Araujo", "Harvey Araujo", 24, "D", null],
+        ["Charlie Webster", "Charlie Webster", 8, "M", null],
+        ["George Evans", "George Evans", 12, "M", null],
+        ["Will Collar", "Will Collar", 14, "M", null],
+        ["Caylan Vickers", "Caylan Vickers", 18, "M", null],
+        ["Gbemi Arubi", "Gbemi Arubi", 9, "F", null],
+        ["Mark O'Mahony", "Mark O'Mahony", 10, "F", null],
+        ["Matthew Dennis", "Matthew Dennis", 19, "F", null],
+        ["Kain Adom", "Kain Adom", 29, "F", null]
+      ]
+    },
+    {
+      "id": "doncaster-rovers",
+      "url": "https://www.doncasterroversfc.co.uk/teams/",
+      "rows": [
+        ["Tommy Simkin", "Tommy Simkin", 1, "G", null],
+        ["Jamie Sterry", "Jamie Sterry", 2, "D", null],
+        ["James Husband", "James Husband", 3, "D", null],
+        ["Jay McGrath", "Jay McGrath", 6, "D", null],
+        ["Tom Nixon", "Tom Nixon", 16, "D", null],
+        ["Owen Bailey", "Owen Bailey", 4, "M", null],
+        ["Tommi O'Reilly", "Tommi O'Reilly", 7, "M", null],
+        ["George Broadbent", "George Broadbent", 8, "M", null],
+        ["Harry Clifton", "Harry Clifton", 15, "M", null],
+        ["Isaac Hutchinson", "Isaac Hutchinson", 21, "M", null],
+        ["Brandon Hanlan", "Brandon Hanlan", 9, "F", null],
+        ["Alfie May", "Alfie May", 10, "F", null],
+        ["Leon Ayinde", "Leon Ayinde", 11, "F", null],
+        ["James Collins", "James Collins", 17, "F", null]
+      ]
+    },
+    {
+      "id": "huddersfield-town",
+      "url": "https://www.htafc.com/teams/first-team",
+      "rows": [
+        ["Lasse Sorensen", "Lasse Sorensen", 2, "D", null],
+        ["Murray Wallace", "Murray Wallace", 3, "D", null],
+        ["Joe Low", "Joe Low", 5, "D", null],
+        ["Jack Whatmough", "Jack Whatmough", 6, "D", null],
+        ["Sean Roughan", "Seán Roughan", 23, "D", null],
+        ["Lynden Gooch", "Lynden Gooch", 7, "D", null],
+        ["Ryan Ledson", "Ryan Ledson", 4, "M", null],
+        ["Marcus Harness", "Marcus Harness", 10, "M", null],
+        ["Marcus McGuane", "Marcus McGuane", 17, "M", null],
+        ["David Kasumu", "David Kasumu", 18, "M", null],
+        ["Bali Mumba", "Bali Mumba", 19, "M", null],
+        ["Jak Alnwick", "Jak Alnwick", 31, "G", null],
+        ["Nik Tzanev", "Nik Tzanev", 33, "G", null],
+        ["Ashley Fletcher", "Ashley Fletcher", 11, "F", null],
+        ["Joe Taylor", "Joe Taylor", 9, "F", null],
+        ["Bojan Radulovic", "Bojan Radulovic", 25, "F", null]
+      ]
+    },
+    {
+      "id": "leyton-orient",
+      "url": "https://www.leytonorient.com/teams/first-team",
+      "rows": [
+        ["Nathan Baxter", "Nathan Baxter", 1, "G", null],
+        ["Oliver Dovin", "Oliver Dovin", 23, "G", null],
+        ["Fin Stevens", "Fin Stevens", 2, "D", null],
+        ["James Morris", "James Morris", 3, "D", null],
+        ["Rarmani Edmonds-Green", "Rarmani Edmonds-Green", 4, "D", null],
+        ["Joseph Olowu", "Joseph Olowu", 5, "D", null],
+        ["Will Forrester", "Will Forrester", 6, "D", null],
+        ["Ollie O'Neill", "Ollie O'Neill", 7, "M", null],
+        ["Idris El Mizouni", "Idris El Mizouni", 8, "M", null],
+        ["Isaac Hayden", "Isaac Hayden", 14, "M", null],
+        ["Alex Gilbert", "Alex Gilbert", 20, "M", null],
+        ["Armando Dobra", "Armando Dobra", 17, "F", null],
+        ["Aaron Connolly", "Aaron Connolly", 10, "F", null],
+        ["Jaze Kabia", "Jaze Kabia", 9, "F", null],
+        ["Dane Scarlett", "Dane Scarlett", 18, "F", null]
+      ]
+    },
+    {
+      "id": "luton-town",
+      "url": "https://www.lutontown.co.uk/teams/first-team",
+      "rows": [
+        ["Hakeem Odoffin", "Hakeem Odoffin", 2, "D", null],
+        ["Kal Naismith", "Kal Naismith", 3, "D", null],
+        ["George Johnston", "George Johnston", 6, "D", null],
+        ["Teden Mengi", "Teden Mengi", 15, "D", null],
+        ["Isaiah Jones", "Isaiah Jones", 25, "D", null],
+        ["Sverre Sandal", "Sverre Sandal", 4, "M", null],
+        ["Liam Walsh", "Liam Walsh", 8, "M", null],
+        ["Daniel Gore", "Daniel Gore", 16, "M", null],
+        ["Jordan Clark", "Jordan Clark", 18, "M", null],
+        ["Jamie Donley", "Jamie Donley", 10, "M", null],
+        ["Emilio Lawrence", "Emilio Lawrence", 11, "M", null],
+        ["Callum Marshall", "Callum Marshall", 9, "F", null],
+        ["Nahki Wells", "Nahki Wells", 21, "F", null]
+      ]
+    },
+    {
+      "id": "mansfield-town",
+      "url": "https://www.mansfieldtown.net/teams/",
+      "rows": [
+        ["Liam Roberts", "Liam Roberts", 1, "G", null],
+        ["Harry Lewis", "Harry Lewis", 21, "G", null],
+        ["Kyle Knoyle", "Kyle Knoyle", 2, "D", null],
+        ["Stephen McLaughlin", "Stephen McLaughlin", 3, "D", null],
+        ["Elliott Hewitt", "Elliott Hewitt", 4, "D", null],
+        ["Ryan Sweeney", "Ryan Sweeney", 5, "D", null],
+        ["Baily Cargill", "Baily Cargill", 6, "D", null],
+        ["Lucas Akins", "Lucas Akins", 7, "D", null],
+        ["Jordan Bowery", "Jordan Bowery", 9, "D", null],
+        ["George Maris", "George Maris", 10, "M", null],
+        ["Jon Russell", "Jon Russell", 13, "M", null],
+        ["Liam Thompson", "Liam Thompson", 16, "M", null],
+        ["Nathan Moriah-Welsh", "Nathan Moriah-Welsh", 22, "M", null],
+        ["Luke Bolton", "Luke Bolton", 8, "F", null],
+        ["Michael Smith", "Michael Smith", 14, "F", null],
+        ["David McGoldrick", "David McGoldrick", 17, "F", null]
+      ]
+    },
+    {
+      "id": "notts-county",
+      "url": "https://www.nottscountyfc.co.uk/teams/",
+      "rows": [
+        ["James Belshaw", "James Belshaw", 1, "G", null],
+        ["Harry Griffiths", "Harry Griffiths", 21, "G", null],
+        ["James Gibbons", "James Gibbons", 2, "D", null],
+        ["Rod McDonald", "Rod McDonald", 3, "D", null],
+        ["Jacob Bedeau", "Jacob Bedeau", 4, "D", null],
+        ["Max Sanders", "Max Sanders", 6, "M", null],
+        ["Ollie Cooper", "Ollie Cooper", 8, "M", null],
+        ["Conor Grant", "Conor Grant", 11, "M", null],
+        ["Dean Campbell", "Dean Campbell", 16, "M", null],
+        ["Matt Palmer", "Matt Palmer", 18, "M", null],
+        ["Callum Roberts", "Callum Roberts", 7, "F", null],
+        ["Daniel Kanu", "Daniel Kanu", 9, "F", null],
+        ["Emile Acquah", "Emile Acquah", 33, "F", null],
+        ["Lee Ndlovu", "Lee Ndlovu", 39, "F", null]
+      ]
+    },
+    {
+      "id": "reading",
+      "url": "https://www.readingfc.co.uk/teams/first-team",
+      "rows": [
+        ["Joel Pereira", "Joel Pereira", 1, "G", null],
+        ["Jack Stevens", "Jack Stevens", 25, "G", null],
+        ["Udoka Godwin-Malife", "Udoka Godwin-Malife", 2, "D", null],
+        ["Jeriel Dorsett", "Jeriel Dorsett", 3, "D", null],
+        ["Haydon Roberts", "Haydon Roberts", 5, "D", null],
+        ["Paudie O'Connor", "Paudie O'Connor", 15, "D", null],
+        ["Conor Masterson", "Conor Masterson", 23, "D", null],
+        ["Andy Rinomhota", "Andy Rinomhota", 4, "M", null],
+        ["Liam Fraser", "Liam Fraser", 6, "M", null],
+        ["Charlie Savage", "Charlie Savage", 8, "M", null],
+        ["Lewis Wing", "Lewis Wing", 10, "M", null],
+        ["Daniel Kyerewaa", "Daniel Kyerewaa", 11, "M", null],
+        ["Jack Marriott", "Jack Marriott", 7, "F", null],
+        ["Jamie Reid", "Jamie Reid", 9, "F", null],
+        ["Jacob Brown", "Jacob Brown", 18, "F", null],
+        ["Kyreece Lisbie", "Kyreece Lisbie", 19, "F", null]
+      ]
+    },
+    {
+      "id": "sheffield-wednesday",
+      "url": "https://www.swfc.co.uk/teams/first-team",
+      "rows": [
+        ["Joe Lumley", "Joe Lumley", 1, "G", null],
+        ["Ashley Maynard-Brewer", "Ashley Maynard-Brewer", 13, "G", null],
+        ["Liam Palmer", "Liam Palmer", 2, "D", null],
+        ["Max Lowe", "Max Lowe", 3, "D", null],
+        ["Ricardo Santos", "Ricardo Santos", 4, "D", null],
+        ["Di'Shon Bernard", "Di'Shon Bernard", 5, "D", null],
+        ["Liam Cooper", "Liam Cooper", 6, "D", null],
+        ["Callum Slattery", "Callum Slattery", 8, "M", null],
+        ["Barry Bannan", "Barry Bannan", 10, "M", null],
+        ["Sean Fusire", "Sean Fusire", 14, "M", null],
+        ["Billy Mitchell", "Billy Mitchell", 16, "M", null],
+        ["Tyler Onyango", "Tyler Onyango", 21, "M", null],
+        ["Jamal Lowe", "Jamal Lowe", 9, "F", null],
+        ["Louie Barry", "Louie Barry", 11, "F", null],
+        ["Ali Al-Hamadi", "Ali Al Hamadi", 12, "F", null],
+        ["Mason Burstow", "Mason Burstow", 48, "F", null]
+      ]
+    },
+    {
+      "id": "stevenage",
+      "url": "https://www.stevenagefc.com/teams/",
+      "rows": [
+        ["Carl Piergianni", "Carl Piergianni", 5, "D", null],
+        ["Lewis Freestone", "Lewis Freestone", 16, "D", null],
+        ["Saxon Earley", "Saxon Earley", 14, "D", null],
+        ["Tommy Setford", "Tommy Setford", 1, "G", null],
+        ["Daniel Barden", "Daniel Barden", 12, "G", null],
+        ["Jordan Houghton", "Jordan Houghton", 4, "M", null],
+        ["Daniel Phillips", "Daniel Phillips", 22, "M", null],
+        ["Dan Kemp", "Dan Kemp", 10, "M", null],
+        ["Chem Campbell", "Chem Campbell", 20, "M", null],
+        ["Josh Magennis", "Josh Magennis", 9, "F", null],
+        ["Jordan Roberts", "Jordan Roberts", 11, "F", null],
+        ["Michael Mellon", "Michael Mellon", 28, "F", null]
+      ]
+    },
+    {
+      "id": "wigan-athletic",
+      "url": "https://wiganathletic.com/teams/first-team",
+      "rows": [
+        ["Connor Barrett", "Connor Barrett", 2, "D", null],
+        ["Morgan Fox", "Morgan Fox", 3, "D", null],
+        ["Jeremiah Chilokoa-Mullen", "Jeremiah Chilokoa-Mullen", 4, "D", null],
+        ["Finley Burns", "Finley Burns", 5, "D", null],
+        ["Joe Walsh", "Joe Walsh", 1, "G", null],
+        ["Joe Whitworth", "Joe Whitworth", 41, "G", null],
+        ["Jensen Weir", "Jensen Weir", 6, "M", null],
+        ["Fraser Murray", "Fraser Murray", 7, "M", null],
+        ["Max Power", "Max Power", 8, "M", null],
+        ["Sonny Perkins", "Sonny Perkins", 9, "F", null],
+        ["Scott Hogan", "Scott Hogan", 25, "F", null],
+        ["Christian Saydee", "Christian Saydee", 38, "F", null],
+        ["Adam Moseley", "Adam Moseley", 24, "F", null]
+      ]
+    },
+    {
+      "id": "cheltenham-town",
+      "url": "https://www.ctfc.com/teams/first-team/",
+      "rows": [
+        ["Jonathan Tomkinson", "Jonathan Tomkinson", 3, "D", null],
+        ["Joe Tomlinson", "Joe Tomlinson", 4, "D", null],
+        ["Robbie Cundy", "Robbie Cundy", 5, "D", null],
+        ["James Wilson", "James Wilson", 6, "D", null],
+        ["George Nurse", "George Nurse", 21, "D", null],
+        ["Joe Day", "Joe Day", 1, "G", null],
+        ["Wyll Stanway", "Wyll Stanway", 23, "G", null],
+        ["Ben Stevenson", "Ben Stevenson", 7, "M", null],
+        ["Charlie McCann", "Charlie McCann", 8, "M", null],
+        ["Ryan Broom", "Ryan Broom", 14, "M", null],
+        ["Shaun McWilliams", "Shaun McWilliams", 17, "M", null],
+        ["Jordan Shipley", "Jordan Shipley", 26, "M", null],
+        ["Kirsten Otchere", "Kirsten Otchere", 9, "F", null],
+        ["George Miller", "George Miller", 10, "F", null],
+        ["Jake Bickerstaff", "Jake Bickerstaff", 11, "F", null],
+        ["Andreas Weimann", "Andreas Weimann", 18, "F", null]
+      ]
+    },
+    {
+      "id": "colchester-united",
+      "url": "https://www.cu-fc.com/teams/",
+      "rows": [
+        ["Tom Smith", "Tom Smith", 1, "G", null],
+        ["Rob Hunt", "Rob Hunt", 2, "D", null],
+        ["Ellis Iandolo", "Ellis Iandolo", 3, "D", null],
+        ["Sean Raggett", "Sean Raggett", 20, "D", null],
+        ["Jake Leake", "Jake Leake", 21, "D", null],
+        ["Ben Perry", "Ben Perry", 4, "M", null],
+        ["Paul Digby", "Paul Digby", 6, "M", null],
+        ["Teddy Bishop", "Teddy Bishop", 8, "M", null],
+        ["Jack Payne", "Jack Payne", 10, "M", null],
+        ["Harry Anderson", "Harry Anderson", 7, "F", null],
+        ["Kylian Kouassi", "Kylian Kouassi", 14, "F", null],
+        ["Beryly Lubala", "Beryly Lubala", 15, "F", null],
+        ["Leon Chiwome", "Leon Chiwome", 11, "F", null]
+      ]
+    },
+    {
+      "id": "crawley-town",
+      "url": "https://www.crawleytownfc.com/teams/",
+      "rows": [
+        ["Vito Mannone", "Vito Mannone", 1, "G", null],
+        ["Nicholas Michalski", "Nicholas Michalski", 13, "G", null],
+        ["Pele Arganese-McDermott", "Pele Arganese-McDermott", 4, "D", null],
+        ["Charlie Barker", "Charlie Barker", 5, "D", null],
+        ["Priestley Farquharson", "Priestley Farquharson", 6, "D", null],
+        ["Lewis Richards", "Lewis Richards", 12, "D", null],
+        ["Louie Watson", "Louie Watson", 8, "M", null],
+        ["Stephen Duke-McKenna", "Stephen Duke-McKenna", 10, "M", null],
+        ["Dion Pereira", "Dion Pereira", 19, "M", null],
+        ["Jude Arthurs", "Jude Arthurs", 20, "M", null],
+        ["Justin Ferizaj", "Justin Ferizaj", 20, "M", null],
+        ["Pemi Aderoju", "Pemi Aderoju", 11, "F", null],
+        ["Gianmarco Di Biase", "Gianmarco Di Biase", 14, "F", null],
+        ["Malcolm Ebiowei", "Malcolm Ebiowei", 7, "F", null]
+      ]
+    },
+    {
+      "id": "crewe-alexandra",
+      "url": "https://www.crewealex.net/teams/",
+      "rows": [
+        ["Tom Booth", "Tom Booth", 1, "G", null],
+        ["Ian Lawlor", "Ian Lawlor", 13, "G", null],
+        ["Lewis Billington", "Lewis Billington", 2, "D", null],
+        ["Reece Hutchinson", "Reece Hutchinson", 3, "D", null],
+        ["Mickey Demetriou", "Mickey Demetriou", 5, "D", null],
+        ["Luke Offord", "Luke Offord", 6, "D", null],
+        ["Josh Stephenson", "Josh Stephenson", 12, "D", null],
+        ["Kyle Ure", "Kyle Ure", 4, "M", null],
+        ["Conor Thomas", "Conor Thomas", 8, "M", null],
+        ["Joe White", "Joe White", 10, "M", null],
+        ["Jordan Gibson", "Jordan Gibson", 14, "M", null],
+        ["Matus Holicek", "Matús Holícek", 17, "M", null],
+        ["Jack Lankester", "Jack Lankester", 7, "M", null],
+        ["Joel Tabiner", "Joel Tabiner", 11, "M", null],
+        ["Josh March", "Josh March", 9, "F", null],
+        ["Charlie McNeill", "Charlie McNeill", 23, "F", null]
+      ]
+    },
+    {
+      "id": "oldham-athletic",
+      "url": "https://www.oldhamathletic.co.uk/teams/",
+      "rows": [
+        ["Tom Pett", "Tom Pett", 4, "M", null],
+        ["Keenan Appiah-Forson", "Keenan Appiah-Forson", 7, "M", null],
+        ["Oliver Norburn", "Oliver Norburn", 8, "M", null],
+        ["Noah Chilvers", "Noah Chilvers", 14, "M", null],
+        ["Josh Hawkes", "Josh Hawkes", 21, "M", null],
+        ["Jack Stevens", "Jack Stevens", 11, "M", null],
+        ["Mathew Hudson", "Mathew Hudson", 1, "G", null],
+        ["Aston Wilson", "Aston Wilson", 22, "G", null],
+        ["Gus Scott-Morriss", "Gus Scott-Morriss", 2, "D", null],
+        ["Jamie Robson", "Jamie Robson", 3, "D", null],
+        ["Donervon Daniels", "Donervon Daniels", 5, "D", null],
+        ["Will Sutton", "Will Sutton", 16, "D", null],
+        ["Mike Fondop", "Mike Fondop", 9, "F", null],
+        ["Calum Kavanagh", "Calum Kavanagh", 10, "F", null],
+        ["Elliott Nevitt", "Elliott Nevitt", 20, "F", null]
+      ]
+    },
+    {
+      "id": "rotherham-united",
+      "url": "https://www.themillers.co.uk/teams/",
+      "rows": [
+        ["Ted Cann", "Ted Cann", 1, "G", null],
+        ["Julian Eyestone", "Julian Eyestone", 13, "G", null],
+        ["Joe Rafferty", "Joe Rafferty", 2, "D", null],
+        ["Ewan Otoo", "Ewan Otoo", 3, "D", null],
+        ["Kieran Ngwenya", "Kieran Ngwenya", 5, "D", null],
+        ["Denzel Hall", "Denzel Hall", 12, "D", null],
+        ["Emmanuel Adegboyega", "Emmanuel Adegboyega", 16, "D", null],
+        ["Josh Austerfield", "Josh Austerfield", 4, "M", null],
+        ["Ossama Ashley", "Ossama Ashley", 6, "M", null],
+        ["Kian Spence", "Kian Spence", 8, "M", null],
+        ["Jamie Jellis", "Jamie Jellis", 22, "M", null],
+        ["Aaron Nemane", "Aaron Nemane", 23, "F", null],
+        ["Fabio Tavares", "Fábio Tavares", 7, "F", null],
+        ["Tom Bradshaw", "Tom Bradshaw", 9, "F", null],
+        ["Paul Mullin", "Paul Mullin", 10, "F", null],
+        ["Klaidi Lolos", "Klaidi Lolos", 20, "F", null]
+      ]
+    },
+    {
+      "id": "salford-city",
+      "url": "https://www.salfordcityfc.co.uk/teams/?team=First+Team",
+      "rows": [
+        ["Will Norris", "Will Norris", 1, "G", null],
+        ["Nathan Asiimwe", "Nathan Asiimwe", 2, "D", null],
+        ["Zach Awe", "Zach Awe", 3, "D", null],
+        ["Will Aimson", "Will Aimson", 4, "D", null],
+        ["Michael Rose", "Michael Rose", 5, "D", null],
+        ["Brandon Cooper", "Brandon Cooper", 15, "D", null],
+        ["Joe Powell", "Joe Powell", 6, "M", null],
+        ["Ben Woodburn", "Ben Woodburn", 7, "M", null],
+        ["Jorge Grant", "Jorge Grant", 8, "M", null],
+        ["Elliot Bonds", "Elliot Bonds", 16, "M", null],
+        ["Macaulay Langstaff", "Macaulay Langstaff", 9, "F", null],
+        ["Abraham Odoh", "Abraham Odoh", 14, "F", null],
+        ["Ryan Graydon", "Ryan Graydon", 19, "F", null],
+        ["Daniel Udoh", "Daniel Udoh", 23, "F", null]
+      ]
+    },
+    {
+      "id": "shrewsbury-town",
+      "url": "https://www.shrewsburytown.com/teams/first-team/squad",
+      "rows": [
+        ["Will Brook", "Will Brook", 1, "G", null],
+        ["Sam Proctor", "Sam Proctor", 12, "G", null],
+        ["Luca Hoole", "Luca Hoole", 2, "D", null],
+        ["Josh Ruffels", "Josh Ruffels", 3, "D", null],
+        ["Sam Stubbs", "Sam Stubbs", 6, "D", null],
+        ["Arkell Jude-Boyd", "Arkell Jude-Boyd", 17, "D", null],
+        ["Jay Turner-Cooke", "Jay Turner-Cooke", 7, "M", null],
+        ["Isaac Fletcher", "Isaac Fletcher", 8, "M", null],
+        ["Tom Sang", "Tom Sang", 10, "M", null],
+        ["Jack Price", "Jack Price", 19, "M", null],
+        ["Michael Golding", "Michael Golding", 20, "M", null],
+        ["George Lloyd", "George Lloyd", 9, "F", null],
+        ["Josh Davison", "Josh Davison", 13, "F", null],
+        ["Kian McMahon-Brown", "Kian Mcmahon-Brown", 18, "F", null],
+        ["Jay Snook", "Jay Snook", 28, "F", null]
+      ]
+    },
+    {
+      "id": "swindon-town",
+      "url": "https://www.swindontownfc.co.uk/teams/",
+      "rows": [
+        ["Connor Ripley", "Connor Ripley", 1, "G", null],
+        ["Lewis Ward", "Lewis Ward", 12, "G", null],
+        ["Mitchell Clark", "Mitchell Clark", 2, "D", null],
+        ["Stephan Negru", "Stephan Negru", 5, "D", null],
+        ["Sam Inwood", "Sam Inwood", 16, "D", null],
+        ["Ryan Tafazolli", "Ryan Tafazolli", 17, "D", null],
+        ["Dan Butler", "Dan Butler", 26, "D", null],
+        ["Gavin Kilkenny", "Gavin Kilkenny", 4, "M", null],
+        ["James Ball", "James Ball", 6, "M", null],
+        ["Ollie Clarke", "Ollie Clarke", 8, "M", null],
+        ["Matty Virtue", "Matty Virtue", 24, "M", null],
+        ["Tom Nichols", "Tom Nichols", 7, "M", null],
+        ["Joseph Hungbo", "Joseph Hungbo", 15, "F", null],
+        ["Paul Glatzel", "Paul Glatzel", 9, "F", null],
+        ["Harry Smith", "Harry Smith", 10, "F", null],
+        ["Aaron Drinan", "Aaron Drinan", 23, "F", null]
+      ]
+    },
+    {
+      "id": "tranmere-rovers",
+      "url": "https://www.tranmererovers.co.uk/teams/",
+      "rows": [
+        ["Luke McGee", "Luke McGee", 1, "G", null],
+        ["Joel Senior", "Joel Senior", 2, "D", null],
+        ["Jacob Slater", "Jacob Slater", 3, "D", null],
+        ["Jordan Turnbull", "Jordan Turnbull", 4, "D", null],
+        ["Nathan Smith", "Nathan Smith", 5, "D", null],
+        ["Will Vaulks", "Will Vaulks", 6, "M", null],
+        ["Charlie Whitaker", "Charlie Whitaker", 7, "M", null],
+        ["Sam Finley", "Sam Finley", 8, "M", null],
+        ["Lewis Warrington", "Lewis Warrington", 25, "M", null],
+        ["James Plant", "James Plant", 26, "M", null],
+        ["Ryan Watson", "Ryan Watson", 44, "M", null],
+        ["Joe Ironside", "Joe Ironside", 9, "F", null],
+        ["David Kamara", "David Kamara", 24, "F", null],
+        ["Sam Mann", "Sam Mann", 27, "F", null],
+        ["Dylan Jones", "Dylan Jones", 29, "F", null],
+        ["Coniah Boyce-Clarke", "Coniah Boyce-Clarke", 13, "G", "Jamaica"]
+      ]
+    },
+    {
+      "id": "walsall",
+      "url": "https://www.saddlers.co.uk/teams/",
+      "rows": [
+        ["Rico Browne", "Rico Browne", 2, "D", null],
+        ["Mason Hancock", "Mason Hancock", 3, "D", null],
+        ["James Connolly", "James Connolly", 4, "D", null],
+        ["Harrison Burke", "Harrison Burke", 5, "D", null],
+        ["Ryan Leak", "Ryan Leak", 26, "D", null],
+        ["Jed Ward", "Jed Ward", 1, "G", null],
+        ["Tom Wooster", "Tom Wooster", 31, "G", null],
+        ["Sven Sprangler", "Sven Sprangler", 6, "M", null],
+        ["Charlie Crew", "Charlie Crew", 8, "M", null],
+        ["Lewis Simper", "Lewis Simper", 10, "M", null],
+        ["Antony Evans", "Antony Evans", 14, "M", null],
+        ["Alex Pattison", "Alex Pattison", 23, "M", null],
+        ["Albert Adomah", "Albert Adomah", 37, "F", null],
+        ["Tai Sodje", "Tai Sodje", 7, "F", null],
+        ["Aaron Pressley", "Aaron Pressley", 19, "F", null]
+      ]
+    },
+    {
+      "id": "york-city",
+      "url": "https://www.yorkcityfootballclub.co.uk/teams/first-team",
+      "rows": [
+        ["Alfie McNally", "Alfie McNally", 1, "G", null],
+        ["George Sykes-Kenworthy", "George Sykes-Kenworthy", 31, "G", null],
+        ["Ryan Fallowfield", "Ryan Fallowfield", 2, "D", null],
+        ["Mark Kitching", "Mark Kitching", 3, "D", null],
+        ["Zech Medley", "Zech Medley", 4, "D", null],
+        ["Zak Johnson", "Zak Johnson", 5, "D", null],
+        ["Ashley Palmer", "Ashley Palmer", 6, "D", null],
+        ["Alex Hunt", "Alex Hunt", 8, "M", null],
+        ["Frankie Maguire", "Frankie Maguire", 11, "M", null],
+        ["Arthur Read", "Arthur Read", 16, "M", null],
+        ["Hiram Boateng", "Hiram Boateng", 21, "M", null],
+        ["Joe Grey", "Joe Grey", 7, "F", null],
+        ["Josh Stones", "Josh Stones", 9, "F", null],
+        ["Ollie Pearce", "Ollie Pearce", 10, "F", null],
+        ["Dipo Akinyemi", "Dipo Akinyemi", 20, "F", null]
+      ]
+    }
+  ],
+  "aliases": [
+    [
+      "Gaga Slonina",
+      "https://www.chelseafc.com/en/news/article/chelsea-squad-numbers-confirmed-for-the-2026-27-season?ssoc=1"
+    ],
+    [
+      "Daniel Ballard",
+      "https://www.safc.com/teams/Men"
+    ]
+  ],
+  "shirtChanges": [
+    [
+      "blackburn-rovers",
+      "Lewis Miller",
+      12,
+      33,
+      "https://www.rovers.co.uk/news/2026/november/29/-he-s-chomping-at-the-bit----miller-closing-in-on-a-rovers-return/"
+    ],
+    [
+      "blackburn-rovers",
+      "Andri Gudjohnsen",
+      11,
+      9,
+      "https://www.rovers.co.uk/teams/first-team/andrigudjohnsen"
+    ],
+    [
+      "derby-county",
+      "Bobby Clark",
+      42,
+      8,
+      "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed"
+    ],
+    [
+      "derby-county",
+      "Corey Blackett-Taylor",
+      11,
+      33,
+      "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed"
+    ]
+  ],
+  "roleChanges": [
+    [
+      "walsall",
+      "Alex Pattison",
+      7,
+      6,
+      "https://www.saddlers.co.uk/news/2026/january/07/alex-pattison-joins-on-permanent-deal-from-bradford-city/"
+    ],
+    [
+      "tranmere-rovers",
+      "Will Vaulks",
+      3,
+      6,
+      "https://www.tranmererovers.co.uk/news/2026/december/12/tranmere-rovers-3-1-york-city---match-report/"
+    ]
+  ],
+  "replacement": {
+    "id": "tranmere-rovers",
+    "out": "Joe Murphy",
+    "in": "Coniah Boyce-Clarke",
+    "shirt": 13,
+    "departure": "https://www.youtube.com/watch?v=k2IC2k9GT28",
+    "profile": "https://www.tranmererovers.co.uk/teams/first-team/coniahboyce-clarke",
+    "basis": "Retired keeper replaced in the new-career selection by the current number 13. Jamaica denotes the international side. No prior age, value, minutes or skill data inherited.",
+    "estimate": {
+      "provider": "Footbase",
+      "sourceName": "Coniah Boyce-Clarke",
+      "eur": 125000,
+      "lastChange": "2026-11-25",
+      "url": "https://footbase.org/players/coniah-boyce-clarke"
+    },
+    "announcementDate": "2026-05-04"
+  }
+}

@@ -864,18 +864,23 @@
       "clubId": "west-bromwich-albion",
       "description": "Navy and white vertical stripes with red details; navy socks, choice of two shorts styles",
       "sourceUrl": "https://about.macron.com/en/news/kit-launches/west-bromwich-albion-fc-2026-27-home-kit/",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-16",
       "home": {
         "type": 2,
         "shirt1": 2,
         "shirt2": 1,
-        "shorts": null,
+        "shorts": 1,
         "socks": 2
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Macron officially documents both white and navy shorts options, so no single default shorts colour is assumed; navy socks sourced. Black is the closest SWOS substitute for navy; red trim cannot be represented."
+      "note": "The club shop lists white adult home shorts. The Kitman identifies white as the standard pairing on 16 July. Macron also offers navy shorts. Navy socks are approximated with black.",
+      "componentSources": {
+        "shorts": "https://shop.wba.co.uk/kit/home-kit/adults/5797_wba-2627-adult-home-shorts.html",
+        "socks": "https://about.macron.com/en/news/kit-launches/west-bromwich-albion-fc-2026-27-home-kit/"
+      },
+      "secondarySourceUrl": "https://www.thekitman.co.uk/west-bromwich-albion-unveil-2026-27-macron-home-kit/"
     },
     {
       "clubId": "west-ham-united",
@@ -947,19 +952,23 @@
       "clubId": "afc-wimbledon",
       "description": "Navy home shirt with yellow V-neck and cuff accents",
       "sourceUrl": "https://shopping.afcwimbledon.co.uk/products/adult-home-s-s-shirt-2026-27",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-16",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
-        "shorts": null,
-        "socks": null
+        "shorts": 5,
+        "socks": 5
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official Lotto 2026/27 home product corroborates the season; the Football Kit Archive records a navy body with yellow neck/cuffs. SWOS blue is brighter than the original navy and omits the geometric trim. Shorts/socks colours still need current source checks. Current-season product listing located; colours still require confirmation.",
-      "componentResearchLead": "https://shopping.afcwimbledon.co.uk/collections/home-kit"
+      "note": "Barnsley identify the Wimbledon home pairing as navy shirts, shorts and socks. SWOS uses blue throughout and omits the yellow trim.",
+      "componentSources": {
+        "shorts": "https://www.barnsleyfc.co.uk/news/2026/november/27/afc-wimbledon-v-barnsley---how-to-watch--team-news--kit-colours--key-information/",
+        "socks": "https://www.barnsleyfc.co.uk/news/2026/november/27/afc-wimbledon-v-barnsley---how-to-watch--team-news--kit-colours--key-information/"
+      },
+      "previousResearchLead": "https://shopping.afcwimbledon.co.uk/collections/home-kit"
     },
     {
       "clubId": "barnsley",

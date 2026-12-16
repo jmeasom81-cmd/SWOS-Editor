@@ -90,6 +90,15 @@ async function ui(mode){
     await waitFor(()=>root.innerHTML.includes('External result recorded automatically'));
     assert(root.innerHTML.includes('external-automatic · test-only'));
     assert.equal(S.loadCareer(uiStorage,career.careerId).round,1);
+    click('enginefive');
+    click('stoprun');
+    await waitFor(()=>root.innerHTML.includes('Stopped.'));
+    assert.equal(S.loadCareer(uiStorage,career.careerId).round,2);
+    click('enginefive');
+    await waitFor(()=>root.innerHTML.includes('Saved through week 7')&&!root.innerHTML.includes('Stop after this week'));
+    const saved=S.loadCareer(uiStorage,career.careerId);
+    assert.equal(saved.round,7);
+    assert.ok(saved.results.filter(m=>m.home===saved.clubId||m.away===saved.clubId).every(m=>m.method==='external-automatic'&&m.engine==='test-only'&&!m.summary));
    }else{
     await waitFor(()=>root.innerHTML.includes('career not advanced by this request'));
     assert.equal(S.loadCareer(uiStorage,career.careerId).round,0);
@@ -99,3 +108,23 @@ async function ui(mode){
 }
 await ui('ok');await ui('wrong-score');await ui('disconnected');
 console.log('External bridge: 92 clubs, lineups, real subprocess exchange, cached retry, stale/duplicate refusal, score/identity validation, origin/token isolation, failure/timeout, concurrency, save and recovery passed. Test adapter only — SWOS integration not verified.');
+
+// A later adapter fault must not roll back the completed weeks or simulate the missing result.
+await withBridge('ok',async({send})=>{
+ const store=new Store();
+ const start=S.saveCareer(store,E.createCareer(data,'port-vale','External batch',79));
+ const run=(initial,dispatch)=>X.runAdapterWeeks({initial,weeks:5,engine:'test-only',dispatch,save:s=>S.saveCareer(store,s)});
+ let n=0;
+ await assert.rejects(run(start,async req=>{
+  const r=await send(req).then(res=>res.json());
+  return ++n===3?{...r,engine:'other'}:r;
+ }),/identity changed/);
+ assert.equal(start.round,0);
+ const mid=S.loadCareer(store,start.careerId);
+ assert.equal(mid.round,2);
+ assert.equal(mid.results.filter(r=>r.method==='external-automatic').length,2);
+ const end=await run(mid,req=>send(req).then(res=>res.json()));
+ assert.equal(end.round,7);
+ assert.equal(end.results.filter(r=>r.method==='external-automatic').length,7);
+ assert.deepEqual(end.lineup,start.lineup);
+});

@@ -106,3 +106,20 @@ node manager/bridge/server.mjs --engine-command "$(command -v node)" --engine-id
 ```
 
 Play via external engine sends the selected match to that independent local process. Play automatic match runs Touchline 90 in a browser worker and includes the event report. Neither option launches SWOS. A real game adapter remains required for that release test.
+
+## 16 December 2026 — adapter batches
+
+The local companion offers up to five calendar weeks after connection.
+Each managed fixture uses protocol 1 with the current XI and tactics.
+A break advances without dispatch. Stop takes effect after the current
+week. Each result is validated and saved before the next dispatch. A
+failed week remains outstanding. The previous completed weeks stay saved.
+No simulator supplies a replacement score, and no scorers are inferred.
+
+The tests use an explicitly labelled test process. Neither the desktop
+DOSBox command line (https://www.dosbox.com/DOSBoxManual.html) nor the
+Magic DOSBox launcher discussion
+(https://magicbox.imejl.sk/forums/topic/launch-a-magic-dosbox-game-with-arc-browser-or-any-other-app/)
+establishes a fixture, lineup and final-score exchange for the user's
+game. A compatible local adapter, confirmed version and copy-only device
+test are still required. Touchline 90 remains a separate simulation.
