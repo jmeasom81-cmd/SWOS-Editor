@@ -44,6 +44,8 @@ const steps = [
   "scripts/test-touchline.mjs",
   "scripts/test-season-run.mjs",
   "scripts/test-manager-actions.mjs",
+  "scripts/build-registration-evidence.mjs",
+  "scripts/test-registration-evidence.mjs",
   "scripts/build-web-analytics.mjs",
   "scripts/test-web-analytics.mjs"
 ];
