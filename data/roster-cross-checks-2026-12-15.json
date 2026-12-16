@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-15",
+  "policy": "Additional evidence on open discrepancies. Month precision is intentional for Bursik. Preserve the original review and slot.",
+  "entries": [
+    {
+      "clubId": "birmingham-city",
+      "player": "Bradley Mayo",
+      "shirt": 48,
+      "evidenceDate": "2026-09-09",
+      "sourceUrl": "https://www.skysports.com/football/norwich-city-vs-birmingham-city/teams/560568",
+      "observedShirt": 30,
+      "note": "Match sheet lists number 30. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "birmingham-city",
+      "player": "Carlos Vicente",
+      "shirt": 23,
+      "evidenceDate": "2026-11-21",
+      "sourceUrl": "https://www.footballwebpages.co.uk/match/2026-2027/championship/stoke-city/birmingham-city/568062",
+      "observedShirt": 7,
+      "note": "Match sheet lists number 7. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "birmingham-city",
+      "player": "August Priske",
+      "shirt": 29,
+      "evidenceDate": "2026-11-21",
+      "sourceUrl": "https://www.footballwebpages.co.uk/match/2026-2027/championship/stoke-city/birmingham-city/568062",
+      "observedShirt": 9,
+      "note": "Match sheet lists number 9. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "bristol-city",
+      "player": "Sam Bell",
+      "shirt": 20,
+      "evidenceDate": "2026-11-04",
+      "sourceUrl": "https://www.footballwebpages.co.uk/match/2026-2027/championship/bristol-city/wolverhampton-wanderers/568038",
+      "observedShirt": 11,
+      "note": "Match sheet lists number 11. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Andri Gudjohnsen",
+      "shirt": 11,
+      "evidenceDate": "2026-11-07",
+      "sourceUrl": "https://www.footballwebpages.co.uk/match/2026-2027/championship/blackburn-rovers/west-ham-united/568043",
+      "observedShirt": 9,
+      "note": "Match sheet lists number 9. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Ruben Rodrigues",
+      "shirt": 27,
+      "evidenceDate": "2026-11-25",
+      "sourceUrl": "https://eflchampionship.co.uk/match/2026-11-25-bolton-wanderers-vs-west-bromwich-albion",
+      "observedShirt": 20,
+      "note": "Match sheet lists number 20. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Josh Edwards",
+      "shirt": 16,
+      "evidenceDate": "2026-11-07",
+      "sourceUrl": "https://www.skysports.com/football/charlton-athletic-vs-sheffield-united/teams/560670",
+      "observedShirt": 3,
+      "note": "Match sheet lists number 3. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Harvey Knibbs",
+      "shirt": 41,
+      "evidenceDate": "2026-11-07",
+      "sourceUrl": "https://www.skysports.com/football/charlton-athletic-vs-sheffield-united/teams/560670",
+      "observedShirt": 8,
+      "note": "Match sheet lists number 8. Keep stored shirt pending reconciliation."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "shirt": 10,
+      "evidenceDate": "2026-11-06",
+      "sourceUrl": "https://www.pnefc.net/news/2026/november/06/gallery---greg-docherty-signs-for-pne/",
+      "note": "Preston North End announced his signing."
+    },
+    {
+      "clubId": "portsmouth",
+      "player": "Josef Bursik",
+      "shirt": 26,
+      "evidenceDate": "2026-09",
+      "sourceUrl": "https://www.afcwimbledon.co.uk/teams/men/josefbursik",
+      "crossCheck": "https://www.afcwimbledon.co.uk/teams/",
+      "note": "AFC Wimbledon confirm a loan from Portsmouth under Joe Bursik, number 39."
+    },
+    {
+      "clubId": "portsmouth",
+      "player": "Hayden Matthews",
+      "shirt": 14,
+      "evidenceDate": "2026-11-07",
+      "sourceUrl": "https://www.bradfordcityafc.com/news/2026/november/07/team-news-bantams-v-marine/",
+      "crossCheck": "https://www.bradfordcityafc.com/teams/mens",
+      "note": "Bradford named him at 14 against Marine and identify Portsmouth as his parent club."
+    },
+    {
+      "clubId": "portsmouth",
+      "player": "Luke Le Roux",
+      "shirt": 16,
+      "evidenceDate": "2026-09-03",
+      "sourceUrl": "https://www.expressfm.com/news/football/luke-le-roux-leaves-pompey/",
+      "note": "Express FM reports a mutually agreed Portsmouth exit. Destination unverified."
+    },
+    {
+      "clubId": "swansea-city",
+      "player": "Leo Walta",
+      "shirt": 21,
+      "evidenceDate": "2026-10-14",
+      "sourceUrl": "https://www.lafc.com/news/recap-lafc-3-1-austin-fc-2026-mls-season-october-14",
+      "crossCheck": "https://www.lafc.com/news/lafc-acquires-midfielder-leo-walta-on-loan-from-swansea-city",
+      "note": "LAFC reported his first start against Austin. The Swansea loan runs through 2026 with an option."
+    },
+    {
+      "clubId": "west-bromwich-albion",
+      "player": "Alex Mowatt",
+      "shirt": 27,
+      "evidenceDate": "2026-08-14",
+      "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/transfer-news-introducingalex-mowatt",
+      "note": "Derby announced his arrival from West Brom."
+    },
+    {
+      "clubId": "wrexham",
+      "player": "Arthur Okonkwo",
+      "shirt": 1,
+      "evidenceDate": "2026-12-07",
+      "sourceUrl": "https://www.wrexhamafc.co.uk/news/2026/december/07/Phil-Parkinson---The-challenge-is-to-keep-the-run-going-/",
+      "note": "Wrexham confirmed the Charlton goalkeeper could not face his parent club."
+    },
+    {
+      "clubId": "milton-keynes-dons",
+      "player": "Nathaniel Mendez-Laing",
+      "shirt": 11,
+      "evidenceDate": "2026-10-09",
+      "sourceUrl": "https://www.mkdons.com/news/2026/october/09/news---mendez-laing-departs-by-mutual-consent/",
+      "note": "MK Dons announced contract termination by mutual consent."
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Mason Terry",
+      "shirt": 13,
+      "evidenceDate": "2026-12-14",
+      "sourceUrl": "https://cdn.whufc.com/en/news/terry-extends-loan-spell-at-yeovil-town",
+      "crossCheck": "https://www.whufc.com/en/news/terry-joins-yeovil-town-on-loan",
+      "note": "West Ham extended the Yeovil loan to 12 January 2027 after the Port Vale spell ended."
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Tyreece Simpson",
+      "shirt": 17,
+      "evidenceDate": "2026-10-27",
+      "sourceUrl": "https://www.southendunited.co.uk/news/2026/october/27/7f019220-d1f8-11f1-b469-25e6ce036060/",
+      "crossCheck": "https://uk.sports.yahoo.com/news/former-colchester-united-striker-signs-192315930.html",
+      "note": "Southend announced his arrival. Local coverage describes a Port Vale loan."
+    }
+  ]
+}

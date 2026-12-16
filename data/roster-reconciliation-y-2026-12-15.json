@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-15",
+  "summary": {
+    "reviewed": 8,
+    "newLinks": 6,
+    "official": 0,
+    "independent": 6,
+    "shirtFlags": 0,
+    "membershipFlags": 2
+  },
+  "entries": [
+    {
+      "clubId": "swansea-city",
+      "player": "Joseph Opoku",
+      "shirt": 30,
+      "sourceUrl": "https://www.livescore.com/en/football/team/swansea/3917/squad/",
+      "sourceName": "LiveScore",
+      "sourceDate": null,
+      "sourcePlayer": "Joseph Opoku",
+      "kind": "independent",
+      "classification": "independent_season_roster",
+      "matchUrl": "https://footbase.org/live/401880128-swansea-city-vs-cardiff-city",
+      "matchDate": "2026-11-29",
+      "matchNote": "Named on match sheet. Selection does not imply minutes or permanent registration."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Lakyle Samuel",
+      "shirt": 2,
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/fltwo/exeter.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "sourcePlayer": "Lakyle Samuel",
+      "kind": "independent",
+      "classification": "independent_season_roster",
+      "matchUrl": "https://footypulse.org/matches/league-two/exeter-city-vs-rochdale-2026-12-12",
+      "matchDate": "2026-12-12",
+      "matchNote": "Named on match sheet. Selection does not imply minutes or permanent registration."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Jack Taylor",
+      "shirt": 6,
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/fltwo/exeter.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "sourcePlayer": "Jack Taylor",
+      "kind": "independent",
+      "classification": "independent_season_roster",
+      "matchUrl": "https://footypulse.org/matches/league-two/exeter-city-vs-rochdale-2026-12-12",
+      "matchDate": "2026-12-12",
+      "matchNote": "Named on match sheet. Selection does not imply minutes or permanent registration."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Harry Kite",
+      "shirt": 14,
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/fltwo/exeter.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "sourcePlayer": "Harry Kite",
+      "kind": "independent",
+      "classification": "independent_season_roster",
+      "matchUrl": "https://footypulse.org/matches/league-two/exeter-city-vs-rochdale-2026-12-12",
+      "matchDate": "2026-12-12",
+      "matchNote": "Named on match sheet. Selection does not imply minutes or permanent registration."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Ajay Matthews",
+      "shirt": 15,
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/fltwo/exeter.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "sourcePlayer": "Ajay Matthews",
+      "kind": "independent",
+      "classification": "independent_season_roster",
+      "matchUrl": "https://www.footballwebpages.co.uk/match/2026-2027/fa-cup/exeter-city/stevenage/596786",
+      "matchDate": "2026-12-05",
+      "matchNote": "Named on match sheet. Selection does not imply minutes or permanent registration."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "George Williams",
+      "shirt": 44,
+      "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/fltwo/exeter.htm",
+      "sourceName": "FootballSquads",
+      "sourceDate": null,
+      "sourcePlayer": "George Williams",
+      "kind": "independent",
+      "classification": "independent_season_roster",
+      "matchUrl": "https://scoutingstats.ai/es/fa-cup/huddersfield-town-v-exeter-city/19900827?from=club-hub",
+      "matchDate": "2026-11-07",
+      "matchNote": "Named on match sheet. Selection does not imply minutes or permanent registration."
+    }
+  ],
+  "flags": [
+    {
+      "clubId": "west-bromwich-albion",
+      "player": "Josh Maja",
+      "shirt": 9,
+      "sourceName": "L’Équipe",
+      "sourceDate": "2026-07-31",
+      "sourceUrl": "https://www.lequipe.fr/Football/Actualites/Libre-de-tout-contrat-josh-maja-revient-en-ligue-1-et-rejoint-le-havre/1708263",
+      "sourcePlayer": "Josh Maja",
+      "kind": "membership",
+      "reviewStatus": "departure_review",
+      "reason": "L’Équipe reported Maja signing for Le Havre on 31 July. Review the retained West Brom slot.",
+      "crossCheck": "https://www.soccerbase.com/teams/team.sd?teamTabs=transfers&team_id=2744"
+    },
+    {
+      "clubId": "tranmere-rovers",
+      "player": "Joe Murphy",
+      "shirt": 13,
+      "sourceName": "Tranmere Rovers",
+      "sourceDate": "2026-05-04",
+      "sourceUrl": "https://www.youtube.com/watch?v=k2IC2k9GT28",
+      "sourcePlayer": "Joe Murphy",
+      "kind": "membership",
+      "reviewStatus": "departure_review",
+      "reason": "Tranmere announced Murphy’s retirement on 4 May. The club now lists Coniah Boyce-Clarke at 13. Review before replacing.",
+      "crossCheck": "https://www.tranmererovers.co.uk/teams/"
+    }
+  ]
+}

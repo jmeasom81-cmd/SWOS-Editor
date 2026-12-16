@@ -38,7 +38,7 @@ assert.equal(data.summary.urgent,data.players.filter(p=>p.researchPriority==='UR
 assert.equal(data.summary.high,data.players.filter(p=>p.researchPriority==='HIGH').length);
 assert.equal(data.players.filter(p=>p.reviewStatus==='membership_check').length,0);
 assert.equal(data.players.filter(p=>p.reviewStatus==='membership_source_matched').length,2);
-assert.equal(data.summary.urgent,10+totals.shirtFlags+totals.membershipFlags);
+assert.equal(data.summary.urgent,5+totals.shirtFlags+totals.membershipFlags);
 assert.equal(data.summary.ready,1234);
 assert.equal(data.summary.squadLinked,868+totals.newLinks);
 assert.ok(data.players.filter(p=>p.researchPriority==='REVIEWED').every(p=>p.reviewStatus==='value_unpublished'&&p.marketValueM===null));
@@ -195,9 +195,9 @@ assert.equal(integrationT.summary.needsClubMembershipCheck,5);
 assert.equal(data.summary.squadLinked,868+totals.newLinks);
 assert.equal(data.summary.officialClubLinked,65+totals.official);
 assert.equal(data.summary.independentSeasonRosterLinked,164+totals.independent);
-assert.equal(data.summary.membershipReviewCount,6+totals.membershipFlags);
-assert.equal(data.summary.urgent,10+totals.shirtFlags+totals.membershipFlags);
-assert.equal(data.membershipReviewFlags.length,6+totals.membershipFlags);
+assert.equal(data.summary.membershipReviewCount,1+totals.membershipFlags);
+assert.equal(data.summary.urgent,5+totals.shirtFlags+totals.membershipFlags);
+assert.equal(data.membershipReviewFlags.length,1+totals.membershipFlags);
 for(const c of integrationT.clubs){
  const players=data.players.filter(p=>p.clubId===c.clubId);
  assert.equal(players.length,16);
@@ -214,8 +214,8 @@ for(const c of integrationT.clubs){
    assert.equal(p.independentSeasonRosterNumber,v.shirt);
   }
  }
- for(const f of c.flags){const p=players.find(p=>p.player===f.player);assert.ok(p);assert.equal(p.researchPriority,'URGENT');assert.equal(p.membershipReviewStatus,f.reviewStatus);}
+ for(const f of c.flags){const p=players.find(p=>p.player===f.player);assert.ok(p);assert.equal(p.membershipReviewStatus,undefined);assert.equal(p.independentSeasonRosterNumber,f.shirt);assert.equal(p.squadSourceUrl,f.sourceUrl);assert.ok(p.independentSeasonRosterCheckedAt>f.checkedAt);assert.match(p.seasonRosterCrossCheckUrl,/^https:/);}
 }
 assert.ok(page.includes('Current 2026/27 club-membership checks'));
 assert.ok(page.includes('Squad membership unconfirmed'));
-console.log('Integration T: 43 additional club-season matches, five Exeter membership questions preserved, earlier 32 unaffected.');
+console.log('Integration T: 43 additional club-season matches, five historical Exeter gaps independently cross-checked, earlier 32 unaffected.');

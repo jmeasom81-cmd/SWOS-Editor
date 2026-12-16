@@ -78,7 +78,14 @@ for(const p of playerRows){
 for(const key of reviews.keys())if(!playerRows.some(p=>p.clubId+'|'+p.player===key))throw new Error('Priority queue: reviewed player not found '+key);
 const integrationT=JSON.parse(fs.readFileSync('data/york-crawley-exeter-integration-t-2026-10-20.json','utf8'));
 if(integrationT.season!==master.season||integrationT.clubs.length!==3||integrationT.summary.sourceMatched!==43)throw new Error('Invalid League Two integration pack');
-const membershipReviewFlags=integrationT.clubs.flatMap(c=>c.flags);
+// Retain the October snapshot. Only supersede its absence with both a later season match and a dated team sheet.
+const membershipReviewFlags=integrationT.clubs.flatMap(c=>c.flags).filter(f=>{
+ const p=playerRows.find(x=>x.clubId===f.clubId&&x.player===f.player);
+ if(!p?.squadSourceUrl)return true;
+ if(p.shirt!==f.shirt||p.independentSeasonRosterNumber!==f.shirt||p.independentSeasonRosterCheckedAt<=f.checkedAt||
+    !p.seasonRosterCrossCheckUrl||!p.seasonRosterCrossCheckType?.startsWith('Independent match sheet '))throw Error('Missing membership corroboration '+f.player);
+ return false;
+});
 for(const f of membershipReviewFlags){
  const p=playerRows.find(x=>x.clubId===f.clubId&&x.player===f.player);
  if(!p||p.shirt!==f.shirt||p.squadSourceUrl)throw new Error('Unmatched membership alert '+f.player);
@@ -124,6 +131,15 @@ for(const name of fs.readdirSync('data').filter(n=>/^roster-reconciliation-.*\.j
    membershipReviewFlags.push(f);
   }else throw Error('Unknown supplemental roster discrepancy '+f.player);
  }
+}
+const followUp=JSON.parse(fs.readFileSync('data/roster-cross-checks-2026-12-15.json'));
+for(const e of followUp.entries){
+ const p=playerRows.find(p=>p.clubId===e.clubId&&p.player===e.player);
+ const flag=[...membershipReviewFlags,...rosterUShirtFlags,...supplementalShirtFlags].find(f=>f.clubId===e.clubId&&f.player===e.player);
+ if(!p||!flag||p.shirt!==e.shirt||p.squadSourceUrl||!e.sourceUrl.startsWith('https://')||
+    (e.observedShirt&&flag.sourceValue!==e.observedShirt))throw Error('Unexpected roster follow-up '+e.player);
+ flag.followUp=e;
+ p.researchIssues.push(e.evidenceDate+' '+e.note+' '+e.sourceUrl);
 }
 const sum=rows=>({
  players:rows.length,

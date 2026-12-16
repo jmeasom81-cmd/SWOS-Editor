@@ -33,3 +33,4 @@ for(const pack of packs){
 assert.equal(audit.summary.players,1472);
 assert.equal(audit.summary.priced,1234);
 console.log('Supplemental roster evidence validated: '+seen.size+' reviewed slots; no gameplay fields overwritten.');
+import './test-database-evidence-2026-12-15.mjs';

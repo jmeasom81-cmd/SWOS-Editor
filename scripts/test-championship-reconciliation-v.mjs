@@ -17,6 +17,10 @@ for(const e of batch.entries){
  if(e.kind==='official'){assert.equal(p.officialClubSourceUrl,e.sourceUrl);assert.equal(p.officialClubShirtNumber,e.shirt);assert.equal(p.officialClubSourceDate,e.sourceDate);}
  else{assert.equal(p.independentSeasonRosterUrl,e.sourceUrl);assert.equal(p.independentSeasonRosterNumber,e.shirt);assert.equal(p.officialClubSourceUrl,null);}
 }
-for(const e of batch.unresolved){const p=audit.players.find(p=>p.clubId===e.clubId&&p.player===e.player);assert.equal(p.squadSourceUrl,null);}
+for(const e of batch.unresolved){const p=audit.players.find(p=>p.clubId===e.clubId&&p.player===e.player);if(e.player==='Joseph Opoku'){
+ assert.equal(p.shirt,30);
+ assert.equal(p.squadSourceUrl,'https://www.livescore.com/en/football/team/swansea/3917/squad/');
+ assert.equal(p.seasonRosterCrossCheckType,'Independent match sheet 2026-11-29');
+}else{assert.equal(e.player,'Leo Walta');assert.equal(p.squadSourceUrl,null);}}
 assert.ok(audit.summary.squadLinked>=868);assert.ok(audit.summary.officialClubLinked>=65);assert.ok(audit.summary.independentSeasonRosterLinked>=164);assert.equal(audit.summary.priced,1234);assert.equal(audit.players.length,1472);
-console.log('Roster V: 62 new links (15 club-issued, 47 independent); two Swansea reviews held; all stored gameplay fields unchanged.');
+console.log('Roster V: 62 new links (15 club-issued, 47 independent); Opoku independently matched, Walta still held; all stored gameplay fields unchanged.');

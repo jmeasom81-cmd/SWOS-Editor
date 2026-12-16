@@ -1,0 +1,1758 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-15",
+  "policy": "Independent EUR provider snapshots for slots with neither a GBP master value nor a matched FootballTransfers ETV. Checked date is retrieval, not appraisal. Last change is provider-reported when shown. Different models and dates are not interchangeable. No conversion, promotion, fee or registration inference. Null stays unknown.",
+  "entries": [
+    {
+      "clubId": "sunderland",
+      "player": "Daniel Ballard",
+      "shirt": 5,
+      "estimates": [
+        {
+          "provider": "FotMob",
+          "sourceName": "Daniel Ballard",
+          "sourceShirt": 5,
+          "eur": 27000000,
+          "display": "€27m",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8472/squad/sunderland",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "barnsley",
+      "player": "Rogan Ravenhill",
+      "shirt": 25,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Rogan Ravenhill",
+          "sourceShirt": 25,
+          "eur": 200000,
+          "display": "€200K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/rogan-ravenhill",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "bromley",
+      "player": "Dillon Addai",
+      "shirt": 23,
+      "estimates": [
+        {
+          "provider": "Player Transfer Market",
+          "sourceName": "Dillon Addai",
+          "sourceShirt": null,
+          "lastChange": "2026-11-18",
+          "display": "€0.22m",
+          "eur": 220000,
+          "url": "https://playertransfermarket.com/player/dillon-addai",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "bromley",
+      "player": "Deon Woodman",
+      "shirt": 15,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Deon Woodman",
+          "sourceShirt": null,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/deon-woodman",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "burton-albion",
+      "player": "Kamil Dudek",
+      "shirt": 27,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Kamil Dudek",
+          "sourceShirt": null,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-23",
+          "url": "https://footbase.org/players/kamil-dudek",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "cambridge-united",
+      "player": "Callum Perry",
+      "shirt": 3,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Callum Perry",
+          "sourceShirt": null,
+          "eur": 300000,
+          "display": "€300K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/callum-perry",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Callum Perry",
+          "sourceShirt": 3,
+          "eur": 450000,
+          "display": "€450K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9834/squad/cambridge-united/players",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "leicester-city",
+      "player": "Conor Chaplin",
+      "shirt": 8,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Conor Chaplin",
+          "sourceShirt": null,
+          "eur": 850000,
+          "display": "€850K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/conor-chaplin",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Conor Chaplin",
+          "sourceShirt": 8,
+          "eur": 1100000,
+          "display": "€1.1M",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/8197/squad/leicester-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "leicester-city",
+      "player": "Sammy Braybrooke",
+      "shirt": 36,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Sammy Braybrooke",
+          "sourceShirt": null,
+          "eur": 1100000,
+          "display": "€1.1M",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/sammy-braybrooke",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Sammy Braybrooke",
+          "sourceShirt": 36,
+          "eur": 320000,
+          "display": "€320K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/8197/squad/leicester-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "notts-county",
+      "player": "Harry Griffiths",
+      "shirt": 21,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Harry Griffiths",
+          "sourceShirt": 21,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/harry-griffiths",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "oxford-united",
+      "player": "Kai Andrews",
+      "shirt": 4,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Kai Andrews",
+          "sourceShirt": null,
+          "eur": 1100000,
+          "display": "€1.1M",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/kai-andrews",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "peterborough-united",
+      "player": "Collin Andeng Ndi",
+      "shirt": 23,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Collin Andeng-Ndi",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/collin-andeng-ndi",
+          "match": "name_variant"
+        }
+      ],
+      "status": "review_name",
+      "marketValueM": null
+    },
+    {
+      "clubId": "peterborough-united",
+      "player": "Vernon Masara",
+      "shirt": 17,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Vernon Masara",
+          "sourceShirt": 17,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/vernon-masara",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "reading",
+      "player": "Andy Rinomhota",
+      "shirt": 4,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Andy Rinomhota",
+          "sourceShirt": null,
+          "eur": 475000,
+          "display": "€475K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/andy-rinomhota",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Andy Rinomhota",
+          "sourceShirt": 4,
+          "eur": 170000,
+          "display": "€170k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/9798/squad/reading",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "stockport-county",
+      "player": "Oliver Whatmuff",
+      "shirt": 1,
+      "estimates": [
+        {
+          "provider": "FotMob",
+          "sourceName": "Oliver Whatmuff",
+          "sourceShirt": 1,
+          "lastChange": null,
+          "display": "€990k",
+          "eur": 990000,
+          "url": "https://www.fotmob.com/en-GB/players/1683842/oliver-whatmuff",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "stockport-county",
+      "player": "Dan Marshall",
+      "shirt": 63,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Dan Marshall",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/dan-marshall",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "stockport-county",
+      "player": "Che Gardner",
+      "shirt": 28,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Che Gardner",
+          "sourceShirt": null,
+          "eur": 175000,
+          "display": "€175K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/che-gardner",
+          "match": "name_club"
+        }
+      ],
+      "note": "Check conflicting provider age information before use.",
+      "contextUrl": "https://www.fotmob.com/en-GB/teams/10007/squad/stockport-county/teams",
+      "status": "review_identity_or_registration",
+      "marketValueM": null
+    },
+    {
+      "clubId": "stockport-county",
+      "player": "Joe Astles",
+      "shirt": 55,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Joe Astles",
+          "sourceShirt": 55,
+          "eur": 125000,
+          "display": "€125K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/joe-astles",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "wigan-athletic",
+      "player": "Sam Bolland",
+      "shirt": 53,
+      "estimates": [
+        {
+          "provider": "BallValue",
+          "sourceName": "Sam Bolland",
+          "sourceShirt": 53,
+          "lastChange": null,
+          "display": "225 K €",
+          "eur": 225000,
+          "url": "https://ballvalue.com/en/echipe/wigan-athletic",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "wigan-athletic",
+      "player": "Joe Adams",
+      "shirt": 26,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Joe Adams",
+          "sourceShirt": 26,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/joe-adams",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "wigan-athletic",
+      "player": "Bradley Burrowes",
+      "shirt": 27,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Bradley Burrowes",
+          "sourceShirt": 27,
+          "eur": 900000,
+          "display": "€900K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/bradley-burrowes",
+          "match": "name_club_shirt"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Bradley Burrowes",
+          "sourceShirt": 27,
+          "eur": 1900000,
+          "display": "€1.9M",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/8528/squad/wigan-athletic",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "wigan-athletic",
+      "player": "Adam Moseley",
+      "shirt": 24,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Adam Moseley",
+          "sourceShirt": 24,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/adam-moseley",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "accrington-stanley",
+      "player": "James Rogerson",
+      "shirt": 21,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "James Rogerson",
+          "sourceShirt": 21,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-23",
+          "url": "https://footbase.org/players/james-rogerson",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "accrington-stanley",
+      "player": "Oliver Smith",
+      "shirt": 3,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Oliver Smith",
+          "sourceShirt": 3,
+          "eur": 50000,
+          "display": "€50K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/oliver-smith",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "accrington-stanley",
+      "player": "Tom Moore",
+      "shirt": 4,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Tom Moore",
+          "sourceShirt": 4,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-29",
+          "url": "https://footbase.org/players/tom-moore",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "accrington-stanley",
+      "player": "Stefan Mols",
+      "shirt": 14,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Stefan Mols",
+          "sourceShirt": null,
+          "eur": 200000,
+          "display": "€200K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/stefan-mols",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "barnet",
+      "player": "Romoney Crichlow-Noble",
+      "shirt": 3,
+      "estimates": [
+        {
+          "provider": "FotMob",
+          "sourceName": "Romoney Crichlow-Noble",
+          "sourceShirt": 3,
+          "eur": 110000,
+          "display": "€110k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8175/squad/barnet",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "barnet",
+      "player": "Jake Reeves",
+      "shirt": 23,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Jake Reeves",
+          "sourceShirt": 23,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/jake-reeves",
+          "match": "name_club_shirt"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Jake Reeves",
+          "sourceShirt": 23,
+          "eur": 86000,
+          "display": "€86k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8175/squad/barnet",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "barnet",
+      "player": "Jack Maskell",
+      "shirt": 9,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Jack Maskell",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/jack-maskell",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "bristol-rovers",
+      "player": "Charlie Binns",
+      "shirt": 32,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Charlie Binns",
+          "sourceShirt": 32,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/charlie-binns",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "cheltenham-town",
+      "player": "Kirsten Otchere",
+      "shirt": 9,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Kirsten Otchere",
+          "sourceShirt": null,
+          "eur": 225000,
+          "display": "€225K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/kirsten-otchere",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Kirsten Otchere",
+          "sourceShirt": 9,
+          "eur": 280000,
+          "display": "€280k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8680/squad/cheltenham-town",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "crawley-town",
+      "player": "Vito Mannone",
+      "shirt": 1,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Vito Mannone",
+          "sourceShirt": null,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-22",
+          "url": "https://footbase.org/players/vito-mannone",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Vito Mannone",
+          "sourceShirt": 1,
+          "eur": 56800,
+          "display": "€56.8k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8647/squad/crawley-town",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "crawley-town",
+      "player": "Pele Arganese-McDermott",
+      "shirt": 4,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Pele Arganese-McDermott",
+          "sourceShirt": 4,
+          "lastChange": null,
+          "display": "€25K",
+          "eur": 25000,
+          "url": "https://footbase.org/clubs/crawley-town",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "crawley-town",
+      "player": "Danilo Orsi-Dadomo",
+      "shirt": 9,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Danilo Orsi",
+          "sourceShirt": 9,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/danilo-orsi",
+          "match": "name_variant"
+        }
+      ],
+      "status": "review_name",
+      "marketValueM": null
+    },
+    {
+      "clubId": "crewe-alexandra",
+      "player": "Josh Stephenson",
+      "shirt": 12,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Josh Stephenson",
+          "sourceShirt": null,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/josh-stephenson",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Frankie Phillips",
+      "shirt": 22,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Frankie Phillips",
+          "sourceShirt": 22,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-23",
+          "url": "https://footbase.org/players/frankie-phillips",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Lakyle Samuel",
+      "shirt": 2,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Lakyle Samuel",
+          "sourceShirt": null,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/lakyle-samuel",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Lakyle Samuel",
+          "sourceShirt": 2,
+          "eur": 737300,
+          "display": "€737.3K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9833/squad/exeter-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Jack Taylor",
+      "shirt": 6,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Jack Taylor",
+          "sourceShirt": 6,
+          "eur": 225000,
+          "display": "€225K",
+          "lastChange": "2026-12-03",
+          "url": "https://footbase.org/players/jack-taylor-footballer-born-2005",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Harry Kite",
+      "shirt": 14,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Harry Kite",
+          "sourceShirt": null,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/harry-kite",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Ajay Matthews",
+      "shirt": 15,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Ajay Matthews",
+          "sourceShirt": 15,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/ajay-matthews",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "George Williams",
+      "shirt": 44,
+      "estimates": [],
+      "note": "Exeter academy identity. Exclude values for senior namesakes.",
+      "contextUrl": "https://grecianarchive.exeter.ac.uk/items/show/20664",
+      "status": "unknown",
+      "marketValueM": null
+    },
+    {
+      "clubId": "fleetwood-town",
+      "player": "James Pradic",
+      "shirt": 22,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "James Pradic",
+          "sourceShirt": null,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-23",
+          "url": "https://footbase.org/players/james-pradic",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "fleetwood-town",
+      "player": "Conor Haughey",
+      "shirt": 16,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Conor Haughey",
+          "sourceShirt": null,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/conor-haughey",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "gillingham",
+      "player": "Taite Holtam",
+      "shirt": 13,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Taite Holtam",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/taite-holtam",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Taite Holtam",
+          "sourceShirt": 13,
+          "eur": 165600,
+          "display": "€165.6k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/10173/squad/gillingham%2Cplayers",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "gillingham",
+      "player": "Sam Tabares",
+      "shirt": 2,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Sam Tabares",
+          "sourceShirt": null,
+          "eur": 50000,
+          "display": "€50K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/sam-tabares",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "gillingham",
+      "player": "Conor McManus",
+      "shirt": 3,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Conor McManus",
+          "sourceShirt": 3,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/conor-mcmanus",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "gillingham",
+      "player": "Lamin Sillah",
+      "shirt": 11,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Lamin Sillah",
+          "sourceShirt": 11,
+          "eur": 200000,
+          "display": "€200K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/lamin-sillah",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "grimsby-town",
+      "player": "Ryley Reynolds",
+      "shirt": 11,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Ryley Reynolds",
+          "sourceShirt": null,
+          "eur": 125000,
+          "display": "€125K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/ryley-reynolds",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "newport-county",
+      "player": "Aaron Lewis",
+      "shirt": 18,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Aaron Lewis",
+          "sourceShirt": 18,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/aaron-lewis",
+          "match": "name_club_shirt"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Aaron Lewis",
+          "sourceShirt": 18,
+          "eur": 130000,
+          "display": "€130K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/10262/squad/newport-county/players",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "newport-county",
+      "player": "Shaquille Gwengwe",
+      "shirt": 9,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Shaquille Gwengwe",
+          "sourceShirt": null,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/shaquille-gwengwe",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "northampton-town",
+      "player": "Joseph O'Brien-Whitmarsh",
+      "shirt": 4,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Joe O'Brien-Whitmarsh",
+          "sourceShirt": null,
+          "eur": 600000,
+          "display": "€600K",
+          "lastChange": "2026-12-03",
+          "url": "https://footbase.org/players/joe-o-brien-whitmarsh",
+          "match": "name_variant"
+        }
+      ],
+      "status": "review_name",
+      "marketValueM": null
+    },
+    {
+      "clubId": "northampton-town",
+      "player": "Kamarai Simon-Swyer",
+      "shirt": 11,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Kamarai Swyer",
+          "sourceShirt": null,
+          "eur": 125000,
+          "display": "€125K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/kamarai-swyer",
+          "match": "name_variant"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Kamarai Simon-Swyer",
+          "sourceShirt": 11,
+          "eur": 160000,
+          "display": "€160k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8651/squad/northampton-town",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "oldham-athletic",
+      "player": "Aston Wilson",
+      "shirt": 22,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Aston Wilson",
+          "sourceShirt": null,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/aston-wilson",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "oldham-athletic",
+      "player": "Emmanuel Monthe",
+      "shirt": 6,
+      "estimates": [
+        {
+          "provider": "FotMob",
+          "sourceName": "Manny Monthé",
+          "sourceShirt": 6,
+          "lastChange": null,
+          "display": "€189.8K",
+          "eur": 189800,
+          "url": "https://www.fotmob.com/players/530464/emmanuel-monthe",
+          "match": "name_variant"
+        }
+      ],
+      "status": "review_name",
+      "marketValueM": null
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Mason Terry",
+      "shirt": 13,
+      "estimates": [
+        {
+          "provider": "ScoutingStats",
+          "sourceName": "Mason Terry",
+          "sourceShirt": null,
+          "lastChange": null,
+          "display": "€412K",
+          "eur": 412000,
+          "url": "https://scoutingstats.ai/player/mason-terry-37565174/",
+          "sourceClub": "Yeovil Town",
+          "profileUpdated": "2026-11-27",
+          "match": "different_club"
+        }
+      ],
+      "note": "West Ham extended Yeovil loan on 14 December. Different club.",
+      "contextUrl": "https://cdn.whufc.com/en/news/terry-extends-loan-spell-at-yeovil-town",
+      "status": "review_identity_or_registration",
+      "marketValueM": null
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Jordan Lawrence-Gabriel",
+      "shirt": 6,
+      "estimates": [
+        {
+          "provider": "Soccerway",
+          "sourceName": "Jordan Lawrence-Gabriel",
+          "sourceShirt": null,
+          "lastChange": null,
+          "display": "€578.7k",
+          "eur": 578700,
+          "url": "https://www.soccerway.com/player/gabriel-jordan/CC4OMnxH/",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Oliver Lynch",
+      "shirt": 14,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Oli Lynch",
+          "sourceShirt": 14,
+          "eur": 375000,
+          "display": "€375K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/oli-lynch",
+          "match": "name_variant"
+        }
+      ],
+      "status": "review_name",
+      "marketValueM": null
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Tyreece Simpson",
+      "shirt": 17,
+      "estimates": [
+        {
+          "provider": "FotMob",
+          "sourceName": "Tyreece Simpson",
+          "sourceShirt": 17,
+          "eur": 226600,
+          "display": "€226.6k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/9799/squad/players",
+          "match": "name_club_shirt"
+        }
+      ],
+      "note": "Southend announced signing on 27 October. Port Vale snapshot may be stale.",
+      "contextUrl": "https://www.southendunited.co.uk/news/2026/october/27/7f019220-d1f8-11f1-b469-25e6ce036060/",
+      "status": "review_identity_or_registration",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Jake Spaven",
+      "shirt": 12,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Jake Spaven",
+          "sourceShirt": 12,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/jake-spaven",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Charlie Tasker",
+      "shirt": 2,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Charlie Tasker",
+          "sourceShirt": null,
+          "eur": 250000,
+          "display": "€250K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/charlie-tasker",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Charlie Tasker",
+          "sourceShirt": 2,
+          "eur": 200000,
+          "display": "€200K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/8493/squad/rochdale",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Ryan East",
+      "shirt": 4,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Ryan East",
+          "sourceShirt": null,
+          "eur": 150000,
+          "display": "€150K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/ryan-east",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Ryan East",
+          "sourceShirt": 4,
+          "eur": 97000,
+          "display": "€97K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/8493/squad/rochdale",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Harvey Gilmour",
+      "shirt": 8,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Harvey Gilmour",
+          "sourceShirt": null,
+          "eur": 300000,
+          "display": "€300K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/harvey-gilmour",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Casey Pettit",
+      "shirt": 16,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Casey Pettit",
+          "sourceShirt": 16,
+          "eur": 50000,
+          "display": "€50K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/casey-pettit",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Mani Dieseruvwe",
+      "shirt": 9,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Emmanuel Dieseruvwe",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/emmanuel-dieseruvwe",
+          "match": "name_variant"
+        }
+      ],
+      "status": "review_name",
+      "marketValueM": null
+    },
+    {
+      "clubId": "rotherham-united",
+      "player": "Kieran Ngwenya",
+      "shirt": 5,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Kieran Ngwenya",
+          "sourceShirt": null,
+          "eur": 200000,
+          "display": "€200K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/kieran-ngwenya",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Kieran Ngwenya",
+          "sourceShirt": 5,
+          "eur": 250000,
+          "display": "€250k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/8119/squad/rotherham-united",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "shrewsbury-town",
+      "player": "Jack Price",
+      "shirt": 19,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Jack Price",
+          "sourceShirt": null,
+          "eur": 50000,
+          "display": "€50K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/jack-price",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Jack Price",
+          "sourceShirt": 19,
+          "eur": 52000,
+          "display": "€52k",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/9896/squad/overview",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "shrewsbury-town",
+      "player": "Michael Golding",
+      "shirt": 20,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Michael Golding",
+          "sourceShirt": 20,
+          "eur": 225000,
+          "display": "€225K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/michael-golding",
+          "match": "name_club_shirt"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Michael Golding",
+          "sourceShirt": 20,
+          "eur": 1700000,
+          "display": "€1.7m",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/en-GB/teams/9896/squad/overview",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "shrewsbury-town",
+      "player": "Kian McMahon-Brown",
+      "shirt": 18,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Kian McMahon-Brown",
+          "sourceShirt": 18,
+          "eur": 275000,
+          "display": "€275K",
+          "lastChange": "2026-12-03",
+          "url": "https://footbase.org/players/kian-mcmahon-brown",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "shrewsbury-town",
+      "player": "Jay Snook",
+      "shirt": 28,
+      "estimates": [],
+      "note": "3 August loan announcement. No attributable valuation located.",
+      "contextUrl": "https://www.shrewsburytown.com/news/2026/august/03/striker-jay-snook-joins-nuneaton-town-on-loan",
+      "status": "unknown",
+      "marketValueM": null
+    },
+    {
+      "clubId": "tranmere-rovers",
+      "player": "Joe Murphy",
+      "shirt": 13,
+      "estimates": [],
+      "note": "Tranmere announced retirement on 4 May. Exclude historic estimates.",
+      "contextUrl": "https://www.youtube.com/watch?v=k2IC2k9GT28",
+      "status": "unknown",
+      "marketValueM": null
+    },
+    {
+      "clubId": "tranmere-rovers",
+      "player": "David Kamara",
+      "shirt": 24,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "David Kamara",
+          "sourceShirt": 24,
+          "eur": 175000,
+          "display": "€175K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/david-kamara",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "tranmere-rovers",
+      "player": "Sam Mann",
+      "shirt": 27,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Sam Mann",
+          "sourceShirt": 27,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/sam-mann",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "tranmere-rovers",
+      "player": "Dylan Jones",
+      "shirt": 29,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Dylan Jones",
+          "sourceShirt": 29,
+          "eur": 325000,
+          "display": "€325K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/dylan-jones",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "walsall",
+      "player": "Tom Wooster",
+      "shirt": 31,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Tom Wooster",
+          "sourceShirt": null,
+          "eur": 25000,
+          "display": "€25K",
+          "lastChange": "2026-11-23",
+          "url": "https://footbase.org/players/tom-wooster",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "walsall",
+      "player": "Tai Sodje",
+      "shirt": 7,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Tai Sodje",
+          "sourceShirt": null,
+          "eur": 175000,
+          "display": "€175K",
+          "lastChange": "2026-11-25",
+          "url": "https://footbase.org/players/tai-sodje",
+          "match": "name_club"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "Alfie McNally",
+      "shirt": 1,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Alfie McNally",
+          "sourceShirt": null,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/alfie-mcnally",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Alfie McNally",
+          "sourceShirt": 1,
+          "eur": 360000,
+          "display": "€360K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9916/squad/york-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "George Sykes-Kenworthy",
+      "shirt": 31,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "George Sykes-Kenworthy",
+          "sourceShirt": 31,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/george-sykes-kenworthy",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "Ryan Fallowfield",
+      "shirt": 2,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Ryan Fallowfield",
+          "sourceShirt": null,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/ryan-fallowfield",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Ryan Fallowfield",
+          "sourceShirt": 2,
+          "eur": 100000,
+          "display": "€100K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9916/squad/york-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "estimate_only",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "Mark Kitching",
+      "shirt": 3,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Mark Kitching",
+          "sourceShirt": null,
+          "eur": 50000,
+          "display": "€50K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/mark-kitching",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Mark Kitching",
+          "sourceShirt": 3,
+          "eur": 110000,
+          "display": "€110K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9916/squad/york-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "Frankie Maguire",
+      "shirt": 11,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Frankie Maguire",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/frankie-maguire",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Frankie Maguire",
+          "sourceShirt": 11,
+          "eur": 170000,
+          "display": "€170K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9916/squad/york-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "Oliver Banks",
+      "shirt": 28,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Ollie Banks",
+          "sourceShirt": 28,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/ollie-banks",
+          "match": "name_variant"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Oliver Banks",
+          "sourceShirt": 28,
+          "eur": 110000,
+          "display": "€110K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9916/squad/york-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    },
+    {
+      "clubId": "york-city",
+      "player": "Ollie Pearce",
+      "shirt": 10,
+      "estimates": [
+        {
+          "provider": "Footbase",
+          "sourceName": "Ollie Pearce",
+          "sourceShirt": null,
+          "eur": 75000,
+          "display": "€75K",
+          "lastChange": "2026-11-27",
+          "url": "https://footbase.org/players/ollie-pearce",
+          "match": "name_club"
+        },
+        {
+          "provider": "FotMob",
+          "sourceName": "Ollie Pearce",
+          "sourceShirt": 10,
+          "eur": 270000,
+          "display": "€270K",
+          "lastChange": null,
+          "url": "https://www.fotmob.com/teams/9916/squad/york-city",
+          "match": "name_club_shirt"
+        }
+      ],
+      "status": "competing_estimates",
+      "marketValueM": null
+    }
+  ]
+}

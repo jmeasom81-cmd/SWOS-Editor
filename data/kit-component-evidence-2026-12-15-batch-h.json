@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-15",
+  "previousComplete": 74,
+  "newComplete": 77,
+  "entries": [
+    {
+      "clubId": "barnsley",
+      "changes": {
+        "shorts": 1
+      },
+      "sourceUrl": "https://www.barnsleyfc.co.uk/news/2026/december/01/team-news--three-changes-as-the-reds-host-wycombe-wanderers/",
+      "evidenceDate": "2026-12-01",
+      "classification": "club team news",
+      "note": "Barnsley specified white shorts and red/white hooped socks against Wycombe on 1 December and Oldham on 10 November. SWOS red approximates the hoops.",
+      "relatedUrl": "https://www.barnsleyfc.co.uk/news/2026/november/10/barnsley-v-oldham-athletic---how-to-watch--team-news--kit-colours--key-information/"
+    },
+    {
+      "clubId": "lincoln-city",
+      "changes": {
+        "shorts": 2,
+        "socks": 4
+      },
+      "sourceUrl": "https://premier-cl.jp/clubs/lincoln-city-fc/",
+      "evidenceDate": "2026-11-28",
+      "classification": "independent review of club shop images",
+      "note": "Premier League Daily, sources 4 and 5, records black shorts with white side detail and red socks with black and white bands. SWOS omits the trim and castle arches.",
+      "relatedUrl": "https://shop.weareimps.com/official-kit/homekit/adulthome/380_2627-Home-Shorts.html"
+    },
+    {
+      "clubId": "bristol-city",
+      "changes": {
+        "shorts": 1,
+        "socks": 4
+      },
+      "sourceUrl": "https://premier-cl.jp/clubs/bristol-city/",
+      "evidenceDate": "2026-11-24",
+      "classification": "independent match photograph review",
+      "note": "Premier League Daily, source 2, identifies white shorts and red socks at home to Wrexham on 24 November. This is an observed home pairing. Sky confirms the fixture only.",
+      "relatedUrl": "https://www.skysports.com/football/bristol-city-vs-wrexham/report/8448005458504725232"
+    },
+    {
+      "clubId": "birmingham-city",
+      "changes": {
+        "socks": 5
+      },
+      "sourceUrl": "https://premier-cl.jp/clubs/birmingham-city/",
+      "evidenceDate": "2026-11-28",
+      "classification": "independent review of club shop images",
+      "note": "Premier League Daily, source 2, describes blue socks with white stripes. SWOS uses blue. The junior kit and reseller descriptions disagree on shorts. Adult shorts remain unknown.",
+      "relatedUrl": "https://thenewkits.com/birmingham-city-26-27-home-kids-kit/"
+    },
+    {
+      "clubId": "cheltenham-town",
+      "changes": {
+        "shorts": 1
+      },
+      "sourceUrl": "https://uk.sports.yahoo.com/news/cheltenham-town-reveal-home-kit-100000447.html",
+      "evidenceDate": "2026-06-26",
+      "classification": "independent launch coverage",
+      "note": "Launch coverage on 26 June pairs white shorts with the striped shirt. Socks remain unverified. SWOS omits the black shirt accents.",
+      "relatedUrl": null
+    }
+  ]
+}

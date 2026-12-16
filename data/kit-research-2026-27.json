@@ -460,18 +460,21 @@
       "clubId": "birmingham-city",
       "description": "Royal blue home shirt with city-inspired detail",
       "sourceUrl": "https://www.youtube.com/watch?v=ahwhjVnLip4",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
         "shorts": null,
-        "socks": null
+        "socks": 5
       },
       "homeShirtSourced": true,
       "fullComponentsSourced": false,
       "paletteApproximation": true,
-      "note": "Birmingham City's official 2026/27 home-kit launch uses the blue home identity; exact graphics and shorts/socks still need a separate manufacturer or match-day check."
+      "note": "Premier League Daily, source 2, describes blue socks with white stripes. SWOS uses blue. The junior kit and reseller descriptions disagree on shorts. Adult shorts remain unknown.",
+      "componentSources": {
+        "socks": "https://premier-cl.jp/clubs/birmingham-city/"
+      }
     },
     {
       "clubId": "blackburn-rovers",
@@ -596,18 +599,22 @@
       "clubId": "lincoln-city",
       "description": "Red and white stripes with Lincoln Castle arch detailing",
       "sourceUrl": "https://www.linkedin.com/posts/lincolncityfc_unmistakably-lincoln-city-our-202627-activity-7478743576768761856-9K2j",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 2,
         "shirt1": 4,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 2,
+        "socks": 4
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Club's own 2026/27 kit announcement confirms red and white stripes and black trim. SWOS cannot render Castle arches within stripes. Shorts/socks remain unverified."
+      "note": "Premier League Daily, sources 4 and 5, records black shorts with white side detail and red socks with black and white bands. SWOS omits the trim and castle arches.",
+      "componentSources": {
+        "shorts": "https://premier-cl.jp/clubs/lincoln-city-fc/",
+        "socks": "https://premier-cl.jp/clubs/lincoln-city-fc/"
+      }
     },
     {
       "clubId": "middlesbrough",
@@ -635,19 +642,23 @@
       "clubId": "bristol-city",
       "description": "Red home shirt with white detailing",
       "sourceUrl": "https://shop.bristol-sport.co.uk/bcfc/kit/home-kit/adult/5062_2627-bristol-city-ls-home-shirt-adult.html",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 0,
         "shirt1": 4,
         "shirt2": 4,
-        "shorts": null,
-        "socks": null
+        "shorts": 1,
+        "socks": 4
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official Bristol City men's 2026/27 O'Neills shirt listed as Red/White. Plain red is a conservative SWOS approximation; team shorts and socks not independently sourced. Current-season product listing located; colours still require confirmation.",
-      "componentResearchLead": "https://shop.bristol-sport.co.uk/bcfc/kit/home-kit/"
+      "note": "Premier League Daily, source 2, identifies white shorts and red socks at home to Wrexham on 24 November. This is an observed home pairing. Sky confirms the fixture only.",
+      "componentSources": {
+        "shorts": "https://premier-cl.jp/clubs/bristol-city/",
+        "socks": "https://premier-cl.jp/clubs/bristol-city/"
+      },
+      "previousResearchLead": "https://shop.bristol-sport.co.uk/bcfc/kit/home-kit/"
     },
     {
       "clubId": "millwall",
@@ -954,20 +965,21 @@
       "clubId": "barnsley",
       "description": "Red home shirt with tonal Tykes Tooth houndstooth pattern",
       "sourceUrl": "https://www.barnsleyfcdirect.co.uk/en/barnsley-fc-oxen-home-shirt-2026-27/p-133337331917014443%2Bz-99-3939962213",
-      "checkedAt": "2026-11-18",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 0,
         "shirt1": 4,
         "shirt2": 4,
-        "shorts": null,
+        "shorts": 1,
         "socks": 4
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Club's own 2026/27 launch describes red-and-white hooped socks. SWOS red approximates the equal-colour hoops; shorts still require colour evidence.",
+      "note": "Barnsley specified white shorts and red/white hooped socks against Wycombe on 1 December and Oldham on 10 November. SWOS red approximates the hoops.",
       "componentSources": {
-        "socks": "https://www.linkedin.com/posts/barnsley-football-club_barnsley-fcs-new-oxen-sports-202627-home-activity-7481271376373436416-DNgh"
+        "socks": "https://www.linkedin.com/posts/barnsley-football-club_barnsley-fcs-new-oxen-sports-202627-home-activity-7481271376373436416-DNgh",
+        "shorts": "https://www.barnsleyfc.co.uk/news/2026/december/01/team-news--three-changes-as-the-reds-host-wycombe-wanderers/"
       }
     },
     {
@@ -1465,19 +1477,22 @@
       "clubId": "cheltenham-town",
       "description": "Red and white vertically striped Adidas shirt with black shoulder trim",
       "sourceUrl": "https://shop.ctfc.com/products/adult-home-shirt-26-27",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "home": {
         "type": 2,
         "shirt1": 4,
         "shirt2": 1,
-        "shorts": null,
+        "shorts": 1,
         "socks": null
       },
       "homeShirtSourced": true,
       "fullComponentsSourced": false,
       "paletteApproximation": true,
-      "note": "The official 2026/27 Cheltenham Adidas home product confirms current shirt; a release-dated kit reference describes red/white stripes and black collar/cuff/shoulder details. SWOS broad red-white vertical stripes omit black accents. Shorts/socks not established.",
-      "secondarySourceUrl": "https://www.footballkitarchive.com/cheltenham-town-2026-27-home-kit-490697/"
+      "note": "Launch coverage on 26 June pairs white shorts with the striped shirt. Socks remain unverified. SWOS omits the black shirt accents.",
+      "secondarySourceUrl": "https://www.footballkitarchive.com/cheltenham-town-2026-27-home-kit-490697/",
+      "componentSources": {
+        "shorts": "https://uk.sports.yahoo.com/news/cheltenham-town-reveal-home-kit-100000447.html"
+      }
     },
     {
       "clubId": "chesterfield",

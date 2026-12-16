@@ -124,6 +124,11 @@ for(const pack of supplementalRosterPacks){
    Object.assign(p,{officialClubSourceUrl:e.sourceUrl,officialClubShirtNumber:e.shirt,officialClubSourceDate:e.sourceDate,officialClubCheckedAt:pack.checkedAt,officialClubSourceKind:e.classification});
   }else if(e.kind==='independent')Object.assign(p,{independentSeasonRosterUrl:e.sourceUrl,independentSeasonRosterNumber:e.shirt,independentSeasonRosterCheckedAt:pack.checkedAt,independentSeasonRosterSourceName:e.sourceName,independentSeasonRosterClassification:e.classification});
   else if(e.kind!=='shirt'&&e.kind!=='membership')throw Error('Unknown supplemental roster class '+key);
+  if(e.matchUrl){
+   if(e.kind!=='independent'||p.seasonRosterCrossCheckUrl||!e.matchUrl.startsWith('https://')||!e.matchDate||e.matchDate>pack.checkedAt)throw Error('Invalid match cross-check '+key);
+   p.seasonRosterCrossCheckUrl=e.matchUrl;
+   p.seasonRosterCrossCheckType='Independent match sheet '+e.matchDate;
+  }
  }
 }
 baseline.clubCount = baseline.clubs.length;
@@ -169,7 +174,7 @@ for(const pack of supplementalRosterPacks)for(const f of pack.flags){
  integrity.push([f.kind==='shirt'?'CONFLICTING SHIRT SOURCES':'SQUAD REVIEW',c.division,c.club,f.player,f.note||f.reason,f.sourceUrl]);
 }
 
-for(const f of rosterV.unresolved){const club=baseline.clubs.find(c=>c.clubId===f.clubId);integrity.push(['SQUAD REVIEW','Championship',club.club,f.player,f.reason,f.sourceUrl]);}
+for(const f of rosterV.unresolved){const club=baseline.clubs.find(c=>c.clubId===f.clubId);if(!club.players.find(p=>p.player===f.player)?.seasonRosterCrossCheckUrl)integrity.push(['SQUAD REVIEW','Championship',club.club,f.player,f.reason,f.sourceUrl]);}
 for(const c of rosterU.clubs){for(const f of c.discrepancies)integrity.push(['CONFLICTING SHIRT SOURCES','Championship',c.club,f.player,f.note,'Verify a club-issued 2026/27 squad list; '+f.sourceUrl]);for(const f of c.membership)integrity.push(['CONFIRMED LOAN — REVIEW SWOS SLOT','Championship',c.club,f.player,f.reason,f.sourceUrl]);}
 const clubKeys = new Set();
 const byPlayerName = new Map();
@@ -211,7 +216,7 @@ for(const c of integrationT.clubs){
  for(const f of c.flags){
   const p=local.players.find(x=>x.player===f.player);
   if(!p||p.shirt!==f.shirt)throw new Error('Bad Exeter membership flag '+f.player);
-  integrity.push(['UNCONFIRMED 2026/27 SQUAD',local.division,local.club,f.player,'Not found in checked independent roster. Source: '+f.sourceUrl,'Confirm with current official club source; do not automatically delete or transfer']);
+  if(!p.seasonRosterCrossCheckUrl)integrity.push(['UNCONFIRMED 2026/27 SQUAD',local.division,local.club,f.player,'Not found in checked independent roster. Source: '+f.sourceUrl,'Confirm with current official club source; do not automatically delete or transfer']);
  }
 }
 for (const duplicate of byPlayerName.values()) {
@@ -303,13 +308,24 @@ const kitRows = baseline.clubs.map(club => {
 const officialClubRows=baseline.clubs.flatMap(c=>c.players.filter(p=>p.officialClubSourceUrl).map(p=>[c.division,c.club,p.player,p.officialClubShirtNumber,p.officialClubSourceUrl,p.officialClubSourceDate,p.officialClubCheckedAt,p.officialClubSourceKind,'MATCHED TO OFFICIAL CLUB SOURCE']));
 const independentMatchRows=baseline.clubs.flatMap(c=>c.players.filter(p=>p.matchLineupSourceUrl).map(p=>[c.division,c.club,p.player,p.matchLineupShirtNumber,p.matchLineupSourceUrl,p.matchLineupSourceDate,p.matchLineupCheckedAt,p.matchLineupRole,p.matchLineupSourceName,'INDEPENDENT MATCH SHEET · NOT OFFICIAL CLUB']));
 const independentSeasonRosterRows=baseline.clubs.flatMap(c=>c.players.filter(p=>p.independentSeasonRosterUrl).map(p=>[c.division,c.club,p.player,p.independentSeasonRosterNumber,p.independentSeasonRosterUrl,p.independentSeasonRosterCheckedAt,p.independentSeasonRosterSourceName,p.independentSeasonRosterClassification,p.seasonRosterCrossCheckUrl,p.seasonRosterCrossCheckType,'NAMED SEASON SQUAD SOURCE; NOT CLUB-ISSUED']));
-const membershipReviewRowsT=integrationT.clubs.flatMap(c=>c.flags.map(f=>[baseline.clubs.find(x=>x.clubId===c.clubId)?.division,c.club,f.player,f.shirt,f.sourceUrl,f.checkedAt,f.reviewStatus,'Await later club-issued membership confirmation; do not assume departure']));
+const membershipReviewRowsT=integrationT.clubs.flatMap(c=>c.flags.map(f=>{
+ const team=baseline.clubs.find(x=>x.clubId===c.clubId);
+ const p=team.players.find(x=>x.player===f.player);
+ return [team.division,c.club,f.player,f.shirt,f.sourceUrl,f.checkedAt,f.reviewStatus,p.seasonRosterCrossCheckUrl?'Later independent match sheet: '+p.seasonRosterCrossCheckUrl:'Await club confirmation'];
+}));
+const checks=JSON.parse(fs.readFileSync('data/roster-cross-checks-2026-12-15.json'));
+const snapshots=JSON.parse(fs.readFileSync('data/valuation-observations-2026-12-15.json'));
+const estimateRows=snapshots.entries.flatMap(p=>(p.estimates.length?p.estimates:[{}]).map(e=>[
+ p.clubId,p.player,p.shirt,p.status,e.provider,e.sourceName,e.sourceClub||p.clubId,e.sourceShirt,e.eur??null,e.lastChange,snapshots.checkedAt,e.url,p.note,p.contextUrl
+]));
 const sheets = [
   ['Players',[headers,...rowData],[20,27,23,27,10,18,17,16,14,15,19,28,52,18,60,16,16,16,60,16,24,62,17,65,18,65,18,17,70,18,17,17,22,75,17,18,17,35,20,76,19,18,38,37,78,35],{missingColumns:[4,5,7,8,9],statusColumn:10,filter:true}],
   ['Match-sheet checks',[['Division','Club','Player','Shirt #','Match evidence URL','Match date','Evidence checked','Starter/Bench','Evidence publisher','Classification'],...independentMatchRows],[20,30,30,15,80,18,20,19,38,42],{filter:true}],
   ['Season roster checks',[['Division','Club','Player','Shirt number','Research URL','Checked','Research publisher','Confidence class','Cross-check URL','Cross-check category','Meaning'],...independentSeasonRosterRows],[21,30,30,18,82,18,43,43,80,40,52],{filter:true}],
   ['Official club checks',[['Division','Club','Player','Official shirt #','Club evidence URL','Source published','Checked','Evidence type','Status'],...officialClubRows],[20,28,30,18,80,21,21,25,37],{filter:true}],
   ['Clubs',[clubHeaders,...clubData],[20,30,11,14,22,19,22,19,19,24],{filter:true}],
+  ['Estimate review',[['Stored club','Player','Shirt','Review only','Provider','Published name','Source club','Source number','Estimate EUR','Provider date','Checked','URL','Context','Context URL'],...estimateRows],[24,30,10,34,26,30,25,16,18,18,18,80,70,80],{filter:true}],
+  ['Roster follow-up',[['Club ID','Player','Stored number','Observed number','Evidence date','Observation','Source','Cross-check'],...checks.entries.map(e=>[e.clubId,e.player,e.shirt,e.observedShirt,e.evidenceDate,e.note,e.sourceUrl,e.crossCheck])],[26,30,16,18,18,74,85,85],{filter:true}],
   ['Membership review',[['Division','Club','Player','Researched shirt','Checked squad source','Checked at','Status','Action'],...membershipReviewRowsT],[20,30,29,20,80,18,43,68],{filter:true}],
   ['Quality checks', [['Issue','Division','Club','Player','What needs checking','Next action'],...integrity],[23,20,29,30,80,55],{filter:true}],
   ['Squad reviews', [['Status','Division','Club','Player / issue','2026/27 source URL','Checked'],...squadReviewRows],[16,20,30,80,65,17],{filter:true}],
@@ -321,6 +337,7 @@ const sheets = [
    ['Red blank cell','A required SWOS field is missing: shirt number, nationality, position or market value'],
    ['READY','The research pack has the five essential identity/value fields, not a guarantee it has been installed'],
    ['Market value','Values shown in GBP millions as currently recorded in Studio research, not a live valuation feed'],
+   ['Estimate review','Independent EUR estimates are review only. Blank dates mean no appraisal date was established. Values do not change GBP research, fees or gameplay.'],
    ['Valuation evidence','For individually researched values see the evidence URL, source amount in EUR thousands, exchange rate and checked date columns. Blank means unverified.'],
    ['Shirt evidence','Blank shirts can mean a squad number is unallocated or disputed. Evidence URL and checked date are recorded when researched; blank is safer than guessing.'],
    ['Valuation caution','Historical 2026/27 packs contain approximate valuations that may not have individual URLs or explicit currency conversion; treat these as unverified reference numbers until checked.'],
@@ -335,7 +352,7 @@ const sheets = [
    ['Official club checks','Individual dated club announcements or match lineups verify the selected players and shirt numbers. The Leicester set of 16 is checked; the August list is superseded where newer match lineups identify later signings. A verification is point-in-time, not a permanent guarantee.'],
    ['Independent match sheets','Dated third-party lineup evidence, not official club-issued data. Barnsley has 16 selected players matched to numbered September/October lineups. This is point-in-time squad evidence, not market values.'],
    ['Bromley and Wigan checks','Bromley 16/16 selected players linked to the official first-team page; Wigan 16/16 linked to a separately classified independently maintained 2026/27 season archive. Wigan 2 extra official 26/27 shirt-store cross checks. No valuations changed.'],
-   ['York Crawley Exeter review','43 additional named 2026/27 player squad records researched; York first-party, Crawley and Exeter independent. Five Exeter names absent from checked roster are held in Membership review, without guessing transfers or values.'],
+   ['York Crawley Exeter review','43 additional named 2026/27 player squad records researched; York first-party, Crawley and Exeter independent. Five October absences now have independent season and match evidence. See Membership review for history.'],
    ['Season roster checks','Independent season-wide roster pages are not official football club sources. Separate sheet, source attribution and snapshot date prevent them being mistaken for club announcements.'],
    ['Northampton & Rotherham 20 Oct','32 more player-and-shirt links, sources and cross-checks, 14 previously unlinked squad records. Existing £ values, nationality, position, game/career files remain unchanged.'],
    ['Klaidi Lolos shirt discrepancy','FootballSquads reports #20; Sporx says #25. Research #20 remains in SWOS until stronger club-issued evidence. Quality checks tab makes this disagreement visible.'],
