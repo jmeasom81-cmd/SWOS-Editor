@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-17",
+  "baseCommit": "41f66004134e3f6c669e9f6fecf3f4f98834876a",
+  "policy": "New career selection only; preserve historical records and careers. Football country is documented national-team affiliation, not citizenship. The dated official lineups supersede stale or pre-transfer squad listings. EUR ETVs are provider estimates, not verified fees. Unknown valuation dates remain null.",
+  "replacements": [
+    {
+      "clubId": "burnley",
+      "outgoing": {
+        "name": "Maxime Esteve",
+        "shirt": 5,
+        "position": 3,
+        "gbpMillions": 28,
+        "nationality": "France",
+        "review": "transfer_away_review"
+      },
+      "incoming": {
+        "name": "Anel Ahmedhodžić",
+        "shirt": 15,
+        "position": 3,
+        "nationality": "Bosnia and Herzegovina",
+        "age": 27
+      },
+      "squad": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647498",
+        "date": "2026-12-12"
+      },
+      "countryRole": {
+        "url": "https://www.nfsbih.ba/en/teams/men/a-national-team/players-of-a-national-team?id=275&view=player",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647489",
+        "date": "2026-12-09"
+      },
+      "departure": {
+        "url": "https://www.burnleyfootballclub.com/media-article/esteve-joins-rb-leipzig",
+        "date": "2026-07-17"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/ahmedhodzic-is-a-claret",
+          "date": "2026-08-20"
+        },
+        {
+          "url": "https://www.feyenoord.com/en/news/anel-ahmedhodzic-leaves-feyenoord-for-burnley-fc-200826",
+          "date": "2026-08-20"
+        },
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/match-report-sheffield-united-burnley-2026",
+          "date": "2026-12-12"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 6100000,
+        "role": "D (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/burnley",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Permanent centre-back signed in August. Bosnia and Herzegovina FA documents national-team affiliation and DOB. December lineups corroborate #15. Estève fee undisclosed; older dated ETV is not the currently observed team amount."
+    },
+    {
+      "clubId": "burnley",
+      "outgoing": {
+        "name": "Florentino Luis",
+        "shirt": 16,
+        "position": 6,
+        "gbpMillions": 20,
+        "nationality": "Portugal",
+        "review": "transfer_away_review"
+      },
+      "incoming": {
+        "name": "Reo Hatate",
+        "shirt": 5,
+        "position": 6,
+        "nationality": "Japan",
+        "age": 29
+      },
+      "squad": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647489",
+        "date": "2026-12-09"
+      },
+      "countryRole": {
+        "url": "https://www.burnleyfootballclub.com/media-article/burnley-secure-hatate-signature",
+        "date": "2026-09-01"
+      },
+      "datedMembership": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647468",
+        "date": "2026-12-06"
+      },
+      "departure": {
+        "url": "https://www.burnleyfootballclub.com/media-article/florentino-joins-ipswich-town",
+        "date": "2026-08-04"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.jfa.jp/eng/samuraiblue/member/hatate_reo.html",
+          "date": null
+        },
+        {
+          "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647498",
+          "date": "2026-12-12"
+        },
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/match-report-sheffield-united-burnley-2026",
+          "date": "2026-12-12"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 6800000,
+        "role": "M, DM (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/burnley",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Permanent central midfielder; Japan FA birth date 21 November 1997. #5 vacated by Estève and confirmed by December match sheets. Florentino now at Ipswich; fee undisclosed."
+    },
+    {
+      "clubId": "burnley",
+      "outgoing": {
+        "name": "Zian Flemming",
+        "shirt": 19,
+        "position": 7,
+        "gbpMillions": 12,
+        "nationality": "Netherlands",
+        "review": "transfer_away_review"
+      },
+      "incoming": {
+        "name": "Andréas Hountondji",
+        "shirt": 17,
+        "position": 7,
+        "nationality": "Benin",
+        "age": 24
+      },
+      "squad": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647489",
+        "date": "2026-12-09"
+      },
+      "countryRole": {
+        "url": "https://www.burnleyfootballclub.com/player-profile/535706",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647468",
+        "date": "2026-12-06"
+      },
+      "departure": {
+        "url": "https://www.burnleyfootballclub.com/media-article/flemming-departs-for-ipswich-town",
+        "date": "2026-09-01"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/clarets-seal-hountondji-deal",
+          "date": "2024-07-17"
+        },
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+          "date": "2026-08-07"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 3400000,
+        "role": "F (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/burnley",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Current Benin international striker, returned after 2025/26 loan and named in August squad-number release. December starters confirm #17. Flemming transferred permanently to Ipswich for undisclosed fee."
+    },
+    {
+      "clubId": "burnley",
+      "outgoing": {
+        "name": "Lyle Foster",
+        "shirt": 9,
+        "position": 7,
+        "gbpMillions": 8,
+        "nationality": "South Africa",
+        "review": "loan_away_review"
+      },
+      "incoming": {
+        "name": "Jamie Vardy",
+        "shirt": 9,
+        "position": 7,
+        "nationality": "England",
+        "age": 39
+      },
+      "squad": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647498",
+        "date": "2026-12-12"
+      },
+      "countryRole": {
+        "url": "https://www.thefa.com/england/mens-seniors/squad/jamie-vardy",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.burnleyfootballclub.com/media-article/match-report-sheffield-united-burnley-2026",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.burnleyfootballclub.com/media-article/foster-makes-houston-dynamo-move",
+        "date": "2026-09-03"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.houstondynamofc.com/news/houston-dynamo-fc-sign-premier-league-forward-lyle-foster-on-loan",
+          "date": "2026-09-03"
+        },
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/vardy-joins-the-clarets?gsid=5ab54b82-13a9-4bdb-a62b-a1c4fc20e1b0",
+          "date": "2026-09-06"
+        },
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/match-report-burnley-1-2-wolverhampton-wanderers",
+          "date": "2026-10-16"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 800000,
+        "role": "F (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/burnley",
+        "checkedAt": "2026-12-17",
+        "providerDate": "2026-12-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/jamie-vardy",
+        "classification": "model_estimate"
+      },
+      "note": "Foster loan through June 2027; Vardy signed 6 September. The October match report explicitly identifies #9 and December match report confirms current play. The value model profile matches the team ETV on 1 December."
+    }
+  ],
+  "shirtCorrections": [],
+  "performanceObservations": [
+    {
+      "clubId": "burnley",
+      "player": "Andréas Hountondji",
+      "source": {
+        "url": "https://www.burnleyfootballclub.com/player-profile/535706",
+        "date": null
+      },
+      "checkedAt": "2026-12-17",
+      "season": "2026/27",
+      "competitionScope": null,
+      "appearances": 14,
+      "minutes": 667,
+      "starts": 8,
+      "goals": 2,
+      "assists": 0,
+      "note": "Official profile labels season but not competition scope. Keep source observations separate; no model calibration or league rates inferred."
+    }
+  ],
+  "kitReviews": [
+    {
+      "clubId": "crawley-town",
+      "status": "unresolved",
+      "url": "https://www.crawleytownfc.com/news/2026/december/07/crawley-town-fc-celebrates-130-years-with-special-anniversary-shirt/",
+      "date": "2026-12-07",
+      "crossCheck": "https://uk.sports.yahoo.com/news/crawley-town-celebrate-130th-anniversary-164344763.html",
+      "note": "Primary announcement had no readable lines; 11 December independent report confirms black shorts/socks for the one-off 12 December anniversary, not the ordinary home kit."
+    },
+    {
+      "clubId": "colchester-united",
+      "status": "unresolved",
+      "url": "https://www.cu-fc.com/news/2026/july/19/us-reveal-new-kits/",
+      "date": "2026-07-19",
+      "crossCheck": "https://www.footyheadlines.com/1025610303/colchester-united-26-27-home-away-third-kits-released.html",
+      "note": "Official launch lists shorts and socks prices, not colours. Secondary launch text identifies away and third components, not standard home."
+    },
+    {
+      "clubId": "fleetwood-town",
+      "status": "unresolved",
+      "url": "https://ftfcshop.com/collections/all",
+      "date": null,
+      "crossCheck": "https://kitgeek.co.uk/2026/10/05/efl-2026-27-kit-round-up-vol-2/",
+      "note": "Season-specific component products exist but text lacks colours; independent round-up confirms home kit worn for first eight league matches. Need labelled product or dated match imagery."
+    },
+    {
+      "clubId": "stevenage",
+      "status": "unresolved",
+      "url": "https://stevenagefcshop.com/",
+      "date": null,
+      "crossCheck": null,
+      "note": "Adult 26/27 home shorts and socks are listed without colour descriptions. No component change."
+    },
+    {
+      "clubId": "walsall",
+      "status": "unresolved",
+      "url": "https://shop.saddlers.co.uk/",
+      "date": null,
+      "crossCheck": "https://www.expressandstar.com/sport/football/walsall-fc/walsall-unveil-new-home-and-away-kits-for-2026-27-season-8790739",
+      "note": "Current adult shorts listed. Prior-season white shorts/socks not evidence for this season."
+    },
+    {
+      "clubId": "notts-county",
+      "status": "unresolved",
+      "url": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1044_notts-adult-home-shorts-2026-27.html",
+      "date": null,
+      "crossCheck": "https://kitgeek.co.uk/2026/10/05/efl-2026-27-kit-round-up-vol-2/",
+      "note": "Multiple kit variations; third strip navy shorts and socks must not be adopted as home."
+    },
+    {
+      "clubId": "cheltenham-town",
+      "status": "unresolved",
+      "url": "https://shop.ctfc.com/collections/third-kit-26-27",
+      "date": null,
+      "crossCheck": "https://www.footyheadlines.com/0214653675/cheltenham-town-26-27-away-kit-released.html",
+      "note": "Third socks and away kit are not the missing home socks. No home evidence found."
+    }
+  ]
+}

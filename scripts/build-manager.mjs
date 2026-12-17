@@ -1,4 +1,4 @@
-import {reconcile,compareRole,calibrate,headings,evidenceCells,currentRoster} from './manager-evidence.mjs';
+import {reconcile,compareRole,calibrate,headings,evidenceCells,currentRoster,rosterFiles} from './manager-evidence.mjs';
 import fs from 'node:fs';
 const audit=JSON.parse(fs.readFileSync('dist/data/source-audit-2026-27.json','utf8'));
 const master=JSON.parse(fs.readFileSync('data/master-2026-27.json','utf8'));
@@ -75,5 +75,5 @@ fs.rmSync('dist/manager/bridge',{recursive:true,force:true});
 fs.rmSync('dist/scripts/fixtures/manager-test-adapter.mjs',{force:true});
 for(const f of ['index.html','style.css','app.mjs','engine.mjs','save.mjs','external.mjs','match.mjs','match-worker.mjs','season-run.mjs'])fs.copyFileSync('manager/'+f,'dist/manager/'+f);
 fs.writeFileSync('dist/manager/data.json',JSON.stringify(data));
-fs.copyFileSync('data/database-evidence-2026-12-16-batch-l.json','dist/data/database-evidence-2026-12-16-batch-l.json');
+for(const file of rosterFiles)fs.copyFileSync('data/'+file+'.json','dist/data/'+file+'.json');
 console.log('Touchline Manager: separate game compiled using 92 clubs, 1,472 players, '+data.clubs.flatMap(c=>c.players).filter(p=>p.value===null).length+' unknown valuations retained.');

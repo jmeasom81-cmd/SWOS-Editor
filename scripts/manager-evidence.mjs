@@ -2,7 +2,9 @@ import fs from 'node:fs';
 const read=file=>JSON.parse(fs.readFileSync('data/'+file+'.json','utf8'));
 const pack=read('manager-squads-2026-12-16');
 const stats=read('manager-performance-2026-12-16');
-export const currentRoster=read('database-evidence-2026-12-16-batch-l');
+export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m'];
+export const rosterPacks=rosterFiles.map(read);
+export const currentRoster={replacements:rosterPacks.flatMap(p=>p.replacements)};
 const observations=read('valuation-observations-2026-12-15');
 const followups=read('roster-cross-checks-2026-12-15');
 const key=(id,name)=>id+'|'+name;
@@ -18,9 +20,10 @@ for(const club of pack.clubs){
 // Current roster evidence is independent of the historical squad snapshot.
 const replacements=new Map();
 const numberCorrections=new Map();
-const sourceOK=s=>s&&typeof s.url==='string'&&new URL(s.url).protocol==='https:'&&(s.date===null||(/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date<=currentRoster.checkedAt));
-if(currentRoster.season!=='2026/27'||currentRoster.schemaVersion!==1)throw Error('Current roster evidence schema');
-for(const entry of currentRoster.replacements){
+for(const batch of rosterPacks){
+const sourceOK=s=>s&&typeof s.url==='string'&&new URL(s.url).protocol==='https:'&&(s.date===null||(/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date<=batch.checkedAt));
+if(batch.season!=='2026/27'||batch.schemaVersion!==1)throw Error('Current roster evidence schema');
+for(const entry of batch.replacements){
  const {clubId,outgoing,incoming,squad,countryRole,datedMembership,departure,crossChecks,etv}=entry;
  const k=key(clubId,outgoing.name),target=key(clubId,incoming.name);
  const role=['G','D','D','D','M','M','M','F'][incoming.position];
@@ -29,17 +32,18 @@ for(const entry of currentRoster.replacements){
   !(incoming.age===null||Number.isInteger(incoming.age)&&incoming.age>=16&&incoming.age<=45)||
   ![squad,countryRole,datedMembership,departure,...crossChecks].every(sourceOK)||!datedMembership.date||
   etv.provider!=='FootballTransfers'||etv.currency!=='EUR'||etv.classification!=='model_estimate'||!Number.isFinite(etv.amount)||etv.amount<=0||
-  !etv.url.startsWith('https://www.footballtransfers.com/en/teams/')||etv.checkedAt!==currentRoster.checkedAt||
+  !etv.url.startsWith('https://www.footballtransfers.com/en/teams/')||etv.checkedAt!==batch.checkedAt||
   (etv.providerDate!==null&&(!etv.dateSource||!sourceOK({url:etv.dateSource,date:etv.providerDate}))))throw Error('Invalid current roster evidence '+k);
  replacements.set(k,entry);
- targets.set(target,{name:incoming.name,shirt:incoming.shirt,role,country:incoming.nationality,url:squad.url,checked:currentRoster.checkedAt});
+ targets.set(target,{name:incoming.name,shirt:incoming.shirt,role,country:incoming.nationality,url:squad.url,checked:batch.checkedAt});
 }
-for(const entry of currentRoster.shirtCorrections){
+for(const entry of batch.shirtCorrections){
  const {clubId,player,from,to,role,sheet,roleEvidence,crossChecks}=entry;
  const k=key(clubId,player);
  if(targets.has(k)||!Number.isInteger(from)||!Number.isInteger(to)||from===to||to<1||to>99||!/^[GDMF]$/.test(role)||!sheet.date||!roleEvidence.date||![sheet,roleEvidence,...crossChecks].every(sourceOK))throw Error('Invalid current shirt evidence '+k);
  numberCorrections.set(k,entry);
- targets.set(k,{name:player,shirt:to,role,country:null,url:sheet.url,checked:currentRoster.checkedAt});
+ targets.set(k,{name:player,shirt:to,role,country:null,url:sheet.url,checked:batch.checkedAt});
+}
 }
 for(const [id,name,source,publishedName,sample,value] of stats.rows){
  const ref=stats.sources.find(x=>x.id===source);

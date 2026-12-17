@@ -19,7 +19,7 @@ for(const k of kits.entries){
 }
 assert.equal(data.clubs.filter(c=>c.kit.complete).length,81);
 assert.equal(pack.clubs.length,59);
-assert.equal(db.filter(p=>p.official).length,899);
+assert.equal(db.filter(p=>p.official).length,903);
 for(const c of pack.clubs){
  link(c.url);
  for(const [player,name,shirt,role,country] of c.rows){
@@ -51,11 +51,11 @@ for(const c of data.clubs){
   if(p.estimates)for(const e of p.estimates){assert.equal(p.value,null);assert.equal(p.etv,null);assert.ok(e.eur>0);link(e.url)}
  }
 }
-assert.equal(db.filter(p=>p.previousShirt).length,14);
+assert.equal(db.filter(p=>p.previousShirt).length,17);
 assert.equal(db.filter(p=>p.previousPosition!==undefined).length,2);
 assert.deepEqual(db.filter(p=>p.countryReview).map(p=>p.name).sort(),['Chuba Akpom','Rico Henry']);
-assert.equal(db.filter(p=>p.review).length,19);
-assert.equal(db.filter(p=>p.roleStatus==='No source').length,28);
+assert.equal(db.filter(p=>p.review).length,15);
+assert.equal(db.filter(p=>p.roleStatus==='No source').length,24);
 assert.equal(db.filter(p=>p.roleStatus==='Check role').length,40);
 assert.equal(db.filter(p=>p.estimates?.length).length,79);
 assert.deepEqual(db.filter(p=>p.value==null&&p.etv==null&&!p.estimates?.length).map(p=>p.name).sort(),['George Williams','Jay Snook']);
@@ -88,4 +88,4 @@ assert.equal(find('man-city','Erling Haaland').profile.finishing,96);
 assert.equal(find('man-city','Erling Haaland').performance.find(r=>r.metric==='goals90').bonus,0);
 assert.equal(find('crystal-palace','Jean-Philippe Mateta').performance.find(r=>r.metric==='goals90').bonus,2);
 assert.equal(find('brentford','Callum Wilson').performance.find(r=>r.metric==='goals90').bonus,0);
-console.log('Manager evidence checked across 92 clubs, 899 official rows, 686 observations, 149 model adjustments and no value promotions.');
+console.log('Manager evidence checked across 92 clubs, 903 official rows, 686 observations, 149 model adjustments and no value promotions.');
