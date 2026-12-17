@@ -8,6 +8,8 @@ const file='data/database-evidence-2026-12-16-batch-l.json';
 const batch=read(file);
 const nextFile='data/database-evidence-2026-12-17-batch-m.json';
 const next=read(nextFile);
+const thirdFile='data/database-evidence-2026-12-17-batch-n.json';
+const third=read(thirdFile);
 const archive=read('data/master-2026-27.json');
 const audit=read('dist/data/source-audit-2026-27.json');
 const data=read('dist/manager/data.json');
@@ -22,6 +24,28 @@ assert.equal(batch.performanceObservations.length,1);
 assert.deepEqual(read('dist/'+file),batch);
 assert.deepEqual(read('dist/'+nextFile),next);
 assert.equal(next.replacements.length,4);
+assert.deepEqual(read('dist/'+thirdFile),third);
+assert.equal(third.replacements.length,5);
+assert.equal(third.shirtCorrections.length,0);
+assert.equal(third.pendingReviews.length,4);
+assert.equal(third.performanceObservations.length,5);
+assert.equal(third.performanceObservations.filter(o=>o.alternateNarrativeTotals).length,3);
+for(const o of third.performanceObservations){
+ assert.equal(o.season,'2026/27');
+ assert.ok(['Championship','League Two'].includes(o.competitionScope));
+ assert.equal(new URL(o.source.url).hostname,'theanalyst.com');
+ assert.ok(o.lastMatchMentioned<=third.checkedAt);
+ assert.equal(o.calibrationEligible,false);
+ assert.ok(!find(o.clubId,o.player).performance);
+}
+for(const r of third.pendingReviews){
+ assert.equal(r.status,'retain_review');
+ assert.ok(find(r.clubId,r.player).review);
+ for(const source of r.sources){
+  assert.equal(new URL(source.url).protocol,'https:');
+  assert.ok(source.date===null||source.date<=third.checkedAt);
+ }
+}
 assert.equal(next.shirtCorrections.length,0);
 assert.equal(next.kitReviews.length,7);
 for(const r of next.kitReviews){
@@ -37,7 +61,7 @@ const csv=fs.readFileSync('dist/manager/research.csv','utf8').replace(/^\ufeff/,
 assert.equal(csv.length,1473);
 const fields=line=>[...line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(m=>m[1].replaceAll('""','"'));
 const header=fields(csv[0]);
-for(const pack of [batch,next])for(const e of pack.replacements){
+for(const pack of [batch,next,third])for(const e of pack.replacements){
  const {clubId,outgoing:o,incoming:i,etv}=e;
  const a=audit.players.find(p=>p.clubId===clubId&&p.player===o.name);
  const raw=archive.clubs.find(c=>c.clubId===clubId).players.find(p=>p.player===o.name);
@@ -84,7 +108,7 @@ for(const pack of [batch,next])for(const e of pack.replacements){
  assert.ok(r);
  assert.equal(r.length,header.length);
  assert.equal(r[header.indexOf('Previous GBP millions')],'');
- assert.equal(r[header.indexOf('Archived outgoing GBP millions')],String(o.gbpMillions));
+ assert.equal(r[header.indexOf('Archived outgoing GBP millions')],o.gbpMillions==null?'':String(o.gbpMillions));
  assert.equal(r[header.indexOf('ETV EUR')],String(etv.amount));
  assert.equal(r[header.indexOf('Checked')],etv.checkedAt);
  assert.equal(r[header.indexOf('ETV provider date (if confirmed)')],etv.providerDate??'');
@@ -110,10 +134,10 @@ for(const e of batch.shirtCorrections){
  assert.equal(p.nationality,a.nationality);
  before.clubs.find(c=>c.id===e.clubId).players.find(p=>p.name===e.player).shirt=e.from;
 }
-assert.equal(roster.filter(p=>p.review).length,15);
-assert.equal(roster.filter(p=>p.official).length,903);
-assert.equal(roster.filter(p=>p.sourceLinked).length,1461);
-assert.equal(roster.filter(p=>p.value===null).length,249);
+assert.equal(roster.filter(p=>p.review).length,10);
+assert.equal(roster.filter(p=>p.official).length,908);
+assert.equal(roster.filter(p=>p.sourceLinked).length,1466);
+assert.equal(roster.filter(p=>p.value===null).length,252);
 assert.equal(archive.clubs.flatMap(c=>c.players).filter(p=>p.marketValueM===null).length,238);
 assert.equal(find('derby-county','Alex Mowatt').etvEvidence.providerDate,'2026-12-01');
 assert.equal(find('west-bromwich-albion','Barney Stewart').nationality,'Scotland');
@@ -137,10 +161,13 @@ const bytes=JSON.stringify([...map]);
 assert.ok(old.players.some(p=>p.clubId==='wrexham'&&p.name==='Arthur Okonkwo'));
 assert.ok(old.players.some(p=>p.clubId==='burnley'&&p.name==='Lyle Foster'));
 assert.ok(career.players.some(p=>p.clubId==='burnley'&&p.name==='Jamie Vardy'));
+assert.ok(old.players.some(p=>p.clubId==='port-vale'&&p.name==='Mason Terry'));
+assert.ok(career.players.some(p=>p.clubId==='port-vale'&&p.name==='Marko Marosi'));
+assert.ok(career.players.some(p=>p.clubId==='blackburn-rovers'&&p.name==='Sam Morsy'));
 assert.deepEqual(loadCareer(storage,old.careerId),old);
 assert.equal(JSON.stringify([...map]),bytes);
 saveCareer(storage,career);
 assert.deepEqual(loadCareer(storage,old.careerId),old);
 assert.equal(storage.getItem('swos-real-save-sentinel'),'unchanged');
 assert.ok(loadCareer(storage,career.careerId).players.some(p=>p.clubId==='wrexham'&&p.name==='Anthony Patterson'));
-console.log('Batches L/M: 11 replacement identities, 1 corrected shirt, 11 separate EUR model estimates, all 92x16 selections, old-career isolation, archival values and complete evidence URLs verified.');
+console.log('Batches L/M/N: 16 replacement identities, 1 corrected shirt, 16 separate EUR model estimates, all 92x16 selections, old-career isolation, archival values and complete evidence URLs verified.');

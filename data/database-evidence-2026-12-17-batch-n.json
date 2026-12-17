@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-17",
+  "baseCommit": "d9b83f15045e4fa5053690182abc488d56e288d1",
+  "policy": "New careers only. First-party dated appearances and current squad numbers establish selection evidence, not an assertion of permanent registration. Football country is the published affiliation, not citizenship. Replacements retain outgoing historical values separately; provider EUR ETV is a model estimate and the publication date remains null if unconfirmed. Unverified ages remain null.",
+  "replacements": [
+    {
+      "clubId": "birmingham-city",
+      "outgoing": {
+        "name": "Kanya Fujimoto",
+        "shirt": 27,
+        "position": 6,
+        "gbpMillions": 2,
+        "nationality": "Japan",
+        "review": "loan_away_review"
+      },
+      "incoming": {
+        "name": "Max Bird",
+        "shirt": 18,
+        "position": 6,
+        "nationality": "England",
+        "age": null
+      },
+      "squad": {
+        "url": "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647495",
+        "date": "2026-12-12"
+      },
+      "countryRole": {
+        "url": "https://www.premierleague.com/en/match/2450274/stoke-city-vs-bristol-city/lineups",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://web-new-bir-fa.yinzcam.com/match-centre?gameId=2647495",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.jleague.jp/en/news/article/34949/?navicode=j1",
+        "date": "2026-09-18"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.youtube.com/watch?v=D0uDeE5FqJM",
+          "date": "2026-08-14"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/birmingham-city-fc_we-are-delighted-to-confirm-the-signing-of-activity-7493959895608696832-usQr",
+          "date": null
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 1800000,
+        "role": "M (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/birmingham-city",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "J.League confirms Fujimoto's loan move. Birmingham signing announcement identifies midfielder Max Bird; December club match records Bird #18 and names Max Bird in commentary. Premier League match data identifies England. No first-party DOB confirmed."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "outgoing": {
+        "name": "Sidnei Tavares",
+        "shirt": 8,
+        "position": 6,
+        "gbpMillions": 1.8,
+        "nationality": "Portugal",
+        "review": "loan_away_review"
+      },
+      "incoming": {
+        "name": "Sam Morsy",
+        "shirt": 8,
+        "position": 6,
+        "nationality": "Egypt",
+        "age": 35
+      },
+      "squad": {
+        "url": "https://www.rovers.co.uk/teams/first-team",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.premierleague.com/en/players/74944/sam-morsy/career",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.rovers.co.uk/news/2026/december/05/team-news--bolton-wanderers-v-rovers/",
+        "date": "2026-12-05"
+      },
+      "departure": {
+        "url": "https://wisla-plock.pl/aktualnosci/sidnei-tavares-wypozyczony-do-wisly-plock/",
+        "date": "2026-09-01"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.rovers.co.uk/news/2026/november/23/loan-rovers--houghton-nets-his-first-senior-goal-/",
+          "date": "2026-11-23"
+        },
+        {
+          "url": "https://www.rovers.co.uk/news/2026/december/12/preview--rovers-v-derby-county/",
+          "date": "2026-12-12"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 400000,
+        "role": "M, DM (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/blackburn",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Current club group identifies #8; December team and suspension reports substantiate membership. Premier League country, midfielder and DOB 10 September 1991; Tavares loan confirmed by both clubs."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "outgoing": {
+        "name": "Axel Henriksson",
+        "shirt": 18,
+        "position": 6,
+        "gbpMillions": 1,
+        "nationality": "Sweden",
+        "review": "loan_away_review"
+      },
+      "incoming": {
+        "name": "Kristi Montgomery",
+        "shirt": 31,
+        "position": 6,
+        "nationality": "Scotland",
+        "age": null
+      },
+      "squad": {
+        "url": "https://www.rovers.co.uk/teams/first-team",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.rovers.co.uk/news/2026/november/17/international-rovers--kristi-earns-first-cap-and-andri-scores-again/",
+        "date": "2026-11-17"
+      },
+      "datedMembership": {
+        "url": "https://www.rovers.co.uk/news/2026/december/01/kristi-claims-a-place-in-the-team-of-the-week-/",
+        "date": "2026-12-01"
+      },
+      "departure": {
+        "url": "https://randersfc.dk/nyheder-superliga/2026/august/randers-fc-henter-axel-henriksson",
+        "date": "2026-08-28"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.rovers.co.uk/news/2026/november/23/loan-rovers--houghton-nets-his-first-senior-goal-/",
+          "date": "2026-11-23"
+        },
+        {
+          "url": "https://www.rovers.co.uk/news/2026/november/03/rovers-trio-earn-international-calls/",
+          "date": "2026-11-03"
+        },
+        {
+          "url": "https://www.randersfc.dk/nyheder-superliga/2026/november/truppen-til-lokalbraget-mod-agf",
+          "date": "2026-12-04"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 1300000,
+        "role": "M, DM (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/blackburn",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "First Scotland cap, current club central midfield group and #31, December match-winning report. Henriksson season loan confirmed by both clubs. No verified DOB or current matching provider update date."
+    },
+    {
+      "clubId": "port-vale",
+      "outgoing": {
+        "name": "Mason Terry",
+        "shirt": 13,
+        "position": 0,
+        "gbpMillions": null,
+        "nationality": "England",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Marko Marosi",
+        "shirt": 20,
+        "position": 0,
+        "nationality": "Slovakia",
+        "age": null
+      },
+      "squad": {
+        "url": "https://shrewsburytown.com/matches/first-team/fixtures/shrewsbury-town-vs-port-vale-2026-12-12",
+        "date": "2026-12-12"
+      },
+      "countryRole": {
+        "url": "https://www.ccfc.co.uk/news/2019/may/transfer-coventry-city-agree-to-sign-marko-marosi/",
+        "date": "2019-05-22"
+      },
+      "datedMembership": {
+        "url": "https://shrewsburytown.com/matches/first-team/fixtures/shrewsbury-town-vs-port-vale-2026-12-12",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.whufc.com/en/news/terry-joins-yeovil-town-on-loan",
+        "date": "2026-11-13"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.whufc.com/en/news/terry-extends-loan-spell-at-yeovil-town",
+          "date": null
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 100000,
+        "role": "GK",
+        "url": "https://www.footballtransfers.com/en/teams/uk/port-vale",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "West Ham confirms Terry's Vale loan ended after injury and later Yeovil move. Shrewsbury's December official opponent sheet identifies Marosi #20 starting goalkeeper. Prior club identifies Slovakia and keeper role; unknown DOB omitted."
+    },
+    {
+      "clubId": "port-vale",
+      "outgoing": {
+        "name": "Tyreece Simpson",
+        "shirt": 17,
+        "position": 7,
+        "gbpMillions": null,
+        "nationality": "Saint Kitts and Nevis",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Keyrol Figueroa",
+        "shirt": 24,
+        "position": 7,
+        "nationality": "Honduras",
+        "age": 20
+      },
+      "squad": {
+        "url": "https://shrewsburytown.com/matches/first-team/fixtures/shrewsbury-town-vs-port-vale-2026-12-12",
+        "date": "2026-12-12"
+      },
+      "countryRole": {
+        "url": "https://www.liverpoolfc.com/teams/academy/keyrol-figueroa",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://shrewsburytown.com/matches/first-team/fixtures/shrewsbury-town-vs-port-vale-2026-12-12",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.southendunited.co.uk/news/2026/october/27/7f019220-d1f8-11f1-b469-25e6ce036060/",
+        "date": "2026-10-27"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.liverpoolfc.com/news/keyrol-figueroa-joins-port-vale-loan",
+          "date": "2026-09-01"
+        },
+        {
+          "url": "https://www.southendunited.co.uk/news/2026/october/28/post-match--tyreece-simpson-reacts-to-debut-goal/",
+          "date": "2026-10-28"
+        },
+        {
+          "url": "https://www.onevalefan.co.uk/2026/10/port-vale-forward-leaves-on-loan/",
+          "date": null
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 600000,
+        "role": "F (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/port-vale",
+        "checkedAt": "2026-12-17",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Liverpool confirms season loan, striker, 20 at signing and senior Honduras affiliation after switching from USA youth representation. Shrewsbury official match sheet confirms #24 and match-winning goal. Simpson joins Southend on loan; recheck January."
+    }
+  ],
+  "shirtCorrections": [],
+  "performanceObservations": [
+    {
+      "clubId": "birmingham-city",
+      "player": "Max Bird",
+      "source": {
+        "url": "https://theanalyst.com/players/638/max-bird",
+        "date": null
+      },
+      "checkedAt": "2026-12-17",
+      "season": "2026/27",
+      "competitionScope": "Championship",
+      "lastMatchMentioned": "2026-12-12",
+      "appearances": 14,
+      "minutes": 510,
+      "goals": 2,
+      "assists": 4,
+      "alternateNarrativeTotals": {
+        "appearances": 13
+      },
+      "calibrationEligible": false,
+      "note": "Header and narrative appearances disagree; header lists 14, narrative 13 current club, prior club mentioned. Club scope uncertain; no rate or skill calibration."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Sam Morsy",
+      "source": {
+        "url": "https://theanalyst.com/players/4051/sam-morsy",
+        "date": null
+      },
+      "checkedAt": "2026-12-17",
+      "season": "2026/27",
+      "competitionScope": "Championship",
+      "lastMatchMentioned": "2026-12-05",
+      "appearances": 16,
+      "minutes": 1183,
+      "goals": 0,
+      "assists": 1,
+      "alternateNarrativeTotals": null,
+      "calibrationEligible": false,
+      "note": "Header and narrative agree; 13 starts. Minutes, goals and assists are not directly comparable to the existing league leaderboard calibration metrics. Retain snapshot only."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Kristi Montgomery",
+      "source": {
+        "url": "https://theanalyst.com/players/5770/kristi-montgomery",
+        "date": null
+      },
+      "checkedAt": "2026-12-17",
+      "season": "2026/27",
+      "competitionScope": "Championship",
+      "lastMatchMentioned": "2026-12-12",
+      "appearances": 20,
+      "minutes": 1670,
+      "goals": 2,
+      "assists": 1,
+      "alternateNarrativeTotals": {
+        "minutes": 1714
+      },
+      "calibrationEligible": false,
+      "note": "Header and narrative minutes disagree by 44; no rate or skill calibration."
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Marko Marosi",
+      "source": {
+        "url": "https://theanalyst.com/players/1033/marko-marosi",
+        "date": null
+      },
+      "checkedAt": "2026-12-17",
+      "season": "2026/27",
+      "competitionScope": "League Two",
+      "lastMatchMentioned": "2026-11-14",
+      "appearances": 7,
+      "minutes": 630,
+      "goals": 0,
+      "assists": 0,
+      "alternateNarrativeTotals": null,
+      "calibrationEligible": false,
+      "note": "Snapshot narrative ends November 14 and is older than December match evidence; not a current season total. Narrative records 2 clean sheets. No skill calibration."
+    },
+    {
+      "clubId": "port-vale",
+      "player": "Keyrol Figueroa",
+      "source": {
+        "url": "https://theanalyst.com/players/9435/keyrol-figueroa",
+        "date": null
+      },
+      "checkedAt": "2026-12-17",
+      "season": "2026/27",
+      "competitionScope": "League Two",
+      "lastMatchMentioned": "2026-12-15",
+      "appearances": 11,
+      "minutes": 304,
+      "goals": 3,
+      "assists": 0,
+      "alternateNarrativeTotals": {
+        "appearances": 10,
+        "minutes": 290
+      },
+      "calibrationEligible": false,
+      "note": "Header and narrative totals disagree, and sample under 400 minutes. No rate or skill calibration."
+    }
+  ],
+  "pendingReviews": [
+    {
+      "clubId": "preston-north-end",
+      "player": "Thierry Small",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647468",
+          "date": "2026-12-06"
+        },
+        {
+          "url": "https://www.skysports.com/football/preston-north-end-vs-middlesbrough/teams/7682780306450410232",
+          "date": "2026-12-12"
+        },
+        {
+          "url": "https://www.pnefc.net/teams/",
+          "date": null
+        }
+      ],
+      "note": "Opponent official match sheet and independent December 12 sheet show stored #11. Preston undated squad page lists #26 and broad midfield group conflicts with stored LB. Retain conflict pending explicit current role/registration evidence; no change to existing #11."
+    },
+    {
+      "clubId": "milton-keynes-dons",
+      "player": "Nathaniel Mendez-Laing",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.mkdons.com/news/2026/october/09/news---mendez-laing-departs-by-mutual-consent/",
+          "date": "2026-10-09"
+        },
+        {
+          "url": "https://www.mkdons.com/teams/staff/",
+          "date": null
+        },
+        {
+          "url": "https://www.mkdons.com/news/2026/december/15/match-report---barnsley-milton-keynes-dons/",
+          "date": "2026-12-15"
+        }
+      ],
+      "note": "Mutual-consent departure confirmed. Ben Wiles #26 is an available central midfield selection candidate, but first-party country evidence and a like-for-like wing option still need review."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.pnefc.net/news/2026/november/06/gallery---greg-docherty-signs-for-pne/",
+          "date": "2026-11-06"
+        },
+        {
+          "url": "https://www.pnefc.net/news/2026/november/28/team-news---preston-north-end-vs-norwich-city/",
+          "date": "2026-11-28"
+        },
+        {
+          "url": "https://www.lcfc.com/media-article/oliver-skipp-charlton-athletic-cafc-loan-leicester-city-lcfc",
+          "date": null
+        },
+        {
+          "url": "https://www.footballwebpages.co.uk/match/2026-2027/championship/charlton-athletic/swansea-city/568117",
+          "date": "2026-12-12"
+        }
+      ],
+      "note": "Preston signing and match membership confirmed. Oliver Skipp season loan candidate; #34 from independent sheet needs first-party number confirmation."
+    },
+    {
+      "clubId": "swansea-city",
+      "player": "Leo Walta",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.lafc.com/news/lafc-acquires-midfielder-leo-walta-on-loan-from-swansea-city",
+          "date": null
+        }
+      ],
+      "note": "LAFC first-party loan notice through end of 2026; not permanent. Recheck January, no replacement with complete current number and role evidence."
+    }
+  ]
+}
