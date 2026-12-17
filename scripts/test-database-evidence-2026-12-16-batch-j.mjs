@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const batch=read('data/database-evidence-2026-12-16-batch-j.json');
+const latest=read('data/database-evidence-2026-12-16-batch-l.json');
 const kits=read('data/kit-research-2026-27.json');
 const manager=read('dist/manager/data.json');
 const archive=read('data/master-2026-27.json');
@@ -59,16 +60,17 @@ assert.equal(batch.shirtReviews.length,8);
 for(const e of batch.shirtReviews){
  checkEvidence(e);
  const p=player(e.clubId,e.player);
- assert.equal(p.shirt,e.storedShirt);
- assert.ok(p.review);
- assert.equal(p.previousShirt,undefined);
+ const superseded=latest.shirtCorrections.find(r=>r.clubId===e.clubId&&r.player===e.player);
+ if(superseded){assert.equal(p.shirt,superseded.to);assert.equal(p.previousShirt,e.storedShirt);assert.ok(!p.review);}
+ else {assert.equal(p.shirt,e.storedShirt);assert.ok(p.review);assert.equal(p.previousShirt,undefined);}
 }
 for(const e of batch.otherReviews){
  checkEvidence(e);
  const p=player(e.clubId,e.player);
  if(e.kind==='replacement_candidate'){
-  assert.ok(p.review);
-  assert.ok(!manager.clubs.some(c=>c.players.some(x=>x.name===e.candidate)));
+  const applied=latest.replacements.find(r=>r.clubId===e.clubId&&r.outgoing.name===e.player);
+  if(applied){assert.equal(applied.incoming.name,e.candidate);const next=player(e.clubId,e.candidate);assert.equal(next.previousName,e.player);assert.equal(p,undefined);}
+  else {assert.ok(p.review);assert.ok(!manager.clubs.some(c=>c.players.some(x=>x.name===e.candidate)));}
  }else{
   assert.equal(p.value,null);
   assert.equal(p.etv,null);
@@ -77,4 +79,4 @@ for(const e of batch.otherReviews){
 }
 assert.equal(manager.clubs.length,92);
 assert.ok(manager.clubs.every(c=>c.players.length===16));
-console.log('Batch J: 2 full kits, 3 applied shirt corrections, 8 retained shirt reviews and 3 other research leads validated; original master fields intact.');
+console.log('Batch J: 2 full kits, 3 applied shirt corrections, 8 historical shirt reviews and 3 other leads validated, including later supersession; original master fields intact.');

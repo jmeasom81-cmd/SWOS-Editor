@@ -1,4 +1,4 @@
-import {reconcile,compareRole,calibrate,headings,evidenceCells} from './manager-evidence.mjs';
+import {reconcile,compareRole,calibrate,headings,evidenceCells,currentRoster} from './manager-evidence.mjs';
 import fs from 'node:fs';
 const audit=JSON.parse(fs.readFileSync('dist/data/source-audit-2026-27.json','utf8'));
 const master=JSON.parse(fs.readFileSync('data/master-2026-27.json','utf8'));
@@ -29,7 +29,12 @@ for(const c of data.clubs){
   const secondary=comparison?.players.find(r=>r[0]===p.name&&r[1]===p.shirt);
   p.seasonRole=secondary?.[3]??null;p.nationCode=secondary?.[2]??null;
   const quote=team.players.find(x=>x[0]===p.name);
-  p.etv=quote?.[3]??null;p.publishedPosition=quote?.[2]??null;
+  const replacementQuote=p.replacementEvidence?.etv;
+  p.etv=replacementQuote?.amount??quote?.[3]??null;p.publishedPosition=replacementQuote?.role??quote?.[2]??null;
+  if(replacementQuote){
+   if(replacementQuote.url!==team.url)throw Error('Recheck incoming estimate club '+p.name);
+   p.etvEvidence=replacementQuote;
+  }
 
   p.label=['GK','RB','LB','CB','RW/RM','LW/LM','CM','ST'][p.position];
   const allowed=['G','D','D','D','MF','MF','M','F'][p.position];
@@ -56,8 +61,13 @@ for(const c of data.clubs){
    if(first==='D'){adjust('passing',wide?5:1);adjust('defending',wide?0:3)}
   }
   calibrate(c,p);
-  csv.push([c.name,c.division,p.shirt,p.name,p.nationality,p.label,p.publishedPosition,p.etv,quote?team.url:'',quote?data.checked:'',p.value,p.previousName?null:a.valueSourceUrl,p.squadUrl,p.review,c.kit.shirt,c.kit.shorts,c.kit.socks,kit.sourceUrl,kit.componentSources?.shorts,kit.componentSources?.socks,...Object.values(p.profile),p.seasonRole,p.nationCode,secondary?comparison.url:'',secondary?roles.checked:'',p.roleStatus,...evidenceCells(p)]);
+  csv.push([c.name,c.division,p.shirt,p.name,p.nationality,p.label,p.publishedPosition,p.etv,replacementQuote?.url??(quote?team.url:''),replacementQuote?.checkedAt??(quote?data.checked:''),p.value,p.previousName?null:a.valueSourceUrl,p.squadUrl,p.review,c.kit.shirt,c.kit.shorts,c.kit.socks,kit.sourceUrl,kit.componentSources?.shorts,kit.componentSources?.socks,...Object.values(p.profile),p.seasonRole,p.nationCode,secondary?comparison.url:'',secondary?roles.checked:'',p.roleStatus,...evidenceCells(p)]);
  }
+}
+// Guard against duplicate incoming identities across all selected clubs, including paired transfers.
+for(const r of currentRoster.replacements){
+ const players=data.clubs.flatMap(c=>c.players.map(p=>({...p,clubId:c.id})));
+ if(players.filter(p=>p.name===r.incoming.name).length!==1||!players.some(p=>p.clubId===r.clubId&&p.name===r.incoming.name&&p.previousName===r.outgoing.name))throw Error('Incoming selection not unique '+r.incoming.name);
 }
 fs.writeFileSync('dist/manager/research.csv','\ufeff'+csv.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'));
 // Server-side launcher and test adapter are not part of the public web build.
@@ -65,4 +75,5 @@ fs.rmSync('dist/manager/bridge',{recursive:true,force:true});
 fs.rmSync('dist/scripts/fixtures/manager-test-adapter.mjs',{force:true});
 for(const f of ['index.html','style.css','app.mjs','engine.mjs','save.mjs','external.mjs','match.mjs','match-worker.mjs','season-run.mjs'])fs.copyFileSync('manager/'+f,'dist/manager/'+f);
 fs.writeFileSync('dist/manager/data.json',JSON.stringify(data));
+fs.copyFileSync('data/database-evidence-2026-12-16-batch-l.json','dist/data/database-evidence-2026-12-16-batch-l.json');
 console.log('Touchline Manager: separate game compiled using 92 clubs, 1,472 players, '+data.clubs.flatMap(c=>c.players).filter(p=>p.value===null).length+' unknown valuations retained.');

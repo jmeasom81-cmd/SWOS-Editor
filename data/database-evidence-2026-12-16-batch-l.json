@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-16",
+  "baseCommit": "f1132011c1eb4be0fb1d9db68e2d81e17d2560da",
+  "policy": "New career selection only; source master and saved careers unchanged. Never inherit outgoing prices, age, minutes, country or profile. Football country means documented club country label or national football affiliation not proof of citizenship. First-party numbers plus dated participation and departure evidence; ETV estimates are not verified transfer prices. Provider date null unless confirmed on a matching dated profile. Historical selection pack remains pinned.",
+  "replacements": [
+    {
+      "clubId": "derby-county",
+      "outgoing": {
+        "name": "Liam Thompson",
+        "shirt": 16,
+        "position": 6,
+        "gbpMillions": 1.5,
+        "nationality": "England",
+        "review": "transfer_away_review"
+      },
+      "incoming": {
+        "name": "Alex Mowatt",
+        "shirt": 20,
+        "position": 6,
+        "nationality": "England",
+        "age": 31
+      },
+      "squad": {
+        "url": "https://www.dcfc.co.uk/teams/1st-team",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.dcfc.co.uk/teams/player/alex-mowatt",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.dcfc.co.uk/news/2026/12/team-news-blackburn-rovers-vs-derby-county-202627",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.mansfieldtown.net/news/2026/december/03/preview--colchester-v-stags/",
+        "date": "2026-12-03"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.dcfc.co.uk/news/2026/08/signing-alex-mowatt-joins-derby-county",
+          "date": "2026-08-14"
+        },
+        {
+          "url": "https://www.dcfc.co.uk/news/category/transfers?display=list&page=4",
+          "date": "2026-08-05"
+        },
+        {
+          "url": "https://www.mansfieldtown.net/teams/",
+          "date": null
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 700000,
+        "role": "M, DM (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/derby",
+        "checkedAt": "2026-12-16",
+        "providerDate": "2026-12-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/alex-mowatt",
+        "classification": "model_estimate"
+      },
+      "note": "Mowatt is a permanent Derby player. Thompson is already selected at Mansfield; Mowatt is removed from West Brom in the paired change. His new estimate is separate from his archived West Brom value; fee undisclosed by club."
+    },
+    {
+      "clubId": "west-bromwich-albion",
+      "outgoing": {
+        "name": "Alex Mowatt",
+        "shirt": 27,
+        "position": 6,
+        "gbpMillions": 1.3,
+        "nationality": "England",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Harry Whitwell",
+        "shirt": 29,
+        "position": 6,
+        "nationality": "England",
+        "age": null
+      },
+      "squad": {
+        "url": "https://cdn.wba.co.uk/sites/default/files/2026-08/Burnley%20Teamsheet.pdf#page=1",
+        "date": "2026-08-26"
+      },
+      "countryRole": {
+        "url": "https://www.englandfootball.com/articles/2023/Jun/05/england-mens-u18-squad-named-for-portugal-trip-20230506",
+        "date": "2023-06-05"
+      },
+      "datedMembership": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/december/05/match-report--pompey-v-west-brom/",
+        "date": "2026-12-05"
+      },
+      "departure": {
+        "url": "https://www.dcfc.co.uk/news/2026/08/signing-alex-mowatt-joins-derby-county",
+        "date": "2026-08-14"
+      },
+      "crossChecks": [
+        {
+          "url": "https://statcaddie.co.uk/matches/stoke-city-vs-west-bromwich-albion-12-dec-2026",
+          "date": "2026-12-12"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 2100000,
+        "role": "M (CR), DM (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/west-bromwich",
+        "checkedAt": "2026-12-16",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Official West Brom team sheet lists #29 (date printed 26 August, weekday inconsistent); December opponent report confirms Whitwell played and independent 12 December sheet confirms #29. FA youth squad supplies football affiliation, not citizenship. Age and appraisal date unset."
+    },
+    {
+      "clubId": "west-bromwich-albion",
+      "outgoing": {
+        "name": "Josh Maja",
+        "shirt": 9,
+        "position": 7,
+        "gbpMillions": 4.5,
+        "nationality": "Nigeria",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Barney Stewart",
+        "shirt": 9,
+        "position": 7,
+        "nationality": "Scotland",
+        "age": null
+      },
+      "squad": {
+        "url": "https://cdn.wba.co.uk/sites/default/files/2026-08/Burnley%20Teamsheet.pdf#page=1",
+        "date": "2026-08-26"
+      },
+      "countryRole": {
+        "url": "https://www.scottishfa.co.uk/en/news/scotland-mens-under-21-squad-named-for-azerbaijan-and-bulgaria",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/december/05/match-report--pompey-v-west-brom/",
+        "date": "2026-12-05"
+      },
+      "departure": {
+        "url": "https://ligue1.com/en/articles/l1_article_5720-dier-header-saves-monaco-blushes-against-le-havre",
+        "date": "2026-08-23"
+      },
+      "crossChecks": [
+        {
+          "url": "https://ligue1.com/en/articles/l1_article_5599-mercato-mouvements-ligue-1-semaine-030826",
+          "date": null
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/stoke-city-vs-west-bromwich-albion-12-dec-2026",
+          "date": "2026-12-12"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 1300000,
+        "role": "F (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/west-bromwich",
+        "checkedAt": "2026-12-16",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Scottish FA lists him as Scotland U21 forward at West Brom. Use football affiliation; model provider lists England (birth/country label), not a claim about citizenship. West Brom team sheet has #9 (weekday/date mismatch); December numbered lineup agrees. Ligue 1 records Maja at Le Havre."
+    },
+    {
+      "clubId": "portsmouth",
+      "outgoing": {
+        "name": "Josef Bursik",
+        "shirt": 26,
+        "position": 0,
+        "gbpMillions": 0.8,
+        "nationality": "England",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Ben Killip",
+        "shirt": 30,
+        "position": 0,
+        "nationality": "England",
+        "age": null
+      },
+      "squad": {
+        "url": "https://www.portsmouthfc.co.uk/teams/",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.thefa.com/news/2019/mar/19/england-c-wales-report-190319",
+        "date": "2019-03-19"
+      },
+      "datedMembership": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/december/12/match-report--pompey-v-birmingham/",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.afcwimbledon.co.uk/teams/men/josefbursik",
+        "date": null
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.portsmouthfc.co.uk/news/2025/february/03/blues-bring-in-killip/",
+          "date": "2025-02-03"
+        },
+        {
+          "url": "https://www.portsmouthfc.co.uk/news/2025/july/18/2025-26-squad-numbers-confirmed/",
+          "date": "2025-07-18"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 400000,
+        "role": "GK",
+        "url": "https://www.footballtransfers.com/en/teams/uk/portsmouth",
+        "checkedAt": "2026-12-16",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Current official squad lists goalkeeper #30; December club report names him as unused substitute. Former England C goalkeeper. Wimbledon confirm Joe Bursik on a season loan from Portsmouth."
+    },
+    {
+      "clubId": "portsmouth",
+      "outgoing": {
+        "name": "Hayden Matthews",
+        "shirt": 14,
+        "position": 3,
+        "gbpMillions": 1.3,
+        "nationality": "Australia",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Madiodio Dia",
+        "shirt": 55,
+        "position": 3,
+        "nationality": "Senegal",
+        "age": null
+      },
+      "squad": {
+        "url": "https://www.portsmouthfc.co.uk/teams/",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/february/02/pompey-sign-madiodio-dia/",
+        "date": "2026-02-02"
+      },
+      "datedMembership": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/december/12/match-report--pompey-v-birmingham/",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.bradfordcityafc.com/teams/mens",
+        "date": null
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.bradfordcityafc.com/news/2026/november/24/team-news-bantams-v-barnsley/",
+          "date": "2026-11-24"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 700000,
+        "role": "D (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/portsmouth",
+        "checkedAt": "2026-12-16",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Club signing explicitly Senegalese centre-back; played centrally on 12 December. Matthews is on loan at Bradford and already selected there."
+    },
+    {
+      "clubId": "portsmouth",
+      "outgoing": {
+        "name": "Luke Le Roux",
+        "shirt": 16,
+        "position": 6,
+        "gbpMillions": 0.8,
+        "nationality": "South Africa",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Iyad Mohamed",
+        "shirt": 37,
+        "position": 6,
+        "nationality": "Comoros",
+        "age": 25
+      },
+      "squad": {
+        "url": "https://www.portsmouthfc.co.uk/teams/",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.portsmouthfc.co.uk/teams/men/iyadmohamed",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/december/12/match-report--pompey-v-birmingham/",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://cerclebrugge.be/teams/a-team",
+        "date": null
+      },
+      "crossChecks": [
+        {
+          "url": "https://cerclebrugge.be/en/news/articles/welkomluke",
+          "date": null
+        },
+        {
+          "url": "https://cerclebrugge.be/matches/a-team/2026-2027-i-croky-cup/esseveecercle?tab=live",
+          "date": null
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 600000,
+        "role": "DM, M (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/portsmouth",
+        "checkedAt": "2026-12-16",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Portsmouth profile lists Comoros Islands, defensive midfielder and age 25; played centrally on 12 December. Cercle Brugge current first-team roster lists Le Roux."
+    },
+    {
+      "clubId": "wrexham",
+      "outgoing": {
+        "name": "Arthur Okonkwo",
+        "shirt": 1,
+        "position": 0,
+        "gbpMillions": 5,
+        "nationality": "Nigeria",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Anthony Patterson",
+        "shirt": 22,
+        "position": 0,
+        "nationality": "England",
+        "age": 26
+      },
+      "squad": {
+        "url": "https://www.wrexhamafc.co.uk/teams/mens-team",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.wrexhamafc.co.uk/teams/mens-team/anthonypatterson",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.wrexhamafc.co.uk/news/2026/december/11/report--bolton-wanderers-vs-wrexham-afc/",
+        "date": "2026-12-11"
+      },
+      "departure": {
+        "url": "https://www.wrexhamafc.co.uk/news/2026/december/07/Phil-Parkinson---The-challenge-is-to-keep-the-run-going-/",
+        "date": "2026-12-07"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.wrexhamafc.co.uk/news/2026/december/08/report--wrexham-afc-2-0-charlton-athletic/",
+          "date": "2026-12-08"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 7800000,
+        "role": "GK",
+        "url": "https://www.footballtransfers.com/en/teams/gb-wls/wrexham",
+        "checkedAt": "2026-12-16",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Club lists #22, England, age 26, signing 11 August; starts at Bolton. Okonkwo is loaned to Charlton. Club profile observed 18 appearances, 1620 minutes and 70.0% save success; retain as separate evidence snapshot (not a verified rating)."
+    }
+  ],
+  "shirtCorrections": [
+    {
+      "clubId": "charlton-athletic",
+      "player": "Harvey Knibbs",
+      "from": 41,
+      "to": 8,
+      "role": "M",
+      "sheet": {
+        "url": "https://resources.thfc.pulselive.com/thfc/document/2026/08/31/c6aecca0-c4aa-4280-8b9d-344571036916/Charlton-CC-2-H-26-Aug.pdf#page=1",
+        "date": "2026-08-26"
+      },
+      "roleEvidence": {
+        "url": "https://www.tottenhamhotspur.com/news/1087003/debut-goal-for-savio-as-we-progress-in-carabao-cup",
+        "date": "2026-08-26"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.skysports.com/football/charlton-athletic-vs-sheffield-united/teams/560670",
+          "date": "2026-11-07"
+        },
+        {
+          "url": "https://matchdaynightly.com/players/harvey-knibbs",
+          "date": null
+        }
+      ],
+      "note": "Club-hosted team sheet shows #8. Tottenham official match report formation places him centrally behind striker; November match corroborates shirt. Stored position and country unchanged; this is match-based evidence, not an assertion about permanent registration."
+    }
+  ],
+  "performanceObservations": [
+    {
+      "clubId": "wrexham",
+      "player": "Anthony Patterson",
+      "sourceUrl": "https://www.wrexhamafc.co.uk/teams/mens-team/anthonypatterson",
+      "checkedAt": "2026-12-16",
+      "sourceDate": null,
+      "appearances": 18,
+      "minutes": 1620,
+      "saves": 49,
+      "shotsFaced": 70,
+      "savePct": 70.0,
+      "scope": "Club profile; competition scope unstated, no league-only calibration."
+    }
+  ]
+}
