@@ -1229,19 +1229,23 @@
       "clubId": "notts-county",
       "description": "Black and white vertical stripes with modern sublimated front panel",
       "sourceUrl": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1042_notts-adult-home-shirt-2026-27.html",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-20",
       "home": {
         "type": 2,
         "shirt1": 2,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 2,
+        "socks": 1
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official 2026/27 Puma Notts County home shirt confirms black-white stripes and Lifeline collar anniversary detail. SWOS can render stripes, not the front panel or commemorative detailing; home shorts/socks colours unverified. Current-season product listing located; colours still require confirmation.",
-      "componentResearchLead": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1044_notts-adult-home-shorts-2026-27.html"
+      "note": "Season-labelled official adult product photographs inspected 20 December: black shorts with white side panels; white socks with black cuffs. The 8 December EFL kit round-up corroborates this standard pairing. SWOS omits trims and the shirt front-panel detail.",
+      "componentSources": {
+        "shorts": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1044_notts-adult-home-shorts-2026-27.html",
+        "socks": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1046_notts-adult-home-socks-2026-27.html"
+      },
+      "previousResearchLead": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1044_notts-adult-home-shorts-2026-27.html"
     },
     {
       "clubId": "oxford-united",
@@ -1343,20 +1347,24 @@
       "clubId": "stevenage",
       "description": "Predominantly white shirt with red shoulders, cuff and neck accents; tonal grey graphic",
       "sourceUrl": "https://stevenagefcshop.com/products/home-shirt-youth-26-27",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-20",
       "home": {
         "type": 0,
         "shirt1": 1,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 4,
+        "socks": 1
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Stevenage FC's official 2026/27 Puma shirt confirms the current design; a season-matched kit archive identifies white body with subtle grey pattern and red collar/shoulder trim. SWOS plain white omits the subtle body graphic and trims. Shorts/socks remain unconfirmed. Current-season product listing located; colours still require confirmation.",
+      "note": "Official 26/27 adult product photographs show red shorts with white panels and white socks with red cuffs; 8 December EFL kit overview agrees. SWOS omits trim and subtle shirt graphics.",
       "secondarySourceUrl": "https://www.footballkitarchive.com/stevenage-fc-2026-27-home-kit-491777/",
-      "componentResearchLead": "https://stevenagefcshop.com/collections/home-kit"
+      "componentSources": {
+        "shorts": "https://stevenagefcshop.com/products/home-shorts-adult-26-27",
+        "socks": "https://stevenagefcshop.com/products/home-socks-adult-26-27"
+      },
+      "previousResearchLead": "https://stevenagefcshop.com/collections/home-kit"
     },
     {
       "clubId": "stockport-county",
@@ -1534,20 +1542,24 @@
       "clubId": "colchester-united",
       "description": "Blue and white vertically striped shirt with white shoulder panels and yellow cuffs",
       "sourceUrl": "https://www.cu-fc.com/news/2026/july/19/us-reveal-new-kits/",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-20",
       "home": {
         "type": 2,
         "shirt1": 5,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 5,
+        "socks": 1
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official Colchester United 19 July 2026 launch describes heritage inspiration from 2006/07 with central badge. A 2026/27 kit catalogue confirms blue/white stripes, white shoulders, blue sleeves and yellow sleeve-cuff details. SWOS cannot render the shoulder layout; shorts/socks not verified. Current-season product listing located; colours still require confirmation.",
+      "note": "Official club shop 26/27 home collection visually checked 20 December: blue shorts and white socks, with blue/white striped home shirt. The dated 19 July launch and 8 December kit overview corroborate the season/pairing. SWOS omits shoulder and yellow cuff details.",
       "secondarySourceUrl": "https://www.footballkitarchive.com/colchester-united-2026-27-home-kit-497308/",
-      "componentResearchLead": "https://www.cufcretail.com/cgi-bin/live/ecommerce.pl?dept_id=02&site=theclubshop_cufc&state=products&sub_dept_id=03"
+      "componentSources": {
+        "shorts": "https://www.cufcretail.com/cgi-bin/live/ecommerce.pl?dept_id=02&site=theclubshop_cufc&state=products&sub_dept_id=03",
+        "socks": "https://www.cufcretail.com/cgi-bin/live/ecommerce.pl?dept_id=02&site=theclubshop_cufc&state=products&sub_dept_id=03"
+      },
+      "previousResearchLead": "https://www.cufcretail.com/cgi-bin/live/ecommerce.pl?dept_id=02&site=theclubshop_cufc&state=products&sub_dept_id=03"
     },
     {
       "clubId": "crawley-town",
@@ -1610,39 +1622,47 @@
       "clubId": "fleetwood-town",
       "description": "Red home shirt with contrasting white sleeves and dark trim",
       "sourceUrl": "https://ftfcshop.com/collections/all",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-20",
       "home": {
         "type": 1,
         "shirt1": 4,
         "shirt2": 1,
-        "shorts": null,
-        "socks": null
+        "shorts": 1,
+        "socks": 4
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Fleetwood official 2026/27 store lists current home shirt and separates home shorts/socks. Dated 15 June kit reference verifies red body and white sleeves. Shorts and socks colours remain unverified. Current-season product listing located; colours still require confirmation.",
+      "note": "Official 26/27 replica catalogue photographs inspected 20 December: white junior home shorts, red home socks with white band. Dated 8 December EFL kit overview corroborates the senior standard pairing. SWOS omits minor trim.",
       "secondarySourceUrl": "https://www.footballkitarchive.com/fleetwood-town-2026-27-home-kit-488960/",
-      "componentResearchLead": "https://ftfcshop.com/collections/all"
+      "componentSources": {
+        "shorts": "https://ftfcshop.com/collections/all/products/fleetwood-town-2026-27-home-shorts-junior",
+        "socks": "https://ftfcshop.com/collections/all/products/fleetwood-town-2026-27-home-socks-junior"
+      },
+      "previousResearchLead": "https://ftfcshop.com/collections/all"
     },
     {
       "clubId": "gillingham",
       "description": "Royal-blue Macron home shirt with tonal wave graphic and white trim",
       "sourceUrl": "https://retail.gillinghamfootballclub.com/kit/home-kit/adult/1561_home-shirt-2627.html",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-20",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
-        "shorts": null,
-        "socks": null
+        "shorts": 1,
+        "socks": 5
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official club shop confirms the 2026/27 Macron shirt; season-specific kit reporting identifies blue with tonal wave and white trim. SWOS plain blue omits wave texture. Shorts/socks show multiple match configurations and have not been fixed from an official full-set source. Current-season product listing located; colours still require confirmation.",
+      "note": "Club shop 26/27 complete infant replica photograph inspected 20 December shows white shorts and royal-blue socks beside the blue home shirt. Dated 8 December EFL kit overview corroborates the senior standard pairing; alternate clash combinations are not excluded. SWOS omits shirt wave detail.",
       "secondarySourceUrl": "https://www.footballkitarchive.com/gillingham-fc-2026-27-home-kit-485432/",
-      "componentResearchLead": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html"
+      "componentSources": {
+        "shorts": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html",
+        "socks": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html"
+      },
+      "previousResearchLead": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html"
     },
     {
       "clubId": "grimsby-town",

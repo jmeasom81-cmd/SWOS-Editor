@@ -18,6 +18,7 @@ const guide='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta na
 fs.mkdirSync('dist/data',{recursive:true});fs.mkdirSync('dist/downloads',{recursive:true});
 fs.writeFileSync('dist/kit-guide-2026-27.html',guide);
 fs.writeFileSync('dist/data/kit-research-2026-27.json',JSON.stringify(kits,null,2)+'\n');
+fs.copyFileSync('data/kit-component-evidence-2026-12-20-batch-q.json','dist/data/kit-component-evidence-2026-12-20-batch-q.json');
 const grid=[['Division','Club','Club ID','Status','Home shirt','SWOS style','Shirt first','Shirt second','Shorts','Socks','Evidence URL','Checked','Caution','Shorts evidence URL','Socks evidence URL']];
 for(const c of master.clubs){const k=verified.get(c.clubId),h=k?.home;grid.push([c.division,c.club,c.clubId,k?(k.fullComponentsSourced?'FULL HOME REFERENCE':'SHIRT SOURCE'):'NOT RESEARCHED',k?.description||'',h?.type??'',h?.shirt1??'',h?.shirt2??'',h?.shorts??'',h?.socks??'',k?.sourceUrl||'',k?.checkedAt||'',k?.note||'',k?.componentSources?.shorts||'',k?.componentSources?.socks||'']);}
 const csvValue=v=>{const s=String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};

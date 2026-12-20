@@ -1,0 +1,141 @@
+{
+  "season": "2026/27",
+  "checkedAt": "2026-12-20",
+  "previousFullKits": 81,
+  "newFullKits": 86,
+  "sourcePolicy": "Current-season club retail images visually checked, corroborated by dated independent senior-kit round-up. Undated product pages retain null publication date. SWOS dominant colour mapping only; alternate match combinations may occur. Pending independent leads not applied.",
+  "entries": [
+    {
+      "clubId": "notts-county",
+      "shorts": 2,
+      "socks": 1,
+      "componentSources": {
+        "shorts": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1044_notts-adult-home-shorts-2026-27.html",
+        "socks": "https://shop.nottscountyfc.co.uk/kit/home-kit/adult/1046_notts-adult-home-socks-2026-27.html"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/"
+      ],
+      "corroborationDate": "2026-12-08",
+      "visualSources": [],
+      "note": "Season-labelled official adult product photographs inspected 20 December: black shorts with white side panels; white socks with black cuffs. The 8 December EFL kit round-up corroborates this standard pairing. SWOS omits trims and the shirt front-panel detail."
+    },
+    {
+      "clubId": "stevenage",
+      "shorts": 4,
+      "socks": 1,
+      "componentSources": {
+        "shorts": "https://stevenagefcshop.com/products/home-shorts-adult-26-27",
+        "socks": "https://stevenagefcshop.com/products/home-socks-adult-26-27"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/"
+      ],
+      "corroborationDate": "2026-12-08",
+      "visualSources": [
+        "https://stevenagefcshop.com/cdn/shop/files/stevenage-fc-home-shortsback.jpg?v=1782898516&width=1024",
+        "https://stevenagefcshop.com/cdn/shop/files/stevenage-fc-home-sockback.jpg?v=1782854161&width=3840"
+      ],
+      "note": "Official 26/27 adult product photographs show red shorts with white panels and white socks with red cuffs; 8 December EFL kit overview agrees. SWOS omits trim and subtle shirt graphics."
+    },
+    {
+      "clubId": "colchester-united",
+      "shorts": 5,
+      "socks": 1,
+      "componentSources": {
+        "shorts": "https://www.cufcretail.com/cgi-bin/live/ecommerce.pl?dept_id=02&site=theclubshop_cufc&state=products&sub_dept_id=03",
+        "socks": "https://www.cufcretail.com/cgi-bin/live/ecommerce.pl?dept_id=02&site=theclubshop_cufc&state=products&sub_dept_id=03"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+        "https://www.cu-fc.com/news/2026/july/19/us-reveal-new-kits/"
+      ],
+      "corroborationDate": "2026-12-08",
+      "visualSources": [],
+      "note": "Official club shop 26/27 home collection visually checked 20 December: blue shorts and white socks, with blue/white striped home shirt. The dated 19 July launch and 8 December kit overview corroborate the season/pairing. SWOS omits shoulder and yellow cuff details."
+    },
+    {
+      "clubId": "fleetwood-town",
+      "shorts": 1,
+      "socks": 4,
+      "componentSources": {
+        "shorts": "https://ftfcshop.com/collections/all/products/fleetwood-town-2026-27-home-shorts-junior",
+        "socks": "https://ftfcshop.com/collections/all/products/fleetwood-town-2026-27-home-socks-junior"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/"
+      ],
+      "corroborationDate": "2026-12-08",
+      "visualSources": [
+        "https://ftfcshop.com/cdn/shop/files/FleetwoodTownhomeshortsfront.jpg?v=1781542700&width=360",
+        "https://ftfcshop.com/cdn/shop/files/FleetwoodTownhomesockfront.jpg?v=1781542787&width=360"
+      ],
+      "note": "Official 26/27 replica catalogue photographs inspected 20 December: white junior home shorts, red home socks with white band. Dated 8 December EFL kit overview corroborates the senior standard pairing. SWOS omits minor trim."
+    },
+    {
+      "clubId": "gillingham",
+      "shorts": 1,
+      "socks": 5,
+      "componentSources": {
+        "shorts": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html",
+        "socks": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+        "https://www.gillinghamfootballclub.com/news/202627-kit-sale-dates-confirmed"
+      ],
+      "corroborationDate": "2026-12-08",
+      "visualSources": [],
+      "note": "Club shop 26/27 complete infant replica photograph inspected 20 December shows white shorts and royal-blue socks beside the blue home shirt. Dated 8 December EFL kit overview corroborates the senior standard pairing; alternate clash combinations are not excluded. SWOS omits shirt wave detail."
+    }
+  ],
+  "pending": [
+    {
+      "clubId": "bromley",
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08",
+      "note": "white pinstriped shirt, white shorts/socks; existing home/away shirt conflict requires official resolution"
+    },
+    {
+      "clubId": "cheltenham-town",
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08",
+      "note": "red socks; white shorts already recorded"
+    },
+    {
+      "clubId": "crawley-town",
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08",
+      "note": "red shorts and socks; distinguish anniversary strip"
+    },
+    {
+      "clubId": "salford-city",
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08",
+      "note": "orange shorts and socks; current official adult imagery needed"
+    },
+    {
+      "clubId": "walsall",
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08",
+      "note": "white shorts, red socks; current-season official component photos needed"
+    },
+    {
+      "clubId": "york-city",
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08",
+      "note": "navy shorts and socks; verify normal pairing rather than clash variants"
+    }
+  ]
+}

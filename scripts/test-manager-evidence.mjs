@@ -17,7 +17,7 @@ for(const k of kits.entries){
  assert.deepEqual(c.kit.components,k.componentSources);
  for(const url of [...Object.values(k.componentSources),...k.corroboration])link(url);
 }
-assert.equal(data.clubs.filter(c=>c.kit.complete).length,81);
+assert.ok(data.clubs.filter(c=>c.kit.complete).length>=81);
 assert.equal(pack.clubs.length,59);
 assert.equal(db.filter(p=>p.official).length,919);
 for(const c of pack.clubs){

@@ -12,6 +12,8 @@ const thirdFile='data/database-evidence-2026-12-17-batch-n.json';
 const third=read(thirdFile);
 const fourthFile="data/database-evidence-2026-12-18-batch-o.json";
 const fourth=read(fourthFile);
+const kitQ=read('data/kit-component-evidence-2026-12-20-batch-q.json');
+const kitResolved=id=>kitQ.entries.some(e=>e.clubId===id);
 const archive=read('data/master-2026-27.json');
 const audit=read('dist/data/source-audit-2026-27.json');
 const data=read('dist/manager/data.json');
@@ -55,7 +57,7 @@ for(const r of next.kitReviews){
  assert.equal(r.status,'unresolved');
  assert.equal(new URL(r.url).protocol,'https:');
  if(r.crossCheck)assert.equal(new URL(r.crossCheck).protocol,'https:');
- assert.equal(data.clubs.find(c=>c.id===r.clubId).kit.complete,false);
+ assert.equal(data.clubs.find(c=>c.id===r.clubId).kit.complete,kitResolved(r.clubId));
 }
 assert.equal(archive.clubs.length,92);
 assert.equal(data.clubs.length,92);
@@ -187,7 +189,7 @@ assert.equal(fourth.pendingReviews.length,6);
 for(const e of fourth.pendingReviews){
  const c=data.clubs.find(c=>c.id===e.clubId);assert.ok(c);
  for(const source of e.sources){assert.equal(new URL(source.url).protocol,'https:');assert.ok(source.date===null||source.date<=fourth.checkedAt);}
- if(e.status==='kit_unresolved')assert.equal(c.kit.complete,false);
+ if(e.status==='kit_unresolved')assert.equal(c.kit.complete,kitResolved(e.clubId));
  else if(e.status==='retain_review'){const p=find(e.clubId,e.player);assert.ok(p.review||p.countryReview);}
  else {assert.equal(e.status,'investigate_departure');assert.ok(find(e.clubId,e.player));}
 }
