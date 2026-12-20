@@ -52,7 +52,7 @@ for(const c of data.clubs){
   const role=p.position===0?0:p.position<=3?1:p.position===6?2:3;
   p.profile={rating,passing:bound(rating+[-16,-4,6,0][role]),finishing:bound(rating+[-40,-19,-6,3][role]+scoring),defending:bound(rating+[-12,6,-4,-23][role]),keeping:bound(role===0?rating:rating*.18)};
   // Broad position evidence can refine the game model without overwriting stored positions.
-  if(!['Check role','No source'].includes(p.roleStatus)&&role!==0){
+  if(!p.positionEvidence&&!['Check role','No source'].includes(p.roleStatus)&&role!==0){
    const first=published[0]||p.seasonRole,position=p.publishedPosition||'';
    const wide=/[(][CLR]*[LR][CLR]*[)]/.test(position);
    const adjust=(key,delta)=>p.profile[key]=bound(p.profile[key]+delta);

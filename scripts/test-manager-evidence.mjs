@@ -47,16 +47,16 @@ for(const c of data.clubs){
    assert.equal(p.squadUrl,p.official.url);
    link(p.changeUrl);
   }
-  if(p.previousPosition!==undefined)assert.equal(p.official.role,'M');
+  if(p.previousPosition!==undefined&&!p.positionEvidence)assert.equal(p.official.role,'M');
   if(p.estimates)for(const e of p.estimates){assert.equal(p.value,null);assert.equal(p.etv,null);assert.ok(e.eur>0);link(e.url)}
  }
 }
 assert.equal(db.filter(p=>p.previousShirt).length,24);
-assert.equal(db.filter(p=>p.previousPosition!==undefined).length,3);
+assert.equal(db.filter(p=>p.previousPosition!==undefined).length,9);
 assert.deepEqual(db.filter(p=>p.countryReview).map(p=>p.name).sort(),['Chuba Akpom']);
 assert.equal(db.filter(p=>p.review).length,9);
 assert.equal(db.filter(p=>p.roleStatus==='No source').length,8);
-assert.equal(db.filter(p=>p.roleStatus==='Check role').length,40);
+assert.equal(db.filter(p=>p.roleStatus==='Check role').length,30);
 assert.equal(db.filter(p=>p.estimates?.length).length,77);
 assert.deepEqual(db.filter(p=>p.value==null&&p.etv==null&&!p.estimates?.length).map(p=>p.name).sort(),['George Williams','Jay Snook']);
 const keeper=find('tranmere-rovers','Coniah Boyce-Clarke');

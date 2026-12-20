@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-20",
+  "baseCommit": "6eb1bfb83147b8a3135858c78117a6f5c937e02c",
+  "policy": "Explicit role evidence from current first-party club profiles, statements and match reports can resolve older broad classifications. A game slot is a simplified position mapping, not a scouting assessment. Preserve historical official group and independent role fields. Source dates are separate from access dates; independent match corroboration is identified as such.",
+  "replacements": [],
+  "shirtCorrections": [],
+  "positionReviews": [
+    {
+      "clubId": "man-city",
+      "player": "Matheus Nunes",
+      "shirt": 27,
+      "fromPosition": 1,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "D (R)",
+      "source": {
+        "url": "https://www.mancity.com/news/mens/manchester-city-v-brighton-pl-31-oct-team-news-and-tactics-63929047",
+        "date": "2026-10-31",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.mancity.com/news/mens/matheus-nunes-porto-champions-league-preview-63924377",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-man-city-1212?ssoc=1",
+          "date": "2026-12-12",
+          "kind": "club"
+        }
+      ],
+      "note": "October first-party tactics explicitly right-back and his own stated usual role corroborates. December opponent list includes him as substitute. League squad M is kept as historical classification; retain RB."
+    },
+    {
+      "clubId": "chelsea",
+      "player": "Valentin Barco",
+      "shirt": 4,
+      "fromPosition": 2,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "M, DM (C)",
+      "source": {
+        "url": "https://www.chelseafc.com/en/news/article/valentin-barco-signs-for-chelsea",
+        "date": "2026-08-02",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.chelseafc.com/en/news/article/alonso-highlights-the-quality-and-competitiveness-of-his-midfield-options",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-line-up-vs-man-city-1212?ssoc=1",
+          "date": "2026-12-12",
+          "kind": "club"
+        }
+      ],
+      "note": "Club identifies versatile midfielder and coach confirms central midfield starts. December membership corroborated by substitute list. Simplified CM rather than LB. This selection leaves no dedicated LB in existing sixteen, flag future selection balance; do not invent a replacement."
+    },
+    {
+      "clubId": "brighton",
+      "player": "Mats Wieffer",
+      "shirt": 27,
+      "fromPosition": 6,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "D (R)",
+      "source": {
+        "url": "https://www.brightonandhovealbion.com/media-article/wieffer-im-always-happy-to-play-but-i-prefer-midfield",
+        "date": "2026-11-17",
+        "kind": "club"
+      },
+      "crossChecks": [],
+      "note": "Current season direct player interview explicitly describes return from right-back to central midfield, including preference and preseason discussion. Keep CM; preserve provider D(R) as prior observation."
+    },
+    {
+      "clubId": "fulham",
+      "player": "Alex Iwobi",
+      "shirt": 17,
+      "fromPosition": 6,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "DM (C), M (CL)",
+      "source": {
+        "url": "https://www.fulhamfc.com/teams/men/alex-iwobi",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.fulhamfc.com/news/2026/october/05/fpl-scout-the-fulham-differentials-",
+          "date": "2026-10-05",
+          "kind": "club"
+        }
+      ],
+      "note": "Current club player page explicitly labels #17 attacking midfielder with 2026/27 stats; dated club-published fantasy role corroborates classification only, not a transfer value. Keep CM as coarse attacking midfield mapping; preserve league forward group."
+    },
+    {
+      "clubId": "portsmouth",
+      "player": "Terry Devlin",
+      "shirt": 24,
+      "fromPosition": 1,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (R)",
+      "source": {
+        "url": "https://www.portsmouthfc.co.uk/news/2026/november/16/devlin-pens-new-pompey-deal/",
+        "date": "2026-11-16",
+        "kind": "club"
+      },
+      "crossChecks": [],
+      "note": "Current club contract announcement explicitly identifies him as right-back. FootballTransfers D(R) agrees; keep RB while retaining the historical midfield descriptions."
+    },
+    {
+      "clubId": "luton-town",
+      "player": "Jamie Donley",
+      "shirt": 10,
+      "fromPosition": 7,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M, F (C)",
+      "source": {
+        "url": "https://www.lutontown.co.uk/news/2026/december/19/bishops-starts-and-gore-returns/",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.lutontown.co.uk/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.lutontoday.co.uk/sport/football/luton-town/luton-snap-up-spurs-attacker-who-wilshere-expects-will-make-a-difference-8949270",
+          "date": "2026-08-29",
+          "kind": "independent"
+        }
+      ],
+      "note": "Latest club team news explicitly states Gore replaces Donley in midfield. Club lists #10 under midfield; independent arrival story identifies attacking midfielder. CM is simplified game role, not a claim of permanent tactical position."
+    },
+    {
+      "clubId": "luton-town",
+      "player": "Isaiah Jones",
+      "shirt": 25,
+      "fromPosition": 4,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D, M (R)",
+      "source": {
+        "url": "https://www.lutontown.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.lutontown.co.uk/news/2026/december/19/bishops-starts-and-gore-returns/",
+          "date": "2026-12-19",
+          "kind": "club"
+        }
+      ],
+      "note": "Current club #25 explicitly labelled right-back, December 19 starting lineup confirms membership. Provider lists D/M right. Map to RB; preserve archived winger role."
+    },
+    {
+      "clubId": "mansfield-town",
+      "player": "Jordan Bowery",
+      "shirt": 9,
+      "fromPosition": 7,
+      "toPosition": 3,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "D (CRL)",
+      "source": {
+        "url": "https://www.mansfieldtown.net/news/2026/december/12/team-news--stags-v-wycombe/",
+        "date": "2026-12-12",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.mansfieldtown.net/teams/Under-18s/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.mansfieldtown.net/teams/first-team/jordanbowery",
+          "date": null,
+          "kind": "club"
+        }
+      ],
+      "note": "Dated club starting XI names him in defence beside Ryan Sweeney and Deji Oshilaja; current first-team section includes #9 under defenders and club profile includes defensive statistics. Centre-back selected rather than historical striker."
+    },
+    {
+      "clubId": "crewe-alexandra",
+      "player": "Joel Tabiner",
+      "shirt": 11,
+      "fromPosition": 7,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (CR)",
+      "source": {
+        "url": "https://www.crewealex.net/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://theanalyst.com/players/2831/joel-tabiner",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.salfordcityfc.co.uk/news/2026/december/18/highlights-crewe-alexandra-1-1-salford-city/",
+          "date": "2026-12-18",
+          "kind": "club"
+        }
+      ],
+      "note": "Current club #11 explicitly central midfielder; Opta describes midfielder and December 17 league appearance, opponent highlights corroborate fixture date only. Opta inconsistent appearance/minute totals are not used for calibration."
+    },
+    {
+      "clubId": "swindon-town",
+      "player": "Tom Nichols",
+      "shirt": 7,
+      "fromPosition": 7,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "AM, M (C)",
+      "source": {
+        "url": "https://www.swindontownfc.co.uk/teams/u18-team/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://theanalyst.com/players/2338/tom-nichols",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club teams page first-team section explicitly #7 central midfielder/captain; independent current season league match record last appearance December 1. Provider AM/M(C) agrees. Keep no performance calibration from aggregate minutes."
+    }
+  ],
+  "pendingReviews": [
+    {
+      "clubId": "crawley-town",
+      "player": "Justin Ferizaj",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://farnboroughfc.co.uk/2026/12/welcome-to-farnborough-justin-ferizaj/",
+          "date": "2026-12-18",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.crawleytownfc.com/teams/",
+          "date": null,
+          "kind": "club"
+        }
+      ],
+      "note": "Confirmed three-week festive loan to Farnborough; not permanent exit. Crawley list has duplicate #20; do not resolve number or remove selection without a season-scope decision and return evidence."
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Lewis Freestone",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.stevenagefc.com/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.skysports.com/football/stevenage-vs-stockport-county/teams/7849687133705781232",
+          "date": "2026-12-12",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.stevenagefootballarchive.co.uk/matchdetails.php?id=4329",
+          "date": "2026-08-07",
+          "kind": "independent"
+        }
+      ],
+      "note": "Independent dated sheets contradict club directory; December Stockport sheet identifies Phillips #8 and #16 as K Casey, August archive confirms original #6/#8. Retain original numbers pending first-party numbered sheet."
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Daniel Phillips",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.stevenagefc.com/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.skysports.com/football/stevenage-vs-stockport-county/teams/7849687133705781232",
+          "date": "2026-12-12",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.stevenagefootballarchive.co.uk/matchdetails.php?id=4329",
+          "date": "2026-08-07",
+          "kind": "independent"
+        }
+      ],
+      "note": "Independent dated sheets contradict club directory; December Stockport sheet identifies Phillips #8 and #16 as K Casey, August archive confirms original #6/#8. Retain original numbers pending first-party numbered sheet."
+    },
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Ruben Rodrigues",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.bwfc.co.uk/news/ruben-rolls",
+          "date": "2026-08-20",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.sofascore.com/football/player/ruben-rodrigues/946563",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club contract confirms midfield/2028 and injury in August; independent current #20 differs from archived #27. Await dated first-party numbered sheet."
+    },
+    {
+      "clubId": "preston-north-end",
+      "player": "Thierry Small",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.pnefc.net/teams/first-team/thierrysmall",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.pnefc.net/teams/",
+          "date": null,
+          "kind": "club"
+        }
+      ],
+      "note": "Club profile calls wing-back/winger, directory #26 conflicts with earlier dated #11. Retain position/number review until numbered formation evidence."
+    },
+    {
+      "clubId": "swansea-city",
+      "player": "Joseph Opoku",
+      "status": "investigate_role",
+      "sources": [
+        {
+          "url": "https://theanalyst.com/players/18990/joseph-opoku",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Opta confirms Joseph Amankwaah Opoku, Ghana, attacker, December league play; no first-party current number/role retrieved. Do not silently change."
+    }
+  ]
+}
