@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-20",
+  "baseCommit": "78fff0205a3fe25f886b61f1b1c407d537c145ae",
+  "sourcePack": "data/roster-reconciliation-w-2026-12-06.json",
+  "summary": {
+    "shirtCorrections": 6,
+    "replacements": 8
+  },
+  "notes": [
+    "Separate preview export only; original master and original historical audit remain unchanged.",
+    "Unknown market valuations and statistics are null; positional codes are editorial approximations. Lewis Miller number 33 is an independent season roster finding; official December return evidence confirms his membership only.",
+    "Greg Docherty was released and subsequently signed by Preston, not a direct transfer."
+  ],
+  "entries": [
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Lewis Miller",
+      "expectedShirt": 12,
+      "originalFlag": {
+        "clubId": "blackburn-rovers",
+        "player": "Lewis Miller",
+        "shirt": 12,
+        "stored": 12,
+        "sourceValue": 33,
+        "kind": "shirt",
+        "sourceUrl": "https://www.rovers.co.uk/news/2026/november/29/-he-s-chomping-at-the-bit----miller-closing-in-on-a-rovers-return/",
+        "note": "Club injury update of 29 November explicitly identifies Miller as number 33; season roster corroborates."
+      },
+      "operation": "shirt",
+      "newShirt": 33,
+      "evidenceUrls": [
+        "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+        "https://www.youtube.com/watch?v=h4rnQFEMbUA"
+      ],
+      "qualification": "Season roster confirms 33; official December return video confirms club membership but does not establish shirt."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Andri Gudjohnsen",
+      "expectedShirt": 11,
+      "originalFlag": {
+        "clubId": "blackburn-rovers",
+        "player": "Andri Gudjohnsen",
+        "shirt": 11,
+        "stored": 11,
+        "sourceValue": 9,
+        "kind": "shirt",
+        "sourceUrl": "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+        "note": "Season roster assigns number 9, not the stored number 11."
+      },
+      "operation": "shirt",
+      "newShirt": 9,
+      "evidenceUrls": [
+        "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+        "https://blackburnrovnews.co.uk/squad"
+      ],
+      "qualification": "Current-season squad sources agree."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Sidnei Tavares",
+      "expectedShirt": 8,
+      "originalFlag": {
+        "clubId": "blackburn-rovers",
+        "player": "Sidnei Tavares",
+        "shirt": 8,
+        "kind": "membership",
+        "reviewStatus": "loan_away_review",
+        "reason": "Club loan roundup reports Tavares playing for Wisla Plock on loan; review the stale Blackburn slot.",
+        "sourceUrl": "https://www.rovers.co.uk/news/2026/november/23/loan-rovers--houghton-nets-his-first-senior-goal-/"
+      },
+      "operation": "replace",
+      "destination": "Wisla Plock",
+      "departureType": "loan",
+      "departureSource": "https://uk.sports.yahoo.com/news/blackburn-rovers-create-more-squad-100845932.html",
+      "replacement": {
+        "player": "Sam Morsy",
+        "shirt": 8,
+        "nationality": "Egypt",
+        "group": "Midfielder",
+        "position": 6,
+        "age": 35,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+        "https://www.rovers.co.uk/news/2026/december/08/team-news--rovers-v-norwich-city/",
+        "https://blackburnrovnews.co.uk/squad"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "blackburn-rovers",
+      "player": "Axel Henriksson",
+      "expectedShirt": 18,
+      "originalFlag": {
+        "clubId": "blackburn-rovers",
+        "player": "Axel Henriksson",
+        "shirt": 18,
+        "kind": "membership",
+        "reviewStatus": "loan_away_review",
+        "reason": "Club loan roundup reports Henriksson playing for Randers on loan; review the stale Blackburn slot.",
+        "sourceUrl": "https://www.rovers.co.uk/news/2026/november/23/loan-rovers--houghton-nets-his-first-senior-goal-/"
+      },
+      "operation": "replace",
+      "destination": "Randers",
+      "departureType": "loan",
+      "departureSource": "https://randersfc.dk/nyheder-superliga/2026/august/randers-fc-henter-axel-henriksson",
+      "replacement": {
+        "player": "Jayden Fevrier",
+        "shirt": 11,
+        "nationality": "England",
+        "group": "Midfielder",
+        "position": 4,
+        "age": 23,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://footballsquads.co.uk/eng/2026-2027/flcham/blackbrn.htm",
+        "https://www.rovers.co.uk/news/2026/december/08/team-news--rovers-v-norwich-city/",
+        "https://blackburnrovnews.co.uk/squad"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "burnley",
+      "player": "Maxime Esteve",
+      "expectedShirt": 5,
+      "originalFlag": {
+        "clubId": "burnley",
+        "player": "Maxime Esteve",
+        "shirt": 5,
+        "kind": "membership",
+        "reviewStatus": "transfer_away_review",
+        "reason": "Official 17 July announcement confirms permanent transfer to RB Leipzig.",
+        "sourceUrl": "https://www.burnleyfootballclub.com/media-article/esteve-joins-rb-leipzig"
+      },
+      "operation": "replace",
+      "destination": "RB Leipzig",
+      "departureType": "permanent",
+      "departureSource": "https://www.burnleyfootballclub.com/media-article/esteve-joins-rb-leipzig",
+      "replacement": {
+        "player": "Anel Ahmedhodzic",
+        "shirt": 15,
+        "nationality": "Bosnia and Herzegovina",
+        "group": "Defender",
+        "position": 3,
+        "age": 27,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/burnley.htm",
+        "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647504"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "burnley",
+      "player": "Florentino Luis",
+      "expectedShirt": 16,
+      "originalFlag": {
+        "clubId": "burnley",
+        "player": "Florentino Luis",
+        "shirt": 16,
+        "kind": "membership",
+        "reviewStatus": "transfer_away_review",
+        "reason": "Official 4 August announcement confirms permanent transfer to Ipswich.",
+        "sourceUrl": "https://www.burnleyfootballclub.com/media-article/florentino-joins-ipswich-town"
+      },
+      "operation": "replace",
+      "destination": "Ipswich Town",
+      "departureType": "permanent",
+      "departureSource": "https://www.burnleyfootballclub.com/media-article/florentino-joins-ipswich-town",
+      "replacement": {
+        "player": "Reo Hatate",
+        "shirt": 5,
+        "nationality": "Japan",
+        "group": "Midfielder",
+        "position": 6,
+        "age": 29,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/burnley.htm",
+        "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647504"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "burnley",
+      "player": "Zian Flemming",
+      "expectedShirt": 19,
+      "originalFlag": {
+        "clubId": "burnley",
+        "player": "Zian Flemming",
+        "shirt": 19,
+        "kind": "membership",
+        "reviewStatus": "transfer_away_review",
+        "reason": "Official 1 September announcement confirms permanent transfer to Ipswich.",
+        "sourceUrl": "https://www.burnleyfootballclub.com/media-article/flemming-departs-for-ipswich-town"
+      },
+      "operation": "replace",
+      "destination": "Ipswich Town",
+      "departureType": "permanent",
+      "departureSource": "https://www.burnleyfootballclub.com/media-article/flemming-departs-for-ipswich-town",
+      "replacement": {
+        "player": "Largie Ramazani",
+        "shirt": 19,
+        "nationality": "Belgium",
+        "group": "Forward",
+        "position": 4,
+        "age": 25,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/burnley.htm",
+        "https://www.fotmob.com/en-GB/matches/burnley-vs-stoke-city/2smptk"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "burnley",
+      "player": "Lyle Foster",
+      "expectedShirt": 9,
+      "originalFlag": {
+        "clubId": "burnley",
+        "player": "Lyle Foster",
+        "shirt": 9,
+        "kind": "membership",
+        "reviewStatus": "loan_away_review",
+        "reason": "Official 3 September announcement confirms loan to Houston Dynamo until June 2027.",
+        "sourceUrl": "https://www.burnleyfootballclub.com/media-article/foster-makes-houston-dynamo-move"
+      },
+      "operation": "replace",
+      "destination": "Houston Dynamo",
+      "departureType": "loan",
+      "departureSource": "https://www.houstondynamofc.com/news/houston-dynamo-fc-sign-premier-league-forward-lyle-foster-on-loan",
+      "replacement": {
+        "player": "Andreas Hountondji",
+        "shirt": 17,
+        "nationality": "Benin",
+        "group": "Forward",
+        "position": 7,
+        "age": 24,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/burnley.htm",
+        "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647504"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Josh Edwards",
+      "expectedShirt": 16,
+      "originalFlag": {
+        "clubId": "charlton-athletic",
+        "player": "Josh Edwards",
+        "shirt": 16,
+        "stored": 16,
+        "sourceValue": 3,
+        "kind": "shirt",
+        "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+        "note": "Season roster assigns number 3; stored number 16 now identifies Timothy Ouma."
+      },
+      "operation": "shirt",
+      "newShirt": 3,
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+        "https://charltonnews.co.uk/squad"
+      ],
+      "qualification": "Current-season squad sources agree."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Harvey Knibbs",
+      "expectedShirt": 41,
+      "originalFlag": {
+        "clubId": "charlton-athletic",
+        "player": "Harvey Knibbs",
+        "shirt": 41,
+        "stored": 41,
+        "sourceValue": 8,
+        "kind": "shirt",
+        "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+        "note": "Season roster assigns number 8 rather than 41."
+      },
+      "operation": "shirt",
+      "newShirt": 8,
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+        "https://charltonnews.co.uk/squad"
+      ],
+      "qualification": "Current-season squad sources agree."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "expectedShirt": 10,
+      "originalFlag": {
+        "clubId": "charlton-athletic",
+        "player": "Greg Docherty",
+        "shirt": 10,
+        "kind": "membership",
+        "reviewStatus": "transfer_away_review",
+        "reason": "Season roster reports departure to Preston North End; contemporaneous Preston reporting corroborates November signing.",
+        "sourceUrl": "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm"
+      },
+      "operation": "replace",
+      "destination": "Preston North End",
+      "departureType": "released_then_signed",
+      "departureSource": "https://www.lep.co.uk/sport/football/preston-north-end/preston-transfer-news-greg-docherty-9331802",
+      "replacement": {
+        "player": "Timothy Ouma",
+        "shirt": 16,
+        "nationality": "Kenya",
+        "group": "Midfielder",
+        "position": 6,
+        "age": 22,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://www.footballsquads.co.uk/eng/2026-2027/flcham/charlton.htm",
+        "https://charltonnews.co.uk/squad",
+        "https://www.cafc.co.uk/news/timothy-ouma-joins-addicks"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Bobby Clark",
+      "expectedShirt": 42,
+      "originalFlag": {
+        "clubId": "derby-county",
+        "player": "Bobby Clark",
+        "shirt": 42,
+        "stored": 42,
+        "sourceValue": 8,
+        "kind": "shirt",
+        "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+        "note": "Official 7 August squad number announcement assigns number 8."
+      },
+      "operation": "shirt",
+      "newShirt": 8,
+      "evidenceUrls": [
+        "https://www.dcfc.co.uk/teams",
+        "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed"
+      ],
+      "qualification": "Current-season squad sources agree."
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Corey Blackett-Taylor",
+      "expectedShirt": 11,
+      "originalFlag": {
+        "clubId": "derby-county",
+        "player": "Corey Blackett-Taylor",
+        "shirt": 11,
+        "stored": 11,
+        "sourceValue": 33,
+        "kind": "shirt",
+        "sourceUrl": "https://www.dcfc.co.uk/news/2026/08/squad-news-squad-numbers-for-202627-season-confirmed",
+        "note": "Official 7 August squad number announcement assigns number 33."
+      },
+      "operation": "shirt",
+      "newShirt": 33,
+      "evidenceUrls": [
+        "https://www.dcfc.co.uk/teams",
+        "https://www.sofascore.com/football/player/corey-blackett-taylor/817573"
+      ],
+      "qualification": "Current-season squad sources agree."
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Liam Thompson",
+      "expectedShirt": 16,
+      "originalFlag": {
+        "clubId": "derby-county",
+        "player": "Liam Thompson",
+        "shirt": 16,
+        "kind": "membership",
+        "reviewStatus": "transfer_away_review",
+        "reason": "Mansfield Town club preview confirms Thompson is receiving treatment as a Stags player; Derby reported his departure in August.",
+        "sourceUrl": "https://www.mansfieldtown.net/news/2026/december/03/preview--colchester-v-stags/"
+      },
+      "operation": "replace",
+      "destination": "Mansfield Town",
+      "departureType": "permanent",
+      "departureSource": "https://theanalyst.com/players/776/liam-thompson",
+      "replacement": {
+        "player": "Filip Bilbija",
+        "shirt": 13,
+        "nationality": "Germany",
+        "group": "Midfielder",
+        "position": 6,
+        "age": 26,
+        "marketValueM": null,
+        "minutes": null,
+        "goals": null,
+        "assists": null
+      },
+      "evidenceUrls": [
+        "https://www.dcfc.co.uk/teams/player/filip-bilbija",
+        "https://www.dcfc.co.uk/news/2026/12/team-news-middlesbrough-vs-derby-county-202627"
+      ],
+      "qualification": "Membership and shirt supported; game position is a provisional role mapping, not verified skill or market data."
+    }
+  ]
+}
