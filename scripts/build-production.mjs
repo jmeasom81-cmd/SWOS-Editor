@@ -37,10 +37,12 @@ const steps = [
   "scripts/test-development-status.mjs",
   "scripts/build-game-qa.mjs",
   "scripts/test-game-qa.mjs",
-  "scripts/build-web-analytics.mjs",
-  "scripts/test-web-analytics.mjs",
   "scripts/test-championship-corrections.mjs",
-  "scripts/apply-championship-corrections.mjs"
+  "scripts/apply-championship-corrections.mjs",
+  "scripts/build-modern-database.mjs",
+  "scripts/test-modern-database.mjs",
+  "scripts/build-web-analytics.mjs",
+  "scripts/test-web-analytics.mjs"
 ];
 for (const file of steps) {
  console.log('[SWOS build] '+file);
