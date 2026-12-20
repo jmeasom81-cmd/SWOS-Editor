@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-18",
+  "baseCommit": "c44e9e8bfb91a0258322361286006aafa1a709df",
+  "policy": "First-party membership and broad role evidence only; historical editor data and existing careers untouched. September transfers missed by historical reviews are separately labelled discoveredDeparture with null outgoing review. New selection role can change to improve slot balance, not to misrepresent the replacement. Published EUR ETVs are model estimates, not transfer fees. Source dates distinct from access dates. Football country is sporting affiliation, not legal citizenship.",
+  "replacements": [
+    {
+      "clubId": "leicester-city",
+      "outgoing": {
+        "name": "Wout Faes",
+        "shirt": 3,
+        "position": 3,
+        "gbpMillions": 8.463,
+        "nationality": "Belgium",
+        "review": null
+      },
+      "incoming": {
+        "name": "Harry Souttar",
+        "shirt": 15,
+        "position": 3,
+        "nationality": "Australia",
+        "age": 28
+      },
+      "squad": {
+        "url": "https://www.lcfc.com/media-article/team-news-leicester-city-vs-sheffield-wednesday-sky-bet-league-one",
+        "date": "2026-12-10"
+      },
+      "countryRole": {
+        "url": "https://www.lcfc.com/player-detail-statistics-defender/194190",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.lcfc.com/media-article/team-news-leicester-city-vs-sheffield-wednesday-sky-bet-league-one",
+        "date": "2026-12-10"
+      },
+      "departure": {
+        "url": "https://www.lcfc.com/media-article/leicester-city-wout-faes-departs-lcfc-for-shabab-alahli-dubai-fc-september-2026",
+        "date": "2026-09-28"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.lcfc.com/media-article/leicester-city-internationals-lcfc-harry-souttar-australia-christian-mcfarlane-england-u20",
+          "date": "2026-11-13"
+        },
+        {
+          "url": "https://www.lcfc.com/media-article/leicester-city-lcfc-men-league-one-squad-numbers",
+          "date": "2026-08-14"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 2100000,
+        "role": "D (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/leicester",
+        "checkedAt": "2026-12-18",
+        "providerDate": "2026-11-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/harry-souttar",
+        "classification": "model_estimate"
+      },
+      "note": "Club confirms Faes permanent departure after archived September 19 lineup. Souttar starts #15 December 10; club profile and Australia international report confirm CB, sporting affiliation and 22 October 1998 DOB. Matching individual estimated value dated 1 November (team observation date differs).",
+      "discoveredDeparture": true
+    },
+    {
+      "clubId": "southampton",
+      "outgoing": {
+        "name": "Taylor Harwood-Bellis",
+        "shirt": 6,
+        "position": 3,
+        "gbpMillions": 20,
+        "nationality": "England",
+        "review": null
+      },
+      "incoming": {
+        "name": "Zach Abbott",
+        "shirt": 6,
+        "position": 3,
+        "nationality": "England",
+        "age": 20
+      },
+      "squad": {
+        "url": "https://www.southamptonfc.com/en/teams/mens-team",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.southamptonfc.com/en/news/article/abbott-available-for-lincoln-trip",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.southamptonfc.com/en/news/article/report-saints-suffer-heavy-defeat-in-cardiff",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.southamptonfc.com/en/news/article/harwood-bellis-completes-villa-move",
+        "date": "2026-09-01"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.southamptonfc.com/en/news/article/abbott-arrives-as-saints-seal-deadline-day-loan-deal",
+          "date": "2026-09-01"
+        },
+        {
+          "url": "https://www.southamptonfc.com/en/news/article/report-burnley-strike-late-to-snatch-a-point",
+          "date": "2026-12-09"
+        },
+        {
+          "url": "https://www.skysports.com/football/cardiff-city-vs-southampton/teams/6955342574911502232",
+          "date": "2026-12-12"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 5400000,
+        "role": "D (CR)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/southampton",
+        "checkedAt": "2026-12-18",
+        "providerDate": null,
+        "dateSource": null,
+        "classification": "model_estimate"
+      },
+      "note": "Harwood-Bellis transferred permanently. Abbott occupies #6 on the current first-team list and is named starter on December 9 and 12. England U21 affiliation; 20 at September signing. Individual 1 November €5.3m differs from €5.4m current team observation; no provider date attached.",
+      "discoveredDeparture": true
+    },
+    {
+      "clubId": "southampton",
+      "outgoing": {
+        "name": "Cameron Archer",
+        "shirt": 19,
+        "position": 7,
+        "gbpMillions": 7,
+        "nationality": "England",
+        "review": null
+      },
+      "incoming": {
+        "name": "James Ward-Prowse",
+        "shirt": 30,
+        "position": 6,
+        "nationality": "England",
+        "age": 32
+      },
+      "squad": {
+        "url": "https://www.southamptonfc.com/en/news/article/ward-prowse-saints-connection-never-left-me",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.englandfootball.com/england/mens-senior-team/squad/james-ward-prowse",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.southamptonfc.com/en/news/article/report-saints-suffer-heavy-defeat-in-cardiff",
+        "date": "2026-12-12"
+      },
+      "departure": {
+        "url": "https://www.aja.fr/archer-nouvelle-fleche-de-laja/",
+        "date": "2026-09-01"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.southamptonfc.com/en/teams/mens-team",
+          "date": null
+        },
+        {
+          "url": "https://www.southamptonfc.com/en/news/article/ward-prowse-returns-home",
+          "date": "2026-08-28"
+        },
+        {
+          "url": "https://www.aja.fr/la-stat-archer-dans-les-pas-de-benjani/",
+          "date": "2026-10-27"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 2000000,
+        "role": "M, DM (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/southampton",
+        "checkedAt": "2026-12-18",
+        "providerDate": "2026-12-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/james-wardprowse/transfer-history",
+        "classification": "model_estimate"
+      },
+      "note": "Auxerre confirms season loan without purchase option, plus October appearances. Ward-Prowse returned permanently and is #30; started as captain December 12. England FA profile 1 Nov 1994. Selection decision: retain three other centre-forwards and select a currently starting CM rather than pretend he is a striker. Individual model estimate matches team amount on 1 December.",
+      "discoveredDeparture": true
+    },
+    {
+      "clubId": "milton-keynes-dons",
+      "outgoing": {
+        "name": "Nathaniel Mendez-Laing",
+        "shirt": 11,
+        "position": 5,
+        "gbpMillions": 0.25,
+        "nationality": "Guatemala",
+        "review": "departure_review"
+      },
+      "incoming": {
+        "name": "Rushian Hepburn-Murphy",
+        "shirt": 29,
+        "position": 5,
+        "nationality": "England",
+        "age": null
+      },
+      "squad": {
+        "url": "https://www.mkdons.com/teams/staff/",
+        "date": null
+      },
+      "countryRole": {
+        "url": "https://www.thefa.com/news/2016/nov/04/england-u19s-squad-named-for-euro-qualifiers-041116",
+        "date": "2016-11-04"
+      },
+      "datedMembership": {
+        "url": "https://www.mkdons.com/news/2026/december/10/warne-previews-cambridge/",
+        "date": "2026-12-10"
+      },
+      "departure": {
+        "url": "https://www.mkdons.com/news/2026/october/09/news---mendez-laing-departs-by-mutual-consent/",
+        "date": "2026-10-09"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.mkdons.com/news/2026/november/28/team-news--notts-county/",
+          "date": "2026-11-28"
+        },
+        {
+          "url": "https://www.mkdons.com/news/2026/september/25/club---dons-digest/",
+          "date": "2026-09-25"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 200000,
+        "role": "F (C), AM (L)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/milton",
+        "checkedAt": "2026-12-18",
+        "providerDate": "2026-10-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/rushian-hepburnmurphy/transfer-history",
+        "classification": "model_estimate"
+      },
+      "note": "Contract termination confirmed. Current club #29 winger, England youth affiliation. Provider also lists left attacking midfielder; this wide slot preserves squad balance. Injury confirmed in November and discussed December 10, not assumed currently fit. Age left unknown. Individual model estimate matches team amount at 1 October.",
+      "officialGroup": "F"
+    }
+  ],
+  "shirtCorrections": [],
+  "roleObservations": [
+    {
+      "clubId": "burnley",
+      "player": "Max Weiss",
+      "publishedName": "Max Weiss",
+      "shirt": 1,
+      "role": "G",
+      "country": "Germany",
+      "squad": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647498",
+        "date": "2026-12-12"
+      },
+      "roleEvidence": {
+        "url": "https://www.burnleyfootballclub.com/player-profile/518030",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647498",
+        "date": "2026-12-12"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.burnleyfootballclub.com/media-article/2026-27-squad-numbers-confirmed",
+          "date": "2026-08-07"
+        }
+      ],
+      "note": "Official profile lists goalkeeper, German youth international, December sheet confirms #1."
+    },
+    {
+      "clubId": "sheffield-united",
+      "player": "Ollie Arblaster",
+      "publishedName": "Oliver Arblaster",
+      "shirt": 4,
+      "role": "M",
+      "country": null,
+      "squad": {
+        "url": "https://www.sufc.co.uk/teams/",
+        "date": null
+      },
+      "roleEvidence": {
+        "url": "https://www.sufc.co.uk/teams/",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.burnleyfootballclub.com/media-article/match-report-sheffield-united-burnley-2026",
+        "date": "2026-12-12"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.burnleyfootballclub.com/match-centre-lineup?gameId=2647498",
+          "date": "2026-12-12"
+        },
+        {
+          "url": "https://www.sufc.co.uk/news/2026/december/12/blades-v-burnley/",
+          "date": "2026-12-12"
+        }
+      ],
+      "note": "Official club uses Oliver, opponent report Ollie. Club #4 midfielder and both club reports confirm December play; conflicting score in Sheffield live headline is not used."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Lakyle Samuel",
+      "publishedName": "Lakyle Samuel",
+      "shirt": 2,
+      "role": "D",
+      "country": "England",
+      "squad": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf",
+        "date": "2026-09-26"
+      },
+      "roleEvidence": {
+        "url": "https://www.mancity.com/players/lakyle-samuel",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf",
+        "date": "2026-09-26"
+      },
+      "crossChecks": [
+        {
+          "url": "https://theanalyst.com/players/6877/lakyle-samuel",
+          "date": null
+        }
+      ],
+      "note": "Parent club confirms August 2026 Exeter loan, England, centre-back/right-back. Opponent club official dated sheet confirms #2; Opta latest December match corroborates membership, inconsistent minutes not calibrated."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Jack Taylor",
+      "publishedName": "Jack Taylor",
+      "shirt": 6,
+      "role": "D",
+      "country": null,
+      "squad": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf",
+        "date": "2026-09-26"
+      },
+      "roleEvidence": {
+        "url": "https://www.suttonunited.net/official-jack-taylor-completes-stevenage-move/",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf",
+        "date": "2026-09-26"
+      },
+      "crossChecks": [
+        {
+          "url": "https://grecianarchive.exeter.ac.uk/items/show/22994",
+          "date": null
+        }
+      ],
+      "note": "Former club identifies centre-back, archive records September Exeter loan from Stevenage. Opponent September first-team numbered sheet confirms #6. No claim of December registration."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Harry Kite",
+      "publishedName": "Harry Kite",
+      "shirt": 14,
+      "role": "M",
+      "country": null,
+      "squad": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf",
+        "date": "2026-09-26"
+      },
+      "roleEvidence": {
+        "url": "https://trurocity.co.uk/player/harry-kite/",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf",
+        "date": "2026-09-26"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.soccerbase.com/players/player.sd?player_id=107530&season_id=159",
+          "date": null
+        }
+      ],
+      "note": "Prior club profile identifies midfielder. September official matchday bench #14, independent season record confirms August return. Truro profile is historical, not current membership."
+    },
+    {
+      "clubId": "afc-wimbledon",
+      "player": "Daniel Sweeney",
+      "publishedName": "Dan Sweeney",
+      "shirt": 26,
+      "role": "D",
+      "country": null,
+      "squad": {
+        "url": "https://www.afcwimbledon.co.uk/teams/",
+        "date": null
+      },
+      "roleEvidence": {
+        "url": "https://www.afcwimbledon.co.uk/teams/",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.afcwimbledon.co.uk/news/2026/december/07/craig-cope-offers-injury-update/",
+        "date": "2026-12-07"
+      },
+      "crossChecks": [],
+      "note": "Club #26 centre-back and injury update as of December 7; no assumption of fit/current appearance."
+    },
+    {
+      "clubId": "west-bromwich-albion",
+      "player": "Jimmy Morgan",
+      "publishedName": "Jimmy-Jay Morgan",
+      "shirt": 11,
+      "role": "F",
+      "country": "England",
+      "squad": {
+        "url": "https://cdn.wba.co.uk/sites/default/files/2026-08/Burnley%20Teamsheet.pdf",
+        "date": "2026-08-26"
+      },
+      "roleEvidence": {
+        "url": "https://www.chelseafc.com/en/news/article/jimmy-jay-morgan-seals-loan-switch",
+        "date": null
+      },
+      "datedMembership": {
+        "url": "https://www.northeurope.englandfootball.com/articles/2026/Nov/09/updates-to-england-youth-squads-for-november-fixtures-20261109",
+        "date": "2026-11-15"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.chelseafc.com/en/news/article/jimmy-jay-morgan-joins-west-bromwich-albion?ssoc=1",
+          "date": null
+        },
+        {
+          "url": "https://theanalyst.com/players/5528/jimmy-jay-morgan",
+          "date": null
+        }
+      ],
+      "note": "Club printed date is August 26 but weekday is inconsistent; retain date as printed and latest FA November club affiliation and England U20 withdrawal. Ex-Chelsea identifies striker. Ireland approach is not a completed switch."
+    }
+  ],
+  "countryCorrections": [
+    {
+      "clubId": "brentford",
+      "player": "Rico Henry",
+      "from": "England",
+      "to": "Jamaica",
+      "source": {
+        "url": "https://pre-prod.brentfordfc.com/en/news/international-round-up-hungary-2-republic-of-ireland-3-world-cup-2026-play-offs-caoimhin-kelleher-nathan-collins",
+        "date": "2025-11-17"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.brentfordfc.com/en/news/club-news-brentford-v-arsenal-premier-league-matchday-programme-rico-henry",
+          "date": "2026-02-10"
+        },
+        {
+          "url": "https://www.premierleague.com/en/clubs/94/brentford/squad",
+          "date": null
+        }
+      ],
+      "note": "Brentford confirms senior Jamaica debut, corroborated by current PL country classification. Preserve archive England and use Jamaica sporting affiliation in new careers only."
+    }
+  ],
+  "pendingReviews": [
+    {
+      "clubId": "ipswich",
+      "player": "Chuba Akpom",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.premierleague.com/en/players/147675/chuba-akpom/career",
+          "date": null
+        },
+        {
+          "url": "https://newtelegraphng.com/akpom-reaffirms-desire-to-play-for-nigeria/",
+          "date": "2025-01-31"
+        }
+      ],
+      "note": "Player has stated wish/switch to Nigeria, league lists England; no association-confirmed senior affiliation/clearance found, retain Nigeria and review."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Kieran Wilson",
+      "status": "investigate_departure",
+      "sources": [
+        {
+          "url": "https://www.sofascore.com/football/player/kieran-wilson/1944796",
+          "date": null
+        },
+        {
+          "url": "https://trurocity.co.uk/player/kieran-wilson/",
+          "date": null
+        }
+      ],
+      "note": "Sofascore points to Hull U21; archived #37 and official previous Truro loan do not prove current departure. Need Hull/Exeter confirmation before replacement."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.footballwebpages.co.uk/match/2026-2027/championship/charlton-athletic/birmingham-city/568094",
+          "date": "2026-12-05"
+        },
+        {
+          "url": "https://www.lcfc.com/media-article/oliver-skipp-charlton-athletic-cafc-loan-leicester-city-lcfc",
+          "date": "2026-09-02"
+        }
+      ],
+      "note": "Skipp #34 and Edwards #3 corroborated independent match sheet, still no first-party numbered sheet."
+    },
+    {
+      "clubId": "york-city",
+      "status": "kit_unresolved",
+      "sources": [
+        {
+          "url": "https://yorkcityfootballclubstore.co.uk/products/2026-27-adult-replica-home-playing-shorts",
+          "date": null
+        },
+        {
+          "url": "https://yorkcityfootballclubstore.co.uk/collections/home-kit",
+          "date": null
+        }
+      ],
+      "note": "Official season-specific product but text lacks colour; image link retrieval inconsistent; no palette change."
+    },
+    {
+      "clubId": "walsall",
+      "status": "kit_unresolved",
+      "sources": [
+        {
+          "url": "https://www.themillers.co.uk/news/2026/december/10/matchday-information---walsall/",
+          "date": "2026-12-10"
+        }
+      ],
+      "note": "Opponent kit guide confirms blue alternate strip, not usual home strip; leave home gaps."
+    },
+    {
+      "clubId": "stevenage",
+      "status": "kit_unresolved",
+      "sources": [
+        {
+          "url": "https://stevenagefcshop.com/products/home-socks-adult-26-27",
+          "date": null
+        },
+        {
+          "url": "https://stevenagefcshop.com/collections/home-kit",
+          "date": null
+        }
+      ],
+      "note": "Season-specific adult product images unavailable in retrieval; no textual colours."
+    }
+  ],
+  "performanceObservations": [
+    {
+      "clubId": "burnley",
+      "player": "Max Weiss",
+      "source": {
+        "url": "https://www.burnleyfootballclub.com/player-profile/518030",
+        "date": null
+      },
+      "checkedAt": "2026-12-18",
+      "season": "2026/27",
+      "competitionScope": null,
+      "appearances": 13,
+      "minutes": 1170,
+      "starts": 13,
+      "calibrationEligible": false,
+      "note": "Season label only, competition scope unclear; no compatible keeper metrics verified."
+    },
+    {
+      "clubId": "leicester-city",
+      "player": "Harry Souttar",
+      "source": {
+        "url": "https://www.lcfc.com/player-detail-statistics-defender/194190",
+        "date": null
+      },
+      "checkedAt": "2026-12-18",
+      "season": "2026/27",
+      "competitionScope": null,
+      "appearances": 16,
+      "minutes": 1415,
+      "tackles": 17,
+      "clearances": 129,
+      "calibrationEligible": false,
+      "note": "Current profile snapshot, no explicit competition scope; no normalized skill calibration."
+    }
+  ]
+}

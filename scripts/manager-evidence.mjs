@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const read=file=>JSON.parse(fs.readFileSync('data/'+file+'.json','utf8'));
 const pack=read('manager-squads-2026-12-16');
 const stats=read('manager-performance-2026-12-16');
-export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m','database-evidence-2026-12-17-batch-n'];
+export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m','database-evidence-2026-12-17-batch-n','database-evidence-2026-12-18-batch-o'];
 export const rosterPacks=rosterFiles.map(read);
 export const currentRoster={replacements:rosterPacks.flatMap(p=>p.replacements)};
 const observations=read('valuation-observations-2026-12-15');
@@ -20,14 +20,17 @@ for(const club of pack.clubs){
 // Current roster evidence is independent of the historical squad snapshot.
 const replacements=new Map();
 const numberCorrections=new Map();
+const roleObservations=new Map();
+const countryCorrections=new Map();
 for(const batch of rosterPacks){
 const sourceOK=s=>s&&typeof s.url==='string'&&new URL(s.url).protocol==='https:'&&(s.date===null||(/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date<=batch.checkedAt));
 if(batch.season!=='2026/27'||batch.schemaVersion!==1)throw Error('Current roster evidence schema');
 for(const entry of batch.replacements){
  const {clubId,outgoing,incoming,squad,countryRole,datedMembership,departure,crossChecks,etv}=entry;
  const k=key(clubId,outgoing.name),target=key(clubId,incoming.name);
- const role=['G','D','D','D','M','M','M','F'][incoming.position];
- if(replacements.has(k)||targets.has(target)||!outgoing.review||incoming.name===outgoing.name||!role||
+ const role=entry.officialGroup??['G','D','D','D','M','M','M','F'][incoming.position];
+ const allowed=['G','D','D','D','MF','MF','M','F'][incoming.position];
+ if(replacements.has(k)||targets.has(target)||(!outgoing.review&&!(entry.discoveredDeparture===true&&outgoing.review===null&&departure.date))||incoming.name===outgoing.name||!/^[GDMF]$/.test(role)||!allowed?.includes(role)||
   !Number.isInteger(incoming.shirt)||incoming.shirt<1||incoming.shirt>99||typeof incoming.nationality!=='string'||!incoming.nationality||
   !(incoming.age===null||Number.isInteger(incoming.age)&&incoming.age>=16&&incoming.age<=45)||
   ![squad,countryRole,datedMembership,departure,...crossChecks].every(sourceOK)||!datedMembership.date||
@@ -43,6 +46,18 @@ for(const entry of batch.shirtCorrections){
  if(targets.has(k)||!Number.isInteger(from)||!Number.isInteger(to)||from===to||to<1||to>99||!/^[GDMF]$/.test(role)||!sheet.date||!roleEvidence.date||![sheet,roleEvidence,...crossChecks].every(sourceOK))throw Error('Invalid current shirt evidence '+k);
  numberCorrections.set(k,entry);
  targets.set(k,{name:player,shirt:to,role,country:null,url:sheet.url,checked:batch.checkedAt});
+}
+for(const entry of batch.roleObservations??[]){
+ const {clubId,player,publishedName,shirt,role,country,squad,roleEvidence,datedMembership,crossChecks}=entry;
+ const k=key(clubId,player);
+ if(targets.has(k)||!publishedName||!Number.isInteger(shirt)||shirt<1||shirt>99||!/^[GDMF]$/.test(role)||!(country===null||typeof country==='string')||!datedMembership.date||![squad,roleEvidence,datedMembership,...crossChecks].every(sourceOK))throw Error('Invalid broad role evidence '+k);
+ roleObservations.set(k,entry);
+ targets.set(k,{name:publishedName,shirt,role,country,url:squad.url,checked:batch.checkedAt});
+}
+for(const entry of batch.countryCorrections??[]){
+ const k=key(entry.clubId,entry.player);
+ if(countryCorrections.has(k)||entry.from===entry.to||targets.get(k)?.country!==entry.to||!entry.source.date||![entry.source,...entry.crossChecks].every(sourceOK))throw Error('Invalid affiliation evidence '+k);
+ countryCorrections.set(k,entry);
 }
 }
 for(const [id,name,source,publishedName,sample,value] of stats.rows){
@@ -65,7 +80,7 @@ export function reconcile(c,p,a,old){
  const replacement=replacements.get(key(c.id,p.name));
  if(replacement){
   const o=replacement.outgoing,i=replacement.incoming;
-  if(p.name!==o.name||p.shirt!==o.shirt||p.position!==o.position||p.nationality!==o.nationality||p.value!==o.gbpMillions||a.membershipReviewStatus!==o.review||
+  if(p.name!==o.name||p.shirt!==o.shirt||p.position!==o.position||p.nationality!==o.nationality||p.value!==o.gbpMillions||(a.membershipReviewStatus??null)!==o.review||
      c.players.some(q=>q!==p&&(q.name===i.name||q.shirt===i.shirt)))throw Error('Recheck replacement '+key(c.id,p.name));
   const previous={previousName:p.name,previousValue:p.value,previousNationality:p.nationality};
   if(p.shirt!==i.shirt)previous.previousShirt=p.shirt;
@@ -97,6 +112,17 @@ export function reconcile(c,p,a,old){
  p.sourceLinked=!!p.squadUrl;
  p.review=change?'':a.membershipReviewStatus||(!a.squadSourceUrl?'Check squad or number':'');
  if(official&&official.shirt!==p.shirt)p.review='Check number '+p.shirt+' / '+official.shirt;
+ const roleObs=roleObservations.get(k);
+ if(roleObs){
+  if(p.shirt!==roleObs.shirt||a.membershipReviewStatus||!a.squadSourceUrl||(roleObs.country&&p.nationality!==roleObs.country))throw Error('Recheck broad role '+k);
+  p.roleEvidence=roleObs;p.squadUrl=roleObs.squad.url;
+  p.followUp={sourceUrl:roleObs.datedMembership.url,evidenceDate:roleObs.datedMembership.date,note:roleObs.note};
+ }
+ const country=countryCorrections.get(k);
+ if(country){
+  if(p.nationality!==country.from||a.nationality!==country.from||official?.country!==country.to)throw Error('Recheck affiliation '+k);
+  p.countryEvidence=country;p.nationality=country.to;
+ }
  p.countryReview=!!official?.country&&official.country.replaceAll('’',"'").replace(' & ','-')!==p.nationality;
  const obs=observations.entries.find(e=>e.clubId===c.id&&e.player===p.name);
  if(!replacement&&(p.previousName||obs)){
@@ -137,10 +163,10 @@ export function calibrate(c,p){
  }
 }
 
-export const headings=['Official list','Listed as','Listed shirt','Listed group','Football country','List checked','Country review','Previous player','Previous shirt','Previous position code','Change evidence','Departure evidence','Follow-up evidence','Follow-up date','Estimate review','Estimates checked','Estimate sources (EUR, provider date if published)','Performance checked','Performance observations and model bonuses','Archived outgoing GBP millions','Outgoing nationality','Replacement or number evidence JSON','ETV provider date (if confirmed)','ETV classification'];
+export const headings=['Official list','Listed as','Listed shirt','Listed group','Football country','List checked','Country review','Previous player','Previous shirt','Previous position code','Change evidence','Departure evidence','Follow-up evidence','Follow-up date','Estimate review','Estimates checked','Estimate sources (EUR, provider date if published)','Performance checked','Performance observations and model bonuses','Archived outgoing GBP millions','Outgoing nationality','Replacement or number evidence JSON','ETV provider date (if confirmed)','ETV classification','Broad role evidence JSON','Football affiliation correction evidence JSON'];
 export function evidenceCells(p){
  const o=p.official;
  return [o?.url,o?.name,o?.shirt,o?.role,o?.country,o?.checked,p.countryReview?'Review':'',p.previousName,p.previousShirt,p.previousPosition,p.changeUrl,p.departureUrl,p.followUp?.sourceUrl,p.followUp?.evidenceDate,p.estimateStatus,p.estimateChecked,
   p.estimates?.map(e=>[e.provider,e.sourceName,e.eur,e.lastChange||'undated',e.url].join(' ')).join(' | '),
-  p.performance?stats.checkedAt:'',p.performance?.map(e=>[e.metric,e.value,e.skill,'+'+e.bonus,e.url].join(' ')).join(' | '),p.previousValue,p.previousNationality,p.replacementEvidence?JSON.stringify(p.replacementEvidence):p.numberEvidence?JSON.stringify(p.numberEvidence):'',p.replacementEvidence?.etv.providerDate,p.etv!=null?'model_estimate':''];
+  p.performance?stats.checkedAt:'',p.performance?.map(e=>[e.metric,e.value,e.skill,'+'+e.bonus,e.url].join(' ')).join(' | '),p.previousValue,p.previousNationality,p.replacementEvidence?JSON.stringify(p.replacementEvidence):p.numberEvidence?JSON.stringify(p.numberEvidence):'',p.replacementEvidence?.etv.providerDate,p.etv!=null?'model_estimate':'',p.roleEvidence?JSON.stringify(p.roleEvidence):'',p.countryEvidence?JSON.stringify(p.countryEvidence):''];
 }
