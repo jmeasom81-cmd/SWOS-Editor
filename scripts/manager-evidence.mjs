@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const read=file=>JSON.parse(fs.readFileSync('data/'+file+'.json','utf8'));
 const pack=read('manager-squads-2026-12-16');
 const stats=read('manager-performance-2026-12-16');
-export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m','database-evidence-2026-12-17-batch-n','database-evidence-2026-12-18-batch-o','database-evidence-2026-12-20-batch-p'];
+export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m','database-evidence-2026-12-17-batch-n','database-evidence-2026-12-18-batch-o','database-evidence-2026-12-20-batch-p','database-evidence-2026-12-21-batch-s'];
 export const rosterPacks=rosterFiles.map(read);
 export const currentRoster={replacements:rosterPacks.flatMap(p=>p.replacements)};
 const observations=read('valuation-observations-2026-12-15');

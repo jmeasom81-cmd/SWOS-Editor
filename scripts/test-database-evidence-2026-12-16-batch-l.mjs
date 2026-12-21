@@ -141,7 +141,7 @@ for(const e of batch.shirtCorrections){
  before.clubs.find(c=>c.id===e.clubId).players.find(p=>p.name===e.player).shirt=e.from;
 }
 assert.equal(roster.filter(p=>p.review).length,9);
-assert.equal(roster.filter(p=>p.official).length,919);
+assert.equal(roster.filter(p=>p.official).length,923);
 assert.equal(roster.filter(p=>p.sourceLinked).length,1467);
 assert.equal(roster.filter(p=>p.value===null).length,256);
 assert.equal(archive.clubs.flatMap(c=>c.players).filter(p=>p.marketValueM===null).length,238);

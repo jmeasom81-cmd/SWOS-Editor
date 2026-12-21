@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-21",
+  "baseCommit": "b969020c3c6ad3529a273270c4f8f6537c950115",
+  "policy": "Current first-party squad/profile/report role evidence. Broad, multi-position roles mapped to a single simplified game slot with independent positional corroboration where needed. Do not assert all tactical deployments or scouting grades. Keep historical labels and source dates; independent snapshots are not first-party. No transfer fee or valuation promotions.",
+  "replacements": [],
+  "shirtCorrections": [],
+  "roleObservations": [
+    {
+      "clubId": "chesterfield",
+      "player": "Dilan Markanday",
+      "publishedName": "Dilan Markanday",
+      "shirt": 24,
+      "role": "F",
+      "country": null,
+      "squad": {
+        "url": "https://www.chesterfield-fc.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "roleEvidence": {
+        "url": "https://www.chesterfield-fc.co.uk/teams/first-team/dilanmarkanday",
+        "date": null,
+        "kind": "club"
+      },
+      "datedMembership": {
+        "url": "https://www.chesterfield-fc.co.uk/news/2026/december/19/spireites-taste-defeat-against-stanley/",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "crossChecks": [],
+      "note": "Official numbered #24 right winger under forwards and December report confirms appearance/scoring."
+    },
+    {
+      "clubId": "grimsby-town",
+      "player": "Justin Amaluzor",
+      "publishedName": "Justin Amaluzor",
+      "shirt": 14,
+      "role": "F",
+      "country": null,
+      "squad": {
+        "url": "https://gtfc.co.uk/firstteam/justin-amaluzor/",
+        "date": null,
+        "kind": "club"
+      },
+      "roleEvidence": {
+        "url": "https://gtfc.co.uk/firstteam/justin-amaluzor/",
+        "date": null,
+        "kind": "club"
+      },
+      "datedMembership": {
+        "url": "https://gtfc.co.uk/mariners-draw-with-league-leaders-barnet-at-blundell-park/",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://fbref.com/en/players/b3f78f19/matchlogs/2026-2027/c16/summary/Justin-Amaluzor-Match-Logs",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official #14 forward and specifically primarily right-winger; December report confirms return to action."
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Zain Silcott-Duberry",
+      "publishedName": "Zain Silcott-Duberry",
+      "shirt": 11,
+      "role": "F",
+      "country": null,
+      "squad": {
+        "url": "https://rochdaleafc.co.uk/2026-27-squad-numbers-confirmed/",
+        "date": "2026-07-31",
+        "kind": "club"
+      },
+      "roleEvidence": {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "date": null,
+        "kind": "club"
+      },
+      "datedMembership": {
+        "url": "https://rochdaleafc.co.uk/report-bristol-rovers-home/",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.capology.com/player/zain-silcott-duberry-38542/",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official #11 wide player and winger profile; Dec 19 unused substitute confirms current membership."
+    },
+    {
+      "clubId": "barnet",
+      "player": "Tom Knowles",
+      "publishedName": "Tom Knowles",
+      "shirt": 7,
+      "role": "F",
+      "country": null,
+      "squad": {
+        "url": "https://barnetfc.com/2026-27-squad-numbers-confirmed",
+        "date": null,
+        "kind": "club"
+      },
+      "roleEvidence": {
+        "url": "https://barnetfc.com/tom-knowles-is-a-bee",
+        "date": null,
+        "kind": "club"
+      },
+      "datedMembership": {
+        "url": "https://barnetfc.com/match-report-plymouth-parkway-0-1-barnet-aet",
+        "date": "2026-12-06",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://barnetfc.com/first-team/tom-knowles-2",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/players/911499/tom-knowles",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.transfermarkt.co.uk/tom-knowles/profil/spieler/559092",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official #7 and signing as winger; first-team profile forward with multi-position usage. December cup report confirms current appearance."
+    }
+  ],
+  "positionReviews": [
+    {
+      "clubId": "bournemouth",
+      "player": "Juanlu Sanchez",
+      "shirt": 24,
+      "fromPosition": 1,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "D (R), M (CR)",
+      "source": {
+        "url": "https://www.afcb.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.afcb.co.uk/news/2026/november/04/afc-bournemouth-injury-news-sparta-praha",
+          "date": "2026-11-04",
+          "kind": "club"
+        },
+        {
+          "url": "https://cherriesontop.counterpress.media/opinion/injury-timing-a-cruel-blow-for-hard-worker-juanlu-187516",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Current numbered club list classifies him as full-back; injury update confirms membership, not availability. Independent reporting identifies right-back; prior provider D(R) agrees. Retain RB, not league midfield label."
+    },
+    {
+      "clubId": "ipswich",
+      "player": "Julio Enciso",
+      "shirt": 10,
+      "fromPosition": 7,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "M, F, AM (C)",
+      "source": {
+        "url": "https://www.itfc.co.uk/teams/men/julioenciso",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.itfc.co.uk/news/2026/august/17/julio-returns-to-town/",
+          "date": "2026-08-17",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.itfc.co.uk/news/2026/december/19/kit-town-will-wear-at-brighton-confirmed/",
+          "date": "2026-12-19",
+          "kind": "club"
+        }
+      ],
+      "note": "Club profile explicitly attacking midfielder, August signing as playmaker and December preview support identity. CM is closest central attacking midfield game slot; fee undisclosed."
+    },
+    {
+      "clubId": "derby-county",
+      "player": "Joe Ward",
+      "shirt": 23,
+      "fromPosition": 4,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "M, D (R)",
+      "source": {
+        "url": "https://www.dcfc.co.uk/teams/player/joe-ward",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.dcfc.co.uk/news/2026/12/team-news-derby-county-vs-bristol-city-202627",
+          "date": "2026-12-09",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/players/613892/joe-ward",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Numbered profile labels defender and versatile right-sided wing-back/winger/full-back. Dec 9 club XI lists out wide; independent match positions Dec 9, 12 and 19 RWB, earlier RB. RB is closest simplified wing-back slot."
+    },
+    {
+      "clubId": "millwall",
+      "player": "Ryan Leonard",
+      "shirt": 18,
+      "fromPosition": 6,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (R)",
+      "source": {
+        "url": "https://www.millwallfc.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.millwallfc.co.uk/news/2026/december/19/south-london-derby-line-up/",
+          "date": "2026-12-19",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.transfermarkt.co.uk/ryan-leonard/profil/spieler/145843",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Current #18 full-back in club squad, December 19 substitute list confirms selection. Provider and independent right-back classifications corroborate side, so map RB rather than CM."
+    },
+    {
+      "clubId": "sheffield-united",
+      "player": "Jamie Shackleton",
+      "shirt": 16,
+      "fromPosition": 6,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (R), M (C)",
+      "source": {
+        "url": "https://www.sufc.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.fotmob.com/en-GB/players/955379/jamie-shackleton",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.transfermarkt.co.uk/jamie-shackleton/profil/spieler/534700",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Current club #16 defender; current season independent profile lists defender and shirt; specialist positional source right-back agrees with archived provider D(R). Limited September appearances do not establish current fitness; RB simplified primary defensive mapping."
+    },
+    {
+      "clubId": "afc-wimbledon",
+      "player": "James Tilley",
+      "shirt": 7,
+      "fromPosition": 4,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (RL)",
+      "source": {
+        "url": "https://www.afcwimbledon.co.uk/news/2026/november/04/vote-mens-sds-london-october-player-of-the-month/",
+        "date": "2026-11-04",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.afcwimbledon.co.uk/teams/men",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.afcwimbledon.co.uk/news/2026/december/01/team-news-live-stream-notts-county-afc-wimbledon-efl-league-one/",
+          "date": "2026-12-01",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/players/636392/james-tilley",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club November statement calls him wing-back, numbered squad #7 under defenders. Independent repeated RWB starts through Dec 12 give side; RB closest available defensive flank slot."
+    },
+    {
+      "clubId": "barnsley",
+      "player": "Tyrese Noslin",
+      "shirt": 11,
+      "fromPosition": 4,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "M, D (R)",
+      "source": {
+        "url": "https://www.barnsleyfc.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.barnsleyfc.co.uk/news/2026/december/01/team-news--three-changes-as-the-reds-host-wycombe-wanderers/",
+          "date": "2026-12-01",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/players/1439121/tyrese-noslin",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://fbref.com/en/players/c3709bd2/matchlogs/2026-2027/summary/Tyrese-Noslin-Match-Logs",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club #11 full-back; numbered December bench. Independent primary RWB, with recent RB/RW and another provider classifying Nov 28 as DM. RB represents the confirmed club full-back group and primary right side, not every deployment."
+    },
+    {
+      "clubId": "barnsley",
+      "player": "Clayton Taylor",
+      "shirt": 13,
+      "fromPosition": 6,
+      "toPosition": 5,
+      "verifiedGroup": "F",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "F, M (L)",
+      "source": {
+        "url": "https://www.barnsleyfc.co.uk/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.barnsleyfc.co.uk/news/2026/december/15/team-news--smith-handed-debut-as-fuchs-takes-his-place-in-the-dugout/",
+          "date": "2026-12-15",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/players/1527070/clayton-taylor",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.transfermarkt.co.uk/clayton-taylor/profil/spieler/1109827",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club #13 winger under forwards, numbered December bench; independent current primary LW and prior M(L) agree. Some right wing appearances recorded; LW is coarse primary mapping."
+    },
+    {
+      "clubId": "bradford-city",
+      "player": "Josh Neufville",
+      "shirt": 7,
+      "fromPosition": 4,
+      "toPosition": 1,
+      "verifiedGroup": "D",
+      "previousOfficialGroup": "D",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (R), AM (L)",
+      "source": {
+        "url": "https://www.bradfordcityafc.com/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.bradfordcityafc.com/news/2025/june/11/neufville-becomes-a-bantam/",
+          "date": "2025-06-11",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.bradfordcityafc.com/news/2026/december/12/bantams-victorious-over-afc-wimbledon/",
+          "date": "2026-12-12",
+          "kind": "club"
+        }
+      ],
+      "note": "Club #7 wing-back, signing article explicitly right wing-back; December match describes right flank. Use RB as closest wing-back slot."
+    },
+    {
+      "clubId": "leyton-orient",
+      "player": "Alex Gilbert",
+      "shirt": 20,
+      "fromPosition": 7,
+      "toPosition": 6,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": null,
+      "source": {
+        "url": "https://www.leytonorient.com/news/2026/december/01/alex-gilbert-on-peterborough-victory-/",
+        "date": "2026-12-01",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.leytonorient.com/teams/first-team",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.leytonorient.com/news/2026/december/12/Match-Report--Huddersfield-Town-1-0-Leyton-Orient/",
+          "date": "2026-12-12",
+          "kind": "club"
+        },
+        {
+          "url": "https://theanalyst.com/players/886/alex-gilbert",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club December interview identifies midfielder and current #20 squad matches. Independent attacker classification remains contextual, not ignored. CM is broad central midfielder game mapping rather than ST."
+    },
+    {
+      "clubId": "colchester-united",
+      "player": "Harry Anderson",
+      "shirt": 7,
+      "fromPosition": 6,
+      "toPosition": 4,
+      "verifiedGroup": "F",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "M (RL), AM (R)",
+      "source": {
+        "url": "https://www.cu-fc.com/news/2026/august/29/williams-inspires-us-to-second-win-of-the-season/",
+        "date": "2026-08-29",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.cu-fc.com/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.cu-fc.com/news/2026/december/20/u-s-concede-late-in-defeat/",
+          "date": "2026-12-20",
+          "kind": "club"
+        }
+      ],
+      "note": "August club match explicitly describes right wing; current #7 winger group and Dec 20 wide role match. Use RW/RM; he can also play other wide positions."
+    },
+    {
+      "clubId": "crewe-alexandra",
+      "player": "Jack Lankester",
+      "shirt": 7,
+      "fromPosition": 7,
+      "toPosition": 4,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "AM (C), M (CR)",
+      "source": {
+        "url": "https://www.crewealex.net/teams/first-team/jacklankester",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.crewealex.net/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.crewealex.net/news/2026/november/05/squad-list-update/",
+          "date": "2026-11-05",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/players/967350/jack-lankester",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club profile winger, capable of central role; numbered #7 under midfield and November registration. Independent primary RW and RW/RM starts in Sept/Oct corroborate right side; also AM. RW/RM instead of ST."
+    },
+    {
+      "clubId": "oldham-athletic",
+      "player": "Jack Stevens",
+      "shirt": 11,
+      "fromPosition": 7,
+      "toPosition": 5,
+      "verifiedGroup": "M",
+      "previousOfficialGroup": "M",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "F, M (L)",
+      "source": {
+        "url": "https://www.oldhamathletic.co.uk/teams/first-team/jackstevens",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.oldhamathletic.co.uk/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.transfermarkt.com/jack-stevens/profil/spieler/804330",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official #11 winger under midfield, nationality Wales unchanged. Archived provider M(L) and independent main left winger agree; independent country differs, not used for country. LW/LM simplified mapping."
+    },
+    {
+      "clubId": "chesterfield",
+      "player": "Dilan Markanday",
+      "shirt": 24,
+      "fromPosition": 7,
+      "toPosition": 4,
+      "verifiedGroup": "F",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (R)",
+      "source": {
+        "url": "https://www.chesterfield-fc.co.uk/teams/first-team/dilanmarkanday",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.chesterfield-fc.co.uk/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.chesterfield-fc.co.uk/news/2026/december/19/spireites-taste-defeat-against-stanley/",
+          "date": "2026-12-19",
+          "kind": "club"
+        }
+      ],
+      "note": "Official profile explicitly right winger; December league appearance corroborates. Map RW/RM rather than ST; forward group remains as observed."
+    },
+    {
+      "clubId": "grimsby-town",
+      "player": "Justin Amaluzor",
+      "shirt": 14,
+      "fromPosition": 7,
+      "toPosition": 4,
+      "verifiedGroup": "F",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (R)",
+      "source": {
+        "url": "https://gtfc.co.uk/firstteam/justin-amaluzor/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://gtfc.co.uk/mariners-draw-with-league-leaders-barnet-at-blundell-park/",
+          "date": "2026-12-19",
+          "kind": "club"
+        },
+        {
+          "url": "https://fbref.com/en/players/b3f78f19/matchlogs/2026-2027/c16/summary/Justin-Amaluzor-Match-Logs",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official profile explicitly primary right-winger; current match report and first-season league RW start corroborate, so RW/RM instead of ST."
+    },
+    {
+      "clubId": "rochdale",
+      "player": "Zain Silcott-Duberry",
+      "shirt": 11,
+      "fromPosition": 7,
+      "toPosition": 5,
+      "verifiedGroup": "F",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (L)",
+      "source": {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://rochdaleafc.co.uk/2026-27-squad-numbers-confirmed/",
+          "date": "2026-07-31",
+          "kind": "club"
+        },
+        {
+          "url": "https://rochdaleafc.co.uk/report-bristol-rovers-home/",
+          "date": "2026-12-19",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.capology.com/player/zain-silcott-duberry-38542/",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Current official winger rather than central striker; prior provider M(L) and independent left midfield agree on coarse left side. Not proof every match is on left."
+    },
+    {
+      "clubId": "barnet",
+      "player": "Tom Knowles",
+      "shirt": 7,
+      "fromPosition": 7,
+      "toPosition": 4,
+      "verifiedGroup": "F",
+      "previousOfficialGroup": "F",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "M (RL), D (R)",
+      "source": {
+        "url": "https://barnetfc.com/tom-knowles-is-a-bee",
+        "date": null,
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://barnetfc.com/2026-27-squad-numbers-confirmed",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://barnetfc.com/match-report-plymouth-parkway-0-1-barnet-aet",
+          "date": "2026-12-06",
+          "kind": "club"
+        },
+        {
+          "url": "https://barnetfc.com/first-team/tom-knowles-2",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/players/911499/tom-knowles",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.transfermarkt.co.uk/tom-knowles/profil/spieler/559092",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official winger with recent independent Nov 21/24/28 RW starts and other roles. FotMob general primary RB and another provider LW differ; actual recent right wing usage and club winger label support RW/RM game slot, not exclusive position."
+    }
+  ],
+  "pendingReviews": [
+    {
+      "clubId": "ipswich",
+      "player": "Chuba Akpom",
+      "status": "retain_country_review",
+      "sources": [
+        {
+          "url": "https://www.itfc.co.uk/teams/men/chubaakpom",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.thefa.com/news/2015/mar/23/chuba-akpom-relishing-taking-england-to-barnet",
+          "date": "2015-03-23",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.itfc.co.uk/news/2026/may/05/permanent-deal-for-chuba/",
+          "date": "2026-05-05",
+          "kind": "club"
+        }
+      ],
+      "note": "Current club lists England and FA corroborates youth caps; prior Nigeria football affiliation not settled at senior level by youth caps or current profile. Preserve stored country and flag; no citizenship assertion."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Kieran Wilson",
+      "status": "investigate_departure",
+      "sources": [
+        {
+          "url": "https://grecianarchive.exeter.ac.uk/items/show/17975",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://mobile.twstalker.com/HullCityAcademy",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Exeter archival biography reports September 2026 Hull U21 transfer, mirrored academy social announcement concurs; direct dated original signing/numbered membership and fully sourced replacement not located. Keep archived selection, flag for next batch."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.pnefc.net/teams/men/gregdocherty",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.lep.co.uk/sport/football/preston-north-end/preston-transfer-news-greg-docherty-9331802",
+          "date": "2026-11-06",
+          "kind": "independent"
+        }
+      ],
+      "note": "Current Preston profile confirms November signing; contemporary report identifies Charlton release. Existing departure flag unchanged until incoming Charlton replacement is verified."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Ajay Matthews",
+      "status": "numbered_role_needed",
+      "sources": [
+        {
+          "url": "https://www.millwallfc.co.uk/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.millwallfc.co.uk/news/2026/december/14/massey-scores-winning-penalty-in-fa-trophy/",
+          "date": "2026-12-14",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.footballwebpages.co.uk/match/2026-2027/fa-cup/exeter-city/stevenage/596786",
+          "date": "2026-12-05",
+          "kind": "independent"
+        }
+      ],
+      "note": "Parent club current first-team loan list confirms forward at Exeter and Dec 14 loan watch; #15 independent match sheet not first-party. Retain role gap pending numbered club evidence."
+    },
+    {
+      "clubId": "chesterfield",
+      "player": "Liam Mandeville",
+      "status": "retain_role_review",
+      "sources": [
+        {
+          "url": "https://www.chesterfield-fc.co.uk/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://chesterfield-fc.co.uk/news/mandeville-reaches-milestone",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.chesterfield-fc.co.uk/news/2026/december/14/mandeville-reaches-350-appearances-for-spireites/",
+          "date": "2026-12-14",
+          "kind": "club"
+        }
+      ],
+      "note": "Current #7 directory says striker within midfield group; older club milestone calls him attacking midfielder. Current role remains ambiguous; no edit."
+    },
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Luca Stephenson",
+      "status": "numbered_role_needed",
+      "sources": [
+        {
+          "url": "https://www.bwfc.co.uk/news/luca-whos-landed",
+          "date": "2026-07-02",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.bwfc.co.uk/news/match-report-wanderers-2-preston-north-end-1",
+          "date": "2026-08-15",
+          "kind": "club"
+        }
+      ],
+      "note": "Official signing explicitly right-back, August lineup corroborates membership but no current number. Existing #27 duplicate with Rodrigues remains unresolved; no edit."
+    },
+    {
+      "clubId": "mansfield-town",
+      "player": "Lucas Akins",
+      "status": "retain_role_review",
+      "sources": [
+        {
+          "url": "https://www.mansfieldtown.net/teams/academy/lucasakins",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.mansfieldtown.net/news/2026/december/19/team-news--plymouth-v-stags/",
+          "date": "2026-12-19",
+          "kind": "club"
+        }
+      ],
+      "note": "Profile historical forward, current directory defender and dated lineup does not explicitly identify his tactical role. Retain ambiguity."
+    }
+  ]
+}
