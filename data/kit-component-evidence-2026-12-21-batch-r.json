@@ -1,0 +1,246 @@
+{
+  "season": "2026/27",
+  "checkedAt": "2026-12-21",
+  "previousFullKits": 86,
+  "newFullKits": 88,
+  "sourcePolicy": "Visually checked season-specific official club retail photographs; dated senior-kit independent overview corroborates standard pairing. Undated retail publication dates remain null. Dominant SWOS colours approximate trim/pattern. Unverified socks and match-clash combinations remain unknown.",
+  "entries": [
+    {
+      "clubId": "bromley",
+      "previousHome": {
+        "type": 2,
+        "shirt1": 4,
+        "shirt2": 2,
+        "shorts": null,
+        "socks": null
+      },
+      "home": {
+        "type": 0,
+        "shirt1": 1,
+        "shirt2": 1,
+        "shorts": 1,
+        "socks": null
+      },
+      "previousDescription": "Red and black vertically striped home shirt with gold detailing",
+      "description": "White home shirt with fine black pinstripes, black collar and gold detailing",
+      "previousSourceUrl": "https://bromleyfcshop.co.uk/products/bromley-fc-26-27-adult-home-shirt",
+      "previousNote": "REVIEW: Football Kit Archive identifies the white pinstriped shirt as home, while Footy Headlines describes the red-black striped shirt as home; dated Kit Geek match report calls red-black the away shirt and white shorts/socks home components. Do not treat the existing shirt mapping as resolved. Preserve the existing shirt codes pending official confirmation and leave shorts/socks unfilled until the pairing is settled.",
+      "shirtSource": "https://bromleyfcshop.co.uk/products/bromley-fc-26-27-adult-home-shirt",
+      "componentSources": {
+        "shorts": "https://bromleyfcshop.co.uk/products/bromley-fc-26-27-adult-home-shirt"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+        "https://bromleyfcshop.co.uk/collections/home-page-collection",
+        "https://bromleyfcshop.co.uk/products/bromley-fc-26-27-adult-away-kit"
+      ],
+      "corroborationDate": "2026-12-08",
+      "complete": false,
+      "note": "Official 26/27 adult home-shirt product photo shows white with fine black pinstripes, black collar, gold detail and white shorts. Official 26/27 collection separately labels red/black striped away kit. Plain white approximation avoids broad black stripes; the former red/black home mapping is superseded. Socks remain unknown pending first-party evidence."
+    },
+    {
+      "clubId": "cheltenham-town",
+      "previousHome": {
+        "type": 2,
+        "shirt1": 4,
+        "shirt2": 1,
+        "shorts": 1,
+        "socks": null
+      },
+      "home": {
+        "type": 2,
+        "shirt1": 4,
+        "shirt2": 1,
+        "shorts": 1,
+        "socks": 4
+      },
+      "previousDescription": "Red and white vertically striped Adidas shirt with black shoulder trim",
+      "description": "Red and white vertically striped Adidas shirt with black shoulder trim",
+      "previousSourceUrl": "https://shop.ctfc.com/products/adult-home-shirt-26-27",
+      "previousNote": "Launch coverage on 26 June pairs white shorts with the striped shirt. Socks remain unverified. SWOS omits the black shirt accents.",
+      "shirtSource": "https://shop.ctfc.com/products/adult-home-shirt-26-27",
+      "componentSources": {
+        "shorts": "https://uk.sports.yahoo.com/news/cheltenham-town-reveal-home-kit-100000447.html",
+        "socks": "https://shop.ctfc.com/products/home-socks"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+        "https://shop.ctfc.com/collections/home-kit"
+      ],
+      "corroborationDate": "2026-12-08",
+      "complete": true,
+      "note": "Official home kit collection explicitly lists 26/27 adult and youth home shirts/shorts alongside Home Socks; product photograph shows red socks with white/black cuff. Dated 8 December senior overview agrees; previous white shorts evidence retained. SWOS omits trim."
+    },
+    {
+      "clubId": "crawley-town",
+      "previousHome": {
+        "type": 0,
+        "shirt1": 4,
+        "shirt2": 4,
+        "shorts": null,
+        "socks": null
+      },
+      "home": {
+        "type": 0,
+        "shirt1": 4,
+        "shirt2": 4,
+        "shorts": 4,
+        "socks": null
+      },
+      "previousDescription": "Predominantly red with subtle flame graphic and white neck and sleeve trim",
+      "description": "Predominantly red with subtle flame graphic and white neck and sleeve trim",
+      "previousSourceUrl": "https://www.footballkitarchive.com/crawley-town-2026-27-home-kit-501352/",
+      "previousNote": "Erreà 2026/27 kit release documents red base with tonal flame graphic. SWOS plain red omits the flame and grey side panels; matching shorts and socks colours remain unverified.",
+      "shirtSource": "https://www.crawleytownfc-shop.co.uk/product/2026-27-crawley-town-home-shirt-adult-/YXQNLFTZ7PCIZUPBKZNVVZOH?cs=true&cst=custom",
+      "componentSources": {
+        "shorts": "https://www.crawleytownfc-shop.co.uk/product/2026-27-crawley-town-home-shorts-adult-/EXJ5LNC53IZ6ECHWIDDYLEUC?cs=true&cst=custom"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/"
+      ],
+      "corroborationDate": "2026-12-08",
+      "complete": false,
+      "note": "Official adult 2026/27 home shorts product photo shows red shorts, not the separately listed anniversary strip. Official 26/27 adult home shirt confirms red; 8 December senior overview agrees. Socks remain unknown pending primary evidence."
+    },
+    {
+      "clubId": "salford-city",
+      "previousHome": {
+        "type": 0,
+        "shirt1": 3,
+        "shirt2": 3,
+        "shorts": null,
+        "socks": null
+      },
+      "home": {
+        "type": 0,
+        "shirt1": 3,
+        "shirt2": 3,
+        "shorts": 3,
+        "socks": 3
+      },
+      "previousDescription": "New orange Adidas home shirt with black collar and shoulder details",
+      "description": "New orange Adidas home shirt with black collar and shoulder details",
+      "previousSourceUrl": "https://www.youtube.com/watch?v=q3ZGCCKKs5Y",
+      "previousNote": "2026/27 official Salford City FC 'Paint The City Orange' launch confirms colour switch from historical red. Adidas season kit detail shows orange shirt with black trim; shorts/socks unverified. SWOS orange is the correct dominant colour.",
+      "shirtSource": "https://www.youtube.com/watch?v=q3ZGCCKKs5Y",
+      "componentSources": {
+        "shorts": "https://ammiesstore.com/products/home-adult-short-26-27",
+        "socks": "https://ammiesstore.com/products/home-youth-sock-26-27"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+        "https://ammiesstore.com/collections/replica"
+      ],
+      "corroborationDate": "2026-12-08",
+      "complete": true,
+      "note": "Official 26/27 adult home shorts and youth home socks product photos show orange with black trim; the dated 8 December adult senior-kit overview corroborates pairing. Youth sock is explicitly identified, not described as adult. SWOS omits black trim."
+    },
+    {
+      "clubId": "walsall",
+      "previousHome": {
+        "type": 1,
+        "shirt1": 4,
+        "shirt2": 2,
+        "shorts": null,
+        "socks": null
+      },
+      "home": {
+        "type": 1,
+        "shirt1": 4,
+        "shirt2": 2,
+        "shorts": 1,
+        "socks": null
+      },
+      "previousDescription": "Deep red home shirt with black contrasting sleeves and embossed St Matthew's motif",
+      "description": "Deep red home shirt with black contrasting sleeves and embossed St Matthew's motif",
+      "previousSourceUrl": "https://shop.saddlers.co.uk/products/home-adult-shirt-26-27",
+      "previousNote": "Walsall official 2026/27 Macron home-shirt listing corroborated by season-specific catalogue: red body, black sleeves and embossed floral/St Matthew's pattern. SWOS contrast sleeves retain overall palette but cannot render embossed motif. Shorts/socks have standalone products yet colours need independently verified match kit. Current-season product listing located; colours still require confirmation.",
+      "shirtSource": "https://shop.saddlers.co.uk/products/home-adult-shirt-26-27",
+      "componentSources": {
+        "shorts": "https://shop.saddlers.co.uk/products/home-adult-shorts-26-27?variant=53799012139351"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/"
+      ],
+      "corroborationDate": "2026-12-08",
+      "complete": false,
+      "note": "Official 26/27 adult home shorts photo shows white with red hem/black trim; dated 8 December senior kit overview agrees. Official home socks not visually established; keep unknown."
+    },
+    {
+      "clubId": "york-city",
+      "previousHome": {
+        "type": 0,
+        "shirt1": 4,
+        "shirt2": 4,
+        "shorts": null,
+        "socks": null
+      },
+      "home": {
+        "type": 0,
+        "shirt1": 4,
+        "shirt2": 4,
+        "shorts": 5,
+        "socks": null
+      },
+      "previousDescription": "Red 2026/27 Hummel home shirt with subtle red pinstripes and navy collar/chevrons",
+      "description": "Red 2026/27 Hummel home shirt with subtle red pinstripes and navy collar/chevrons",
+      "previousSourceUrl": "https://yorkcityfootballclubstore.co.uk/product-category/kit/",
+      "previousNote": "York City's official current-season shop lists the 2026/27 home shirt and commemorative pinstripe products; season-specific 9 July 2026 kit reference describes a red base with fine vertical texture and blue collar/sleeve chevrons. SWOS plain red avoids broad false stripes. Shorts and socks not reliably verified.",
+      "shirtSource": "https://yorkcityfootballclubstore.co.uk/product-category/kit/",
+      "componentSources": {
+        "shorts": "https://yorkcityfootballclubstore.co.uk/products/2026-27-adult-replica-home-playing-shorts"
+      },
+      "coverageDate": null,
+      "corroboration": [
+        "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+        "https://www.yorkcityfootballclub.co.uk/news/2026/july/05/york-city-2026-27-home-shirt-revealed"
+      ],
+      "corroborationDate": "2026-12-08",
+      "complete": false,
+      "note": "Official adult 26/27 home playing shorts photo shows navy/blue shorts with red detailing; blue is closest SWOS palette. Dated 8 December senior kit overview agrees. Normal home socks remain unknown: alternate match socks do not alone prove a standard pairing."
+    }
+  ],
+  "pending": [
+    {
+      "clubId": "bromley",
+      "unknownComponents": [
+        "socks"
+      ],
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08"
+    },
+    {
+      "clubId": "crawley-town",
+      "unknownComponents": [
+        "socks"
+      ],
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08"
+    },
+    {
+      "clubId": "walsall",
+      "unknownComponents": [
+        "socks"
+      ],
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08"
+    },
+    {
+      "clubId": "york-city",
+      "unknownComponents": [
+        "socks"
+      ],
+      "status": "unresolved",
+      "lead": "https://kitgeek.co.uk/2026/12/08/efl-2026-27-kit-round-upvol-4/",
+      "leadDate": "2026-12-08"
+    }
+  ]
+}

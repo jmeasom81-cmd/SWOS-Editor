@@ -31,7 +31,7 @@ for (const r of kitRows) {
     assert.equal(c.componentSources[field],r.sourceUrl);
     assert.ok(guide.includes(r.sourceUrl) && csv.includes(r.sourceUrl));
   }
-  assert.equal(c.fullComponentsSourced,['barnsley','lincoln-city','bristol-city','birmingham-city'].includes(c.clubId));
+  assert.equal(c.fullComponentsSourced,['barnsley','lincoln-city','bristol-city','birmingham-city'].includes(c.clubId)||read('data/kit-component-evidence-2026-12-21-batch-r.json').entries.some(e=>e.clubId===c.clubId&&e.complete));
 }
 
 for (const r of rows('roster-reconciliation-y-2026-12-15',6)) {

@@ -271,7 +271,8 @@ assert.ok(master.clubs.every(c=>kitResearch.clubs.some(k=>k.clubId===c.clubId)),
 assert.equal(checkKit('tranmere-rovers').shirt1,1,'Tranmere official 2026/27 jersey is white');
 assert.equal(checkKit('walsall').type,1,'Walsall 2026/27 kit has red body and black sleeves');
 assert.equal(checkKit('york-city').shirt1,4,'York 2026/27 home remains red, not yellow away');
-assert.equal(checkKit('walsall').shorts,null,'Do not infer 26/27 shorts colours from product existence alone');
+assert.equal(checkKit('walsall').shorts,1,'Current official adult home shorts photograph confirms white');
+assert.equal(checkKit('walsall').socks,null,'Do not infer home socks from shorts or product existence');
 assert.equal(checkKit('crystal-palace').type,0,'Diagonal sash unavailable in SWOS');
 assert.equal(checkKit('ipswich').shorts,1,'Official Ipswich white shorts');
 assert.equal(checkKit('coventry').socks,5,'Official Coventry royal blue socks');

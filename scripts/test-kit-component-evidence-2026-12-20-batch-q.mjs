@@ -10,8 +10,10 @@ assert.equal(batch.season,kits.season);
 assert.equal(batch.previousFullKits,81);
 assert.equal(batch.entries.length,5);
 assert.equal(batch.newFullKits,86);
-assert.equal(kits.clubs.filter(c=>c.fullComponentsSourced).length,batch.newFullKits);
-assert.equal(data.clubs.filter(c=>c.kit.complete).length,batch.newFullKits);
+const next=read('data/kit-component-evidence-2026-12-21-batch-r.json');
+assert.equal(next.previousFullKits,batch.newFullKits);
+assert.equal(kits.clubs.filter(c=>c.fullComponentsSourced).length,next.newFullKits);
+assert.equal(data.clubs.filter(c=>c.kit.complete).length,next.newFullKits);
 assert.equal(kits.clubs.length,92);assert.ok(data.clubs.every(c=>c.players.length===16));
 for(const e of batch.entries){
  const k=kits.clubs.find(c=>c.clubId===e.clubId),m=data.clubs.find(c=>c.id===e.clubId);
@@ -29,8 +31,9 @@ for(const e of batch.entries){
 assert.equal(batch.pending.length,6);
 for(const e of batch.pending){
  const k=kits.clubs.find(c=>c.clubId===e.clubId),m=data.clubs.find(c=>c.id===e.clubId);
- assert.equal(k.fullComponentsSourced,false);assert.equal(m.kit.complete,false);assert.ok(k.home.shorts===null||k.home.socks===null);
+ const newer=next.entries.find(r=>r.clubId===e.clubId);
+ assert.ok(newer);assert.equal(k.fullComponentsSourced,newer.complete);assert.equal(m.kit.complete,newer.complete);
  assert.equal(e.status,'unresolved');assert.ok(e.leadDate<=batch.checkedAt);assert.equal(new URL(e.lead).protocol,'https:');
- assert.ok(pending.includes(k.sourceUrl));
+ if(!newer.complete)assert.ok(pending.includes(k.sourceUrl));
 }
 console.log('Batch Q: five complete season-labelled club kit references; 86/92 complete; six unresolved leads retained; guide, CSV, manager and downloadable evidence checked.');
