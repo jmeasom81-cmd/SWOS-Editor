@@ -34,7 +34,7 @@ for(const e of batch.positionReviews){
 assert.equal(batch.pendingReviews.length,6);
 for(const e of batch.pendingReviews){
  const p=find(e.clubId,e.player);assert.ok(p);
- if(e.status==='retain_review')assert.ok(p.review||(e.player==='Ruben Rodrigues'&&p.matchReview?.toShirt===20&&p.matchReview.previousReview));
+ if(e.status==='retain_review')assert.ok(p.review||(e.player==='Ruben Rodrigues'&&p.matchReview?.toShirt===20&&p.matchReview.previousReview)||(['Lewis Freestone','Daniel Phillips'].includes(e.player)&&p.matchReview?.previousOfficial&&p.matchReview.previousReview));
  else assert.equal(p.roleStatus,'No source');
  for(const s of e.sources){assert.equal(new URL(s.url).protocol,'https:');assert.ok(s.date===null||s.date<=batch.checkedAt);}
 }

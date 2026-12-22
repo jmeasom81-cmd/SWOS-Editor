@@ -45,8 +45,8 @@ for(const o of third.performanceObservations){
 }
 for(const r of third.pendingReviews){
  assert.equal(r.status,'retain_review');
- const superseded=fourth.replacements.find(e=>e.clubId===r.clubId&&e.outgoing.name===r.player);
- if(superseded){assert.ok(!find(r.clubId,r.player));assert.ok(find(r.clubId,superseded.incoming.name));}else assert.ok(find(r.clubId,r.player).review);
+ const superseded=[...fourth.replacements,...read('data/database-evidence-2026-12-22-batch-u.json').replacements].find(e=>e.clubId===r.clubId&&e.outgoing.name===r.player);
+ if(superseded){assert.ok(!find(r.clubId,r.player));assert.ok(find(r.clubId,superseded.incoming.name));}else {const player=find(r.clubId,r.player);assert.ok(player.review||player.matchReview?.previousReview);}
  for(const source of r.sources){
   assert.equal(new URL(source.url).protocol,'https:');
   assert.ok(source.date===null||source.date<=third.checkedAt);
@@ -140,10 +140,10 @@ for(const e of batch.shirtCorrections){
  assert.equal(p.nationality,a.nationality);
  before.clubs.find(c=>c.id===e.clubId).players.find(p=>p.name===e.player).shirt=e.from;
 }
-assert.equal(roster.filter(p=>p.review).length,6);
-assert.equal(roster.filter(p=>p.official).length,923);
-assert.equal(roster.filter(p=>p.sourceLinked).length,1470);
-assert.equal(roster.filter(p=>p.value===null).length,256);
+assert.equal(roster.filter(p=>p.review).length,3);
+assert.equal(roster.filter(p=>p.official).length,924);
+assert.equal(roster.filter(p=>p.sourceLinked).length,1471);
+assert.equal(roster.filter(p=>p.value===null).length,258);
 assert.equal(archive.clubs.flatMap(c=>c.players).filter(p=>p.marketValueM===null).length,238);
 assert.equal(find('derby-county','Alex Mowatt').etvEvidence.providerDate,'2026-12-01');
 assert.equal(find('west-bromwich-albion','Barney Stewart').nationality,'Scotland');
@@ -191,8 +191,8 @@ for(const e of fourth.pendingReviews){
  const c=data.clubs.find(c=>c.id===e.clubId);assert.ok(c);
  for(const source of e.sources){assert.equal(new URL(source.url).protocol,'https:');assert.ok(source.date===null||source.date<=fourth.checkedAt);}
  if(e.status==='kit_unresolved')assert.equal(c.kit.complete,kitResolved(e.clubId));
- else if(e.status==='retain_review'){const p=find(e.clubId,e.player);assert.ok(p.review||p.countryReview);}
- else {assert.equal(e.status,'investigate_departure');assert.ok(find(e.clubId,e.player));}
+ else if(e.status==='retain_review'){const p=find(e.clubId,e.player);assert.ok(p?.review||p?.countryReview||c.players.some(p=>p.previousName===e.player&&p.replacementEvidence));}
+ else {assert.equal(e.status,'investigate_departure');assert.ok(find(e.clubId,e.player)||data.clubs.find(c=>c.id===e.clubId).players.some(p=>p.previousName===e.player&&p.replacementEvidence));}
 }
 assert.equal(fourth.performanceObservations.length,2);
 for(const e of fourth.performanceObservations){assert.equal(e.calibrationEligible,false);assert.ok(!find(e.clubId,e.player).performance);}

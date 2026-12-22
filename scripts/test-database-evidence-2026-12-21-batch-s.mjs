@@ -47,8 +47,11 @@ for(const e of batch.roleObservations){
 }
 assert.equal(batch.pendingReviews.length,7);
 for(const e of batch.pendingReviews){
- const p=find(e.clubId,e.player);assert.ok(p);
- if(e.status==='retain_review')assert.ok(p.review);
+ const p=find(e.clubId,e.player);
+ const replacement=data.clubs.find(c=>c.id===e.clubId).players.find(p=>p.previousName===e.player);
+ assert.ok(p||replacement?.replacementEvidence);
+ if(e.status==='retain_review')assert.ok(p?.review||replacement?.replacementEvidence);
+ if(e.status==='investigate_departure')assert.ok(replacement?.replacementEvidence||p);
  if(e.status==='retain_country_review')assert.ok(p.countryReview);
  if(e.status==='numbered_role_needed')assert.ok(['No source','Check role'].includes(p.roleStatus)||p.matchReview?.player===e.player);
  if(e.status==='retain_role_review')assert.equal(p.roleStatus,'Check role');
@@ -56,12 +59,12 @@ for(const e of batch.pendingReviews){
 }
 const all=data.clubs.flatMap(c=>c.players);
 assert.equal(data.clubs.length,92);assert.equal(all.length,1472);
-assert.equal(all.filter(p=>p.official).length,923);
-assert.equal(all.filter(p=>p.roleStatus==='Check role').length,8);
-assert.equal(all.filter(p=>p.roleStatus==='No source').length,7);
-assert.equal(all.filter(p=>p.review).length,6);
+assert.equal(all.filter(p=>p.official).length,924);
+assert.equal(all.filter(p=>p.roleStatus==='Check role').length,5);
+assert.equal(all.filter(p=>p.roleStatus==='No source').length,3);
+assert.equal(all.filter(p=>p.review).length,3);
 assert.equal(all.filter(p=>p.countryReview).length,1);
-assert.equal(all.filter(p=>p.value==null).length,256);
+assert.equal(all.filter(p=>p.value==null).length,258);
 assert.equal(all.filter(p=>p.value==null&&p.etv==null&&!p.estimates?.length).length,2);
 assert.ok(data.clubs.every(c=>c.players.length===16));
 const map=new Map([['swos-real-save-sentinel','unchanged']]),storage={get length(){return map.size},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};

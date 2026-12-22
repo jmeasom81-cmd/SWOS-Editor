@@ -30,14 +30,14 @@ for(const e of pack.corroboratedMatchReviews){
  const old=oldData.clubs.find(q=>q.id===e.clubId).players.find(q=>q.name===e.player);old.shirt=e.fromShirt;
 }
 assert.equal(pack.pendingReviews.length,4);
-for(const e of pack.pendingReviews){assert.ok(find(e.clubId,e.player).review);for(const s of e.sources){assert.equal(new URL(s.url).protocol,'https:');assert.ok(s.date===null||s.date<=pack.checkedAt);}}
+for(const e of pack.pendingReviews){const prior=find(e.clubId,e.player);const next=data.clubs.find(c=>c.id===e.clubId).players.find(p=>p.previousName===e.player);assert.ok(prior?.review||prior?.matchReview?.previousReview||next?.replacementEvidence);for(const s of e.sources){assert.equal(new URL(s.url).protocol,'https:');assert.ok(s.date===null||s.date<=pack.checkedAt);}}
 assert.equal(pack.kitReviews.length,4);
 for(const e of pack.kitReviews){const c=data.clubs.find(c=>c.id===e.clubId);assert.equal(c.kit.complete,false);assert.equal(c.kit.socks,'Unconfirmed');assert.equal(new URL(e.source.url).protocol,'https:');}
 assert.equal(data.clubs.length,92);assert.ok(data.clubs.every(c=>c.players.length===16));assert.equal(all.length,1472);
-assert.equal(all.filter(p=>p.official).length,923);assert.equal(all.filter(p=>p.matchReview).length,8);
-assert.equal(all.filter(p=>p.sourceLinked).length,1470);assert.equal(all.filter(p=>p.review).length,6);
-assert.equal(all.filter(p=>['Check role','No source'].includes(p.roleStatus)).length,15);
-assert.equal(all.filter(p=>p.value==null).length,256);assert.equal(all.filter(p=>p.performance?.some(r=>r.bonus)).length,149);
+assert.equal(all.filter(p=>p.official).length,924);assert.equal(all.filter(p=>p.matchReview).length,15);
+assert.equal(all.filter(p=>p.sourceLinked).length,1471);assert.equal(all.filter(p=>p.review).length,3);
+assert.equal(all.filter(p=>['Check role','No source'].includes(p.roleStatus)).length,8);
+assert.equal(all.filter(p=>p.value==null).length,258);assert.equal(all.filter(p=>p.performance?.some(r=>r.bonus)).length,149);
 const map=new Map([['real-save-sentinel','preserved']]),storage={get length(){return map.size},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
 const before=saveCareer(storage,createCareer(oldData,'bolton-wanderers','T old',1421));
 const current=saveCareer(storage,createCareer(data,'bolton-wanderers','T new',1422));validateCareer(current);

@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-22",
+  "baseCommit": "f726f62d0b795ee8c07ec28e2e9bbde3afc5cb8d",
+  "policy": "First-party departure and named membership evidence; separate numbered match corroboration from official lists. Preserve archive and all previous valuations. Model estimates remain EUR and never become verified GBP or fees. Current roles are coarse game selections.",
+  "replacements": [
+    {
+      "clubId": "exeter-city",
+      "outgoing": {
+        "name": "Kieran Wilson",
+        "shirt": 37,
+        "position": 7,
+        "gbpMillions": 0.063,
+        "nationality": "Scotland",
+        "review": null
+      },
+      "incoming": {
+        "name": "Danny Rose",
+        "shirt": 32,
+        "position": 7,
+        "nationality": "England",
+        "age": 33
+      },
+      "squad": {
+        "url": "https://cdn.bristolrovers.co.uk/sites/default/files/2026-09/Exeter%20City%2026-09-2026.pdf#page=1",
+        "date": "2026-09-26",
+        "kind": "club"
+      },
+      "countryRole": {
+        "url": "https://www.exetercityfc.co.uk/deadlineday",
+        "date": "2026-09-01",
+        "kind": "club"
+      },
+      "datedMembership": {
+        "url": "https://www.tottenhamhotspur.com/news/1089165/academy-under-21s-slip-up-at-exeter",
+        "date": "2026-09-08",
+        "kind": "club"
+      },
+      "departure": {
+        "url": "https://www.exetercityfc.co.uk/KieranHull",
+        "date": "2026-09-02",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.skysports.com/football/northampton-town-vs-exeter-city/teams/6084766145578746232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://theanalyst.com/players/2963/danny-rose",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://grecianarchive.exeter.ac.uk/items/show/22998",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 200000,
+        "role": "F (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/exeter-city",
+        "checkedAt": "2026-12-22",
+        "providerDate": "2026-11-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/danny-rose-1",
+        "classification": "model_estimate"
+      },
+      "note": "Exeter explicitly confirms Wilson joined Hull for undisclosed fee on 2 September, and Rose signed permanently on 1 September (subject to clearance, subsequent match proves played). Bristol Rovers official numbered sheet 26 September #32; Sky December 19 #32 substitute. Opta and FootballTransfers England affiliation and age 33; Grecian Archive conflicts on exact DOB, do not store DOB. Team ETV and individual 1 November ETV agree at displayed €0.2m; model only, not fee.",
+      "discoveredDeparture": true
+    },
+    {
+      "clubId": "charlton-athletic",
+      "outgoing": {
+        "name": "Greg Docherty",
+        "shirt": 10,
+        "position": 6,
+        "gbpMillions": 0.8,
+        "nationality": "Scotland",
+        "review": "transfer_away_review"
+      },
+      "incoming": {
+        "name": "Oliver Skipp",
+        "shirt": 34,
+        "position": 6,
+        "nationality": "England",
+        "age": 26
+      },
+      "squad": {
+        "url": "https://www.lcfc.com/media-article/oliver-skipp-charlton-athletic-cafc-loan-leicester-city-lcfc",
+        "date": "2026-09-02",
+        "kind": "club"
+      },
+      "countryRole": {
+        "url": "https://www.lcfc.com/media-article/oliver-skipp-charlton-athletic-cafc-loan-leicester-city-lcfc",
+        "date": "2026-09-02",
+        "kind": "club"
+      },
+      "datedMembership": {
+        "url": "https://www.cafc.co.uk/news/jones-hails-wonderful-point-road",
+        "date": "2026-09-02",
+        "kind": "club"
+      },
+      "departure": {
+        "url": "https://www.cafc.co.uk/news/greg-docherty-departs",
+        "date": "2026-09-02",
+        "kind": "club"
+      },
+      "crossChecks": [
+        {
+          "url": "https://www.pnefc.net/news/2026/november/06/gallery---greg-docherty-signs-for-pne/",
+          "date": "2026-11-06",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.cafc.co.uk/news/10-man-addicks-gain-point-den",
+          "date": "2026-12-19",
+          "kind": "club"
+        },
+        {
+          "url": "https://theanalyst.com/players/4071/oliver-skipp",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "etv": {
+        "provider": "FootballTransfers",
+        "currency": "EUR",
+        "amount": 2300000,
+        "role": "DM, M (C)",
+        "url": "https://www.footballtransfers.com/en/teams/uk/charlton-athletic",
+        "checkedAt": "2026-12-22",
+        "providerDate": "2026-12-01",
+        "dateSource": "https://www.footballtransfers.com/en/players/oliver-skipp",
+        "classification": "model_estimate"
+      },
+      "note": "Charlton official exit confirms mutual consent and Leicester club confirms season loan, Charlton manager confirms addition. December 19 bench and December 5 numbered match sources confirm #34; Opta England affiliation, age 26, midfielder. Club-issued numbered sheet unavailable: separate match corroboration, never count as official registration. December 1 published EUR ETV model only.",
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/millwall-vs-charlton-athletic/teams/7556444002234196232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.xglabfootball.com/en/explore/matches/charlton-athletic-birmingham-city-2026-12-05/",
+          "date": "2026-12-05",
+          "kind": "independent"
+        }
+      ],
+      "classification": "corroborated_match_replacement"
+    }
+  ],
+  "shirtCorrections": [],
+  "corroboratedMatchReviews": [
+    {
+      "clubId": "lincoln-city",
+      "player": "Adam Reach",
+      "fromShirt": 3,
+      "toShirt": 3,
+      "position": 2,
+      "group": "D",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D, M (L)",
+      "firstParty": {
+        "url": "https://www.weareimps.com/news/derby-county-1-imps-1",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://statcaddie.co.uk/matches/derby-county-vs-lincoln-city-19-dec-2026",
+        "date": "2026-12-19",
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/derby-county-vs-lincoln-city/teams/4743340797197686232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/derby-county-vs-lincoln-city-19-dec-2026",
+          "date": "2026-12-19",
+          "kind": "independent"
+        }
+      ],
+      "note": "Club match report identifies left-sided actions. December 19 numbered two match sheets #3; StatCaddie defender group, although another formation groups him as wing-back. Retain coarse LB/left wing-back selection and earlier midfield evidence."
+    },
+    {
+      "clubId": "lincoln-city",
+      "player": "Reeco Hackett",
+      "fromShirt": 7,
+      "toShirt": 7,
+      "position": 4,
+      "group": "F",
+      "previousRoleStatus": "No source",
+      "previousReview": "",
+      "previousSeasonRole": null,
+      "previousProviderPosition": null,
+      "firstParty": {
+        "url": "https://www.weareimps.com/news/derby-county-1-imps-1",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.fotmob.com/en-GB/players/866650/reeco-hackett",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/derby-county-vs-lincoln-city/teams/4743340797197686232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/derby-county-vs-lincoln-city-19-dec-2026",
+          "date": "2026-12-19",
+          "kind": "independent"
+        }
+      ],
+      "note": "Club confirms December 19 goal. Both numbered sheets #7, StatCaddie forward group; FotMob current primary right winger. Map archived LW to RW/RM as current broad attacking flank role rather than claiming every match on right.",
+      "fromPosition": 5
+    },
+    {
+      "clubId": "cambridge-united",
+      "player": "Dominic Ball",
+      "fromShirt": 4,
+      "toShirt": 4,
+      "position": 6,
+      "group": "M",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "D",
+      "previousProviderPosition": "DM, M (C)",
+      "firstParty": {
+        "url": "https://www.lcfc.com/match-centre-stats?gameId=2648010",
+        "date": "2026-12-01",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.leytonorient.com/news/2025/june/23/dom-ball-to-depart-leyton-orient/",
+        "date": "2025-06-23",
+        "kind": "club"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/cambridge-united-vs-stevenage/teams/4699320432505728232",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/cambridge-united-vs-stevenage-18-dec-2026",
+          "date": "2026-12-18",
+          "kind": "independent"
+        }
+      ],
+      "note": "Leicester official match centre shows Ball scored December 1; former club confirms midfielder signed Cambridge June 2025. Two December 18 sheets #4, StatCaddie midfield group; Opta season label midfielder. Retain CM, earlier defender label preserved."
+    },
+    {
+      "clubId": "exeter-city",
+      "player": "Ajay Matthews",
+      "fromShirt": 15,
+      "toShirt": 15,
+      "position": 7,
+      "group": "F",
+      "previousRoleStatus": "No source",
+      "previousReview": "",
+      "previousSeasonRole": null,
+      "previousProviderPosition": null,
+      "firstParty": {
+        "url": "https://www.exetercityfc.co.uk/deadlineday",
+        "date": "2026-09-01",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.exetercityfc.co.uk/deadlineday",
+        "date": "2026-09-01",
+        "kind": "club"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/exeter-city-vs-tottenham-hotspur-u21/teams/577336",
+          "date": "2026-09-08",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.skysports.com/football/huddersfield-town-vs-exeter-city/teams/578924",
+          "date": "2026-11-07",
+          "kind": "independent"
+        }
+      ],
+      "note": "Club confirms season-long loan as striker; subsequent September start and November FA Cup bench #15. No claim of December appearance or match fitness; latest available named sheet November 7. Preserve null GBP."
+    },
+    {
+      "clubId": "gillingham",
+      "player": "Robbie McKenzie",
+      "fromShirt": 14,
+      "toShirt": 14,
+      "position": 6,
+      "group": "M",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "D",
+      "previousProviderPosition": "DM, M (C)",
+      "firstParty": {
+        "url": "https://www.youtube.com/watch?v=lA14rxndRhg",
+        "date": "2026-02-26",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://theanalyst.com/players/2952/robbie-mckenzie",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/gillingham-vs-grimsby-town/teams/561200",
+          "date": "2026-10-24",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.soccerbase.com/players/player.sd?player_id=107301",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Gillingham official February 2026 media describes midfielder; current season Opta midfield and FBref October 24 CM; #14 Sky October and Soccerbase. Last verified league appearance October 24, not December availability. Map CB to CM, preserve history.",
+      "fromPosition": 3
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Lewis Freestone",
+      "fromShirt": 6,
+      "toShirt": 6,
+      "position": 3,
+      "group": "D",
+      "previousRoleStatus": "Compatible",
+      "previousReview": "Check number 6 / 16",
+      "previousSeasonRole": "D",
+      "previousProviderPosition": "D (CL)",
+      "firstParty": {
+        "url": "https://www.stevenagefc.com/news/2026/december/18/report--cambridge-1---0-stevenage-fc/",
+        "date": "2026-12-18",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://statcaddie.co.uk/matches/cambridge-united-vs-stevenage-18-dec-2026",
+        "date": "2026-12-18",
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/cambridge-united-vs-stevenage/teams/4699320432505728232",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/cambridge-united-vs-stevenage-18-dec-2026",
+          "date": "2026-12-18",
+          "kind": "independent"
+        }
+      ],
+      "note": "Club reports first start since September. Both December 18 numbered current match sources #6, #16 assigned to Kaelan Casey. Retain existing #6; conflicting club directory #16 preserved, flag resolved as match corroboration not amended club registration.",
+      "previousOfficial": {
+        "name": "Lewis Freestone",
+        "shirt": 16,
+        "role": "D",
+        "country": null,
+        "url": "https://www.stevenagefc.com/teams/",
+        "checked": "2026-12-16"
+      }
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Daniel Phillips",
+      "fromShirt": 8,
+      "toShirt": 8,
+      "position": 6,
+      "group": "M",
+      "previousRoleStatus": "Compatible",
+      "previousReview": "Check number 8 / 22",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "DM, M (C)",
+      "firstParty": {
+        "url": "https://www.stevenagefc.com/news/2026/december/18/report--cambridge-1---0-stevenage-fc/",
+        "date": "2026-12-18",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.stevenagefc.com/teams/",
+        "date": null,
+        "kind": "club"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/cambridge-united-vs-stevenage/teams/4699320432505728232",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/cambridge-united-vs-stevenage-18-dec-2026",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.skysports.com/football/stevenage-vs-stockport-county/teams/7849687133705781232",
+          "date": "2026-12-12",
+          "kind": "independent"
+        }
+      ],
+      "note": "December 18 match and numbered sources agree #8 and midfield. Club match report confirms fixture, earlier December 12 match also #8. Retain #8; conflicting directory #22 retained; current match evidence not amended official registration.",
+      "previousOfficial": {
+        "name": "Daniel Phillips",
+        "shirt": 22,
+        "role": "M",
+        "country": null,
+        "url": "https://www.stevenagefc.com/teams/",
+        "checked": "2026-12-16"
+      }
+    }
+  ],
+  "pendingReviews": [
+    {
+      "clubId": "exeter-city",
+      "player": "George Williams",
+      "status": "identity_role_affiliation_review",
+      "sources": [
+        {
+          "url": "https://grecianarchive.exeter.ac.uk/items/show/20664",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.skysports.com/football/huddersfield-town-vs-exeter-city/teams/578924",
+          "date": "2026-11-07",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.playmakerstats.com/player/george-williams/2517800?epoca_id=156",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/players/2444209/george-williams",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Schoolboy academy player #44, not older same-named Wales international; independent sources label midfielder and England; no first-party football affiliation yet. Do not infer affiliation from Somerset or copy senior namesake valuation."
+    },
+    {
+      "clubId": "cambridge-united",
+      "player": "Ben Knight",
+      "status": "retain_role_review",
+      "sources": [
+        {
+          "url": "https://theanalyst.com/players/5823/ben-knight",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://statcaddie.co.uk/matches/cambridge-united-vs-stevenage-18-dec-2026",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://footballlowdown.com/cambridge-united-secure-long-term-future-of-former-manchester-city-talent/",
+          "date": "2026-12-06",
+          "kind": "independent"
+        }
+      ],
+      "note": "December numbered match confirms #10, but match forward vs Opta midfielder and secondary report attacker. Keep CM pending first-party role clarification."
+    },
+    {
+      "clubId": "mansfield-town",
+      "player": "Lucas Akins",
+      "status": "retain_role_review",
+      "sources": [
+        {
+          "url": "https://www.mansfieldtown.net/news/2026/december/19/team-news--plymouth-v-stags/",
+          "date": "2026-12-19",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.mansfieldtown.net/teams/academy/lucasakins",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/players/75416/lucas-akins",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/matches/plymouth-argyle-vs-mansfield-town/2qtmrw",
+          "date": "2026-12-19",
+          "kind": "independent"
+        }
+      ],
+      "note": "Club profile versatile forward; official group D; FotMob right wing-back primary, December formation other flank. Do not pick side without more evidence."
+    },
+    {
+      "clubId": "chesterfield",
+      "player": "Liam Mandeville",
+      "status": "retain_role_review",
+      "sources": [
+        {
+          "url": "https://www.chesterfield-fc.co.uk/news/2026/december/14/mandeville-reaches-350-appearances-for-spireites/",
+          "date": "2026-12-14",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.chesterfield-fc.co.uk/teams/",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://theanalyst.com/players/2776/liam-mandeville",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Official #7 milestone, directory striker under midfield group, independent midfielder. Preserve pending role."
+    },
+    {
+      "clubId": "preston-north-end",
+      "player": "Thierry Small",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.pnefc.net/teams/first-team/thierrysmall",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.pnefc.net/news/2026/december/13/thierry-small-believes-results-will-come-for-pne/",
+          "date": "2026-12-13",
+          "kind": "club"
+        },
+        {
+          "url": "https://theanalyst.com/players/2129/thierry-small",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club says wing-back/winger and forward; Opta defender. Number and role conflict still pending."
+    }
+  ],
+  "kitReviews": [
+    {
+      "clubId": "walsall",
+      "status": "kit_unresolved",
+      "source": {
+        "url": "https://shop.saddlers.co.uk/collections/replica-kit",
+        "date": null,
+        "kind": "club"
+      },
+      "note": "Only away and third youth socks shown; home socks still unverified."
+    },
+    {
+      "clubId": "bromley",
+      "status": "kit_unresolved",
+      "source": {
+        "url": "https://www.bromleyfc.co.uk/news/2026/november/20/2026-27-home-shirt-back-in-stock-/",
+        "date": "2026-11-20",
+        "kind": "club"
+      },
+      "note": "Home shirt but not socks."
+    },
+    {
+      "clubId": "york-city",
+      "status": "kit_unresolved",
+      "source": {
+        "url": "https://www.yorkcityfootballclub.co.uk/news/2026/july/05/york-city-2026-27-home-shirt-revealed",
+        "date": "2026-07-05",
+        "kind": "club"
+      },
+      "note": "Shirt release does not specify socks."
+    },
+    {
+      "clubId": "crawley-town",
+      "status": "kit_unresolved",
+      "source": {
+        "url": "https://www.sussexexpress.co.uk/sport/football/crawley-town-unveil-new-home-kit-for-202627-season-8831773",
+        "date": "2026-07-31",
+        "kind": "independent"
+      },
+      "note": "Standard shirt release not socks."
+    }
+  ]
+}

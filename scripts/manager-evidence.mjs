@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const read=file=>JSON.parse(fs.readFileSync('data/'+file+'.json','utf8'));
 const pack=read('manager-squads-2026-12-16');
 const stats=read('manager-performance-2026-12-16');
-export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m','database-evidence-2026-12-17-batch-n','database-evidence-2026-12-18-batch-o','database-evidence-2026-12-20-batch-p','database-evidence-2026-12-21-batch-s','database-evidence-2026-12-22-batch-t'];
+export const rosterFiles=['database-evidence-2026-12-16-batch-l','database-evidence-2026-12-17-batch-m','database-evidence-2026-12-17-batch-n','database-evidence-2026-12-18-batch-o','database-evidence-2026-12-20-batch-p','database-evidence-2026-12-21-batch-s','database-evidence-2026-12-22-batch-t','database-evidence-2026-12-22-batch-u'];
 export const rosterPacks=rosterFiles.map(read);
 export const currentRoster={replacements:rosterPacks.flatMap(p=>p.replacements)};
 const observations=read('valuation-observations-2026-12-15');
@@ -39,8 +39,10 @@ for(const entry of batch.replacements){
   etv.provider!=='FootballTransfers'||etv.currency!=='EUR'||etv.classification!=='model_estimate'||!Number.isFinite(etv.amount)||etv.amount<=0||
   !etv.url.startsWith('https://www.footballtransfers.com/en/teams/')||etv.checkedAt!==batch.checkedAt||
   (etv.providerDate!==null&&(!etv.dateSource||!sourceOK({url:etv.dateSource,date:etv.providerDate}))))throw Error('Invalid current roster evidence '+k);
+ const corroborated=entry.classification==='corroborated_match_replacement';
+ if(corroborated&&(!Array.isArray(entry.numberSources)||entry.numberSources.length<2||new Set(entry.numberSources.map(q=>q.url)).size!==entry.numberSources.length||!entry.numberSources.every(q=>q.kind==='independent'&&q.date&&sourceOK(q))||squad.kind!=='club'||departure.kind!=='club'))throw Error('Invalid corroborated replacement '+k);
  replacements.set(k,entry);
- targets.set(target,{name:incoming.name,shirt:incoming.shirt,role,country:incoming.nationality,url:squad.url,checked:batch.checkedAt});
+ if(!corroborated)targets.set(target,{name:incoming.name,shirt:incoming.shirt,role,country:incoming.nationality,url:squad.url,checked:batch.checkedAt});
 }
 for(const entry of batch.shirtCorrections){
  const {clubId,player,from,to,role,sheet,roleEvidence,crossChecks}=entry;
@@ -63,9 +65,12 @@ for(const entry of batch.countryCorrections??[]){
 }
 for(const e of batch.corroboratedMatchReviews??[]){
  const k=key(e.clubId,e.player),allowed=['G','D','D','D','MF','MF','M','F'][e.position];
- if(matchReviews.has(k)||targets.has(k)||!allowed?.includes(e.group)||!/^[GDMF]$/.test(e.group)||
+ const existing=targets.get(k);
+ const confirmedDirectoryMismatch=e.previousOfficial&&existing&&JSON.stringify(e.previousOfficial)===JSON.stringify(existing)&&existing.shirt!==e.toShirt&&e.fromShirt===e.toShirt;
+ if(matchReviews.has(k)||(existing&&!confirmedDirectoryMismatch)||(!existing&&e.previousOfficial)||!allowed?.includes(e.group)||!/^[GDMF]$/.test(e.group)||
     ![e.fromShirt,e.toShirt].every(n=>Number.isInteger(n)&&n>=1&&n<=99)||e.firstParty.kind!=='club'||!e.firstParty.date||
-    e.numberSources.length<2||!e.numberSources.some(q=>q.kind==='independent'&&q.date)||!e.note||
+    e.numberSources.length<2||new Set(e.numberSources.map(q=>q.url)).size!==e.numberSources.length||!e.numberSources.some(q=>q.kind==='independent'&&q.date)||!e.note||
+    (e.fromPosition!==undefined&&(!Number.isInteger(e.fromPosition)||e.fromPosition<0||e.fromPosition>7||e.fromPosition===e.position))||
     ![e.firstParty,e.roleSource,...e.numberSources].every(sourceOK))throw Error('Invalid corroborated match evidence '+k);
  matchReviews.set(k,{...e,checkedAt:batch.checkedAt});
 }
@@ -125,7 +130,7 @@ export function reconcile(c,p,a,old){
  const change=p.previousName||p.previousShirt;
  const follow=followups.entries.find(e=>e.clubId===c.id&&e.player===p.name);
  p.followUp=replacement?{sourceUrl:replacement.datedMembership.url,evidenceDate:replacement.datedMembership.date,note:replacement.note}:number?{sourceUrl:number.roleEvidence.url,evidenceDate:number.roleEvidence.date,note:number.note}:change?null:follow||null;
- p.squadUrl=change?official.url:a.squadSourceUrl;
+ p.squadUrl=change?(replacement?.squad.url??official.url):a.squadSourceUrl;
  p.sourceLinked=!!p.squadUrl;
  p.review=change?'':a.membershipReviewStatus||(!a.squadSourceUrl?'Check squad or number':'');
  if(official&&official.shirt!==p.shirt)p.review='Check number '+p.shirt+' / '+official.shirt;
@@ -148,9 +153,10 @@ export function reconcile(c,p,a,old){
  }
  const match=matchReviews.get(k);
  if(match){
-  if(p.official||p.previousName||p.previousShirt||p.position!==match.position||p.shirt!==match.fromShirt||
+  if(JSON.stringify(p.official)!==JSON.stringify(match.previousOfficial??null)||p.previousName||p.previousShirt||p.position!==(match.fromPosition??match.position)||p.shirt!==match.fromShirt||
      p.review!==match.previousReview||c.players.some(q=>q!==p&&(matchReviews.get(key(c.id,q.name))?.toShirt??q.shirt)===match.toShirt))throw Error('Recheck corroborated match '+k);
   if(match.fromShirt!==match.toShirt){p.previousShirt=p.shirt;p.shirt=match.toShirt;p.changeUrl=match.numberSources[0].url;}
+  if(match.fromPosition!==undefined){if(a.position!==match.fromPosition||p.previousPosition!==undefined)throw Error('Recheck match position '+k);p.previousPosition=p.position;p.position=match.position;p.changeUrl=match.roleSource.url;}
   p.matchReview=match;p.sourceLinked=true;p.review='';p.squadUrl=match.firstParty.url;
   p.followUp={sourceUrl:match.firstParty.url,evidenceDate:match.firstParty.date,note:match.note};
  }
@@ -167,9 +173,13 @@ export function reconcile(c,p,a,old){
 
 export function compareRole(p,allowed,published){
  if(p.matchReview){
-  if(p.roleStatus!==p.matchReview.previousRoleStatus||p.seasonRole!==p.matchReview.previousSeasonRole||p.publishedPosition!==p.matchReview.previousProviderPosition||!allowed.includes(p.matchReview.group))throw Error('Recheck corroborated role '+p.name);
+  const oldAllowed=['G','D','D','D','MF','MF','M','F'][p.matchReview.fromPosition??p.position];
+  const oldMismatch=(p.seasonRole&&!oldAllowed.includes(p.seasonRole))||(published.length&&!published.some(v=>oldAllowed.includes(v)));
+  const prior=oldMismatch?'Check role':(!published.length&&!p.seasonRole?'No source':'Compatible');
+  if(prior!==p.matchReview.previousRoleStatus||p.seasonRole!==p.matchReview.previousSeasonRole||p.publishedPosition!==p.matchReview.previousProviderPosition||!allowed.includes(p.matchReview.group))throw Error('Recheck corroborated role '+p.name);
   p.roleStatus='Corroborated match role';return;
  }
+ if(p.replacementEvidence?.classification==='corroborated_match_replacement'){if(!published.some(v=>allowed.includes(v)))throw Error('Recheck corroborated replacement role '+p.name);p.roleStatus='Corroborated match role';return;}
  if(!p.official||p.review)return;
  if(p.positionEvidence){
   if(p.seasonRole!==p.positionEvidence.previousSeasonRole||p.publishedPosition!==p.positionEvidence.previousProviderPosition||!allowed.includes(p.positionEvidence.verifiedGroup))throw Error('Recheck prior position sources '+p.name);

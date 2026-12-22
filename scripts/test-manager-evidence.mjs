@@ -19,14 +19,14 @@ for(const k of kits.entries){
 }
 assert.ok(data.clubs.filter(c=>c.kit.complete).length>=81);
 assert.equal(pack.clubs.length,59);
-assert.equal(db.filter(p=>p.official).length,923);
+assert.equal(db.filter(p=>p.official).length,924);
 for(const c of pack.clubs){
  link(c.url);
  for(const [player,name,shirt,role,country] of c.rows){
   const p=find(c.id,player);
   assert.deepEqual(p.official,{name,role,shirt,country,url:c.url,checked:pack.checkedAt});
   if(norm(player)!==norm(name))link(pack.aliases.find(a=>a[0]===player)[1]);
-  if(p.shirt!==shirt)assert.ok(p.review.startsWith('Check number'));
+  if(p.shirt!==shirt)assert.ok(p.review.startsWith('Check number')||(p.matchReview?.previousOfficial?.shirt===shirt&&p.matchReview.toShirt===p.shirt));
  }
 }
 const career=createCareer(data,'tranmere-rovers','Evidence QA',17);
@@ -44,19 +44,20 @@ for(const c of data.clubs){
   if(p.previousShirt||p.previousName){
    assert.equal(c.players.filter(t=>t.shirt===p.shirt).length,1);
    if(p.matchReview){assert.equal(p.shirt,p.matchReview.toShirt);assert.equal(p.squadUrl,p.matchReview.firstParty.url);assert.equal(p.official,null);}
+   else if(p.replacementEvidence?.classification==='corroborated_match_replacement'){assert.equal(p.official,null);assert.equal(p.shirt,p.replacementEvidence.incoming.shirt);assert.equal(p.squadUrl,p.replacementEvidence.squad.url);}
    else {assert.equal(p.shirt,p.official.shirt);assert.equal(p.squadUrl,p.official.url);}
    link(p.changeUrl);
   }
-  if(p.previousPosition!==undefined&&!p.positionEvidence)assert.equal(p.official.role,'M');
+  if(p.previousPosition!==undefined&&!p.positionEvidence&&!p.matchReview)assert.equal(p.official.role,'M');
   if(p.estimates)for(const e of p.estimates){assert.equal(p.value,null);assert.equal(p.etv,null);assert.ok(e.eur>0);link(e.url)}
  }
 }
-assert.equal(db.filter(p=>p.previousShirt).length,27);
-assert.equal(db.filter(p=>p.previousPosition!==undefined).length,25);
+assert.equal(db.filter(p=>p.previousShirt).length,29);
+assert.equal(db.filter(p=>p.previousPosition!==undefined).length,27);
 assert.deepEqual(db.filter(p=>p.countryReview).map(p=>p.name).sort(),['Chuba Akpom']);
-assert.equal(db.filter(p=>p.review).length,6);
-assert.equal(db.filter(p=>p.roleStatus==='No source').length,7);
-assert.equal(db.filter(p=>p.roleStatus==='Check role').length,8);
+assert.equal(db.filter(p=>p.review).length,3);
+assert.equal(db.filter(p=>p.roleStatus==='No source').length,3);
+assert.equal(db.filter(p=>p.roleStatus==='Check role').length,5);
 assert.equal(db.filter(p=>p.estimates?.length).length,77);
 assert.deepEqual(db.filter(p=>p.value==null&&p.etv==null&&!p.estimates?.length).map(p=>p.name).sort(),['George Williams','Jay Snook']);
 const keeper=find('tranmere-rovers','Coniah Boyce-Clarke');
@@ -88,4 +89,4 @@ assert.equal(find('man-city','Erling Haaland').profile.finishing,96);
 assert.equal(find('man-city','Erling Haaland').performance.find(r=>r.metric==='goals90').bonus,0);
 assert.equal(find('crystal-palace','Jean-Philippe Mateta').performance.find(r=>r.metric==='goals90').bonus,2);
 assert.equal(find('brentford','Callum Wilson').performance.find(r=>r.metric==='goals90').bonus,0);
-console.log('Manager evidence checked across 92 clubs, 923 official rows, 686 observations, 149 model adjustments and no value promotions.');
+console.log('Manager evidence checked across 92 clubs, 924 official rows, 686 observations, 149 model adjustments and no value promotions.');
