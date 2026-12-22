@@ -50,16 +50,16 @@ for(const e of batch.pendingReviews){
  const p=find(e.clubId,e.player);assert.ok(p);
  if(e.status==='retain_review')assert.ok(p.review);
  if(e.status==='retain_country_review')assert.ok(p.countryReview);
- if(e.status==='numbered_role_needed')assert.ok(['No source','Check role'].includes(p.roleStatus));
+ if(e.status==='numbered_role_needed')assert.ok(['No source','Check role'].includes(p.roleStatus)||p.matchReview?.player===e.player);
  if(e.status==='retain_role_review')assert.equal(p.roleStatus,'Check role');
  for(const src of e.sources){assert.equal(new URL(src.url).protocol,'https:');assert.ok(src.date===null||src.date<=batch.checkedAt);}
 }
 const all=data.clubs.flatMap(c=>c.players);
 assert.equal(data.clubs.length,92);assert.equal(all.length,1472);
 assert.equal(all.filter(p=>p.official).length,923);
-assert.equal(all.filter(p=>p.roleStatus==='Check role').length,13);
-assert.equal(all.filter(p=>p.roleStatus==='No source').length,8);
-assert.equal(all.filter(p=>p.review).length,9);
+assert.equal(all.filter(p=>p.roleStatus==='Check role').length,8);
+assert.equal(all.filter(p=>p.roleStatus==='No source').length,7);
+assert.equal(all.filter(p=>p.review).length,6);
 assert.equal(all.filter(p=>p.countryReview).length,1);
 assert.equal(all.filter(p=>p.value==null).length,256);
 assert.equal(all.filter(p=>p.value==null&&p.etv==null&&!p.estimates?.length).length,2);

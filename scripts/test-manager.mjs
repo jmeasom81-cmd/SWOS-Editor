@@ -13,7 +13,7 @@ const newUnknown=data.clubs.flatMap(c=>c.players).filter(p=>p.replacementEvidenc
 assert.equal(newUnknown,18);
 const unknown=archiveUnknown+newUnknown;
 assert.equal(data.clubs.flatMap(c=>c.players).filter(p=>p.value===null).length,unknown);
-assert.equal(data.clubs.flatMap(c=>c.players).filter(p=>p.sourceLinked).length,audit.players.filter(p=>!!p.squadSourceUrl).length+26);
+assert.equal(data.clubs.flatMap(c=>c.players).filter(p=>p.sourceLinked).length,audit.players.filter(p=>!!p.squadSourceUrl).length+29);
 class Store{
   map=new Map();fail=false;get length(){return this.map.size}key(i){return [...this.map.keys()][i]??null}getItem(k){return this.map.get(k)??null}setItem(k,v){if(this.fail)throw Error('Quota exceeded');this.map.set(k,String(v))}
 }

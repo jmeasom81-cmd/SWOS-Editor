@@ -45,6 +45,7 @@ const steps = [
   "scripts/test-kit-component-evidence-2026-12-20-batch-q.mjs",
   "scripts/test-kit-component-evidence-2026-12-21-batch-r.mjs",
   "scripts/test-database-evidence-2026-12-21-batch-s.mjs",
+  "scripts/test-database-evidence-2026-12-22-batch-t.mjs",
   "scripts/test-manager-external.mjs",
   "scripts/test-touchline.mjs",
   "scripts/test-season-run.mjs",

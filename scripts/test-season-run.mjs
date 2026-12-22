@@ -33,7 +33,7 @@ const people=data.clubs.flatMap(c=>c.players);
 assert.ok(people.filter(p=>p.seasonRole).length>=1082);
 assert.ok(people.filter(p=>p.publishedPosition||p.seasonRole).length>=1416);
 for(const p of people){
- if(!p.publishedPosition&&!p.seasonRole&&!p.official)assert.equal(p.roleStatus,'No source');
+ if(!p.publishedPosition&&!p.seasonRole&&!p.official&&!p.matchReview)assert.equal(p.roleStatus,'No source');
  if(p.seasonRole)assert.match(p.nationCode,/^[A-Z]{3}$/);
 }
 const {matchAbility}=await import('../manager/external.mjs');

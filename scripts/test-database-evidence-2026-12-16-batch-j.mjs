@@ -62,6 +62,7 @@ for(const e of batch.shirtReviews){
  const p=player(e.clubId,e.player);
  const superseded=latest.shirtCorrections.find(r=>r.clubId===e.clubId&&r.player===e.player);
  if(superseded){assert.equal(p.shirt,superseded.to);assert.equal(p.previousShirt,e.storedShirt);assert.ok(!p.review);}
+ else if(p.matchReview?.fromShirt===e.storedShirt&&p.matchReview.toShirt!==e.storedShirt){assert.equal(p.shirt,p.matchReview.toShirt);assert.equal(p.previousShirt,e.storedShirt);assert.ok(p.matchReview.previousReview&&!p.review);}
  else {assert.equal(p.shirt,e.storedShirt);assert.ok(p.review);assert.equal(p.previousShirt,undefined);}
 }
 for(const e of batch.otherReviews){

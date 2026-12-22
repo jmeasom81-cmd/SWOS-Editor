@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-22",
+  "baseCommit": "37bf67b96ddeff95366597fcb053379ee6645af1",
+  "policy": "Corroborated current match observations: first-party club participation or club-issued document plus independently identified number/role evidence; not an official registration list. Preserve historical values, roles, and unknowns. Retain contradictions to newer club sources.",
+  "replacements": [],
+  "shirtCorrections": [],
+  "corroboratedMatchReviews": [
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Ruben Rodrigues",
+      "fromShirt": 27,
+      "toShirt": 20,
+      "position": 6,
+      "group": "M",
+      "previousRoleStatus": "Compatible",
+      "previousReview": "Check squad or number",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "AM, M (C)",
+      "firstParty": {
+        "url": "https://www.watfordfc.com/news/2026/december/19/match-wrap-watford-boltonf-home/",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.fotmob.com/players/955974/ruben-rodrigues",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/watford-vs-bolton-wanderers/teams/8137197782539930232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.nurphoto.com/photo/14550039",
+          "date": "2026-11-25",
+          "kind": "independent"
+        }
+      ],
+      "note": "Watford official report confirms Rodrigues scored on 19 December; dated Sky match lists 20, and dated NurPhoto editorial caption explicitly identifies #20 on 25 November. FotMob recent AM starts. Correct duplicate 27, preserve archival shirt and CM slot. Number is corroborated match evidence, not club registry."
+    },
+    {
+      "clubId": "bristol-city",
+      "player": "Sam Bell",
+      "fromShirt": 20,
+      "toShirt": 11,
+      "position": 5,
+      "group": "F",
+      "previousRoleStatus": "Compatible",
+      "previousReview": "Check squad or number",
+      "previousSeasonRole": null,
+      "previousProviderPosition": "F, M (L)",
+      "firstParty": {
+        "url": "https://cdn.whufc.com/en/news/starting-xi-or-golambeckis-starts-against-bristol-city",
+        "date": "2026-12-12",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.fotmob.com/en-GB/players/1122563/samuel-bell",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/west-ham-united-vs-bristol-city/teams/7380679294789551232",
+          "date": "2026-12-12",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.tntsports.co.uk/football/championship/2026-2027/west-ham-united-bristol-city_mtc21887646/live.shtml",
+          "date": "2026-12-12",
+          "kind": "independent"
+        }
+      ],
+      "note": "West Ham first-party starting XI names Bell; dated Sky and TNT list 11 (Sky also lists Greenwood 20). FotMob lists LW; retain wide forward game slot. Older Sky profile 20 superseded by same-season match evidence; no club-issued numbered document located."
+    },
+    {
+      "clubId": "charlton-athletic",
+      "player": "Josh Edwards",
+      "fromShirt": 16,
+      "toShirt": 3,
+      "position": 2,
+      "group": "D",
+      "previousRoleStatus": "No source",
+      "previousReview": "Check squad or number",
+      "previousSeasonRole": null,
+      "previousProviderPosition": null,
+      "firstParty": {
+        "url": "https://www.cafc.co.uk/news/10-man-addicks-gain-point-den",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.fotmob.com/en-GB/players/876196/joshua-edwards",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/millwall-vs-charlton-athletic/teams/7556444002234196232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://clubshop.cafc.co.uk/collections/16-josh-edwards",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://resources.thfc.pulselive.com/thfc/document/2026/08/31/c6aecca0-c4aa-4280-8b9d-344571036916/Charlton-CC-2-H-26-Aug.pdf#page=1",
+          "date": "2026-08-26",
+          "kind": "club"
+        }
+      ],
+      "note": "Club report confirms December substitute appearance, official club shop collection heading says 3 Josh Edwards (legacy URL still says 16), Sky lists #3; Tottenham official Aug sheet gives 16 to Timothy Ouma. Keep LB, confirmed by October starts in FotMob."
+    },
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Max Conway",
+      "fromShirt": 25,
+      "toShirt": 25,
+      "position": 2,
+      "group": "D",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (L)",
+      "firstParty": {
+        "url": "https://www.rovers.co.uk/news/2026/december/05/report--bolton-wanderers-3-1-rovers/",
+        "date": "2026-12-05",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.bwfc.co.uk/news/match-report-wanderers-0-mansfield-town-1",
+        "date": "2025-12-29",
+        "kind": "club"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/watford-vs-bolton-wanderers/teams/8137197782539930232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.fotmob.com/players/1194102/max-conway",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Club calls him full-back in prior season; current opposing club report names Conway, current Sky #25, FotMob nine recent LB starts and one LWB. Retain LB despite older midfield group."
+    },
+    {
+      "clubId": "bolton-wanderers",
+      "player": "Luca Stephenson",
+      "fromShirt": 27,
+      "toShirt": 27,
+      "position": 1,
+      "group": "D",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (R), M (CR)",
+      "firstParty": {
+        "url": "https://www.watfordfc.com/news/2026/december/19/match-wrap-watford-boltonf-home/",
+        "date": "2026-12-19",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.bwfc.co.uk/news/luca-whos-landed",
+        "date": "2026-07-02",
+        "kind": "club"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/watford-vs-bolton-wanderers/teams/8137197782539930232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.livescore.com/en/football/team/bolton-wanderers/3102/squad/",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Bolton signing announcement explicitly right-back, also wing-back/midfield; Watford confirms December goal. Sky and LiveScore show 27. Rodrigues correction removes duplicate. Retain RB; no quoted official squad number."
+    },
+    {
+      "clubId": "bristol-city",
+      "player": "Scott Twine",
+      "fromShirt": 10,
+      "toShirt": 10,
+      "position": 6,
+      "group": "M",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "F",
+      "previousProviderPosition": "AM (C), M (CL)",
+      "firstParty": {
+        "url": "https://cdn.whufc.com/en/news/starting-xi-or-golambeckis-starts-against-bristol-city",
+        "date": "2026-12-12",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.fotmob.com/players/746406/scott-twine",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.skysports.com/football/west-ham-united-vs-bristol-city/teams/7380679294789551232",
+          "date": "2026-12-12",
+          "kind": "independent"
+        },
+        {
+          "url": "https://theanalyst.com/players/637/scott-twine",
+          "date": null,
+          "kind": "independent"
+        }
+      ],
+      "note": "Opponent official starting XI names Twine; Sky #10, FotMob primary attacking midfielder, Opta midfielder. Retain CM as closest available game role; do not claim a fixed contemporary tactic."
+    },
+    {
+      "clubId": "west-bromwich-albion",
+      "player": "Callum Styles",
+      "fromShirt": 4,
+      "toShirt": 4,
+      "position": 2,
+      "group": "D",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (L)",
+      "firstParty": {
+        "url": "https://cdn.wba.co.uk/sites/default/files/2026-11/Southampton%20Teamsheet.pdf#page=1",
+        "date": "2026-11-03",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://fbref.com/en/players/e96d5560/Callum-Styles",
+        "date": null,
+        "kind": "independent"
+      },
+      "numberSources": [
+        {
+          "url": "https://www.fotmob.com/players/748856/callum-styles",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://bbc.com.im/sport/football/articles/cx2j7zl7xxno",
+          "date": "2026-06-19",
+          "kind": "independent"
+        }
+      ],
+      "note": "Official November team sheet #4 and independent current December 18 LB deployment, FotMob primary LB, BBC June contract report describes left-back. Retain LB, official team sheet lists numbers but not position group. Hungary affiliation unchanged."
+    },
+    {
+      "clubId": "norwich-city",
+      "player": "Kellen Fisher",
+      "fromShirt": 35,
+      "toShirt": 35,
+      "position": 1,
+      "group": "D",
+      "previousRoleStatus": "Check role",
+      "previousReview": "",
+      "previousSeasonRole": "M",
+      "previousProviderPosition": "D (RL)",
+      "firstParty": {
+        "url": "https://www.youtube.com/watch?v=chZHn5J9gps",
+        "date": "2026-12-05",
+        "kind": "club"
+      },
+      "roleSource": {
+        "url": "https://www.canaries.co.uk/content/vote-for-the-december-player-of-the-month-2025",
+        "date": "2025-12-30",
+        "kind": "club"
+      },
+      "numberSources": [
+        {
+          "url": "https://ontheballcity.co.uk/wp-content/uploads/2026/08/2026_08_15_teamsheet_West_Bromwich_Albion.pdf#page=1",
+          "date": "2026-08-15",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.fotmob.com/en-GB/players/1395694/kellen-fisher",
+          "date": null,
+          "kind": "independent"
+        },
+        {
+          "url": "https://wrexhamafcarchive.co.uk/matchdetails.php?id=18025",
+          "date": "2026-12-05",
+          "kind": "independent"
+        }
+      ],
+      "note": "Norwich prior-season statement identifies right side of defence; club-issued August numbered sheet available via independent mirror and December named match archive and FotMob RB starts. Official club highlights confirm fixture, not individual shirt. Retain RB, with mixed provenance."
+    }
+  ],
+  "pendingReviews": [
+    {
+      "clubId": "charlton-athletic",
+      "player": "Greg Docherty",
+      "candidate": "Oliver Skipp",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.pnefc.net/news/2026/november/06/gallery---greg-docherty-signs-for-pne/",
+          "date": "2026-11-06",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.lcfc.com/media-article/oliver-skipp-charlton-athletic-cafc-loan-leicester-city-lcfc",
+          "date": "2026-09-02",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.cafc.co.uk/news/10-man-addicks-gain-point-den",
+          "date": "2026-12-19",
+          "kind": "club"
+        },
+        {
+          "url": "https://www.skysports.com/football/millwall-vs-charlton-athletic/teams/7556444002234196232",
+          "date": "2026-12-19",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.footballtransfers.com/en/players/oliver-skipp",
+          "date": "2026-12-01",
+          "kind": "independent"
+        }
+      ],
+      "note": "Departed Docherty; Skipp independently numbered 34, club confirms season loan and Dec 19 bench, €2.3m ETV dated Dec 1 model only. Need club-issued shirt source before replacement; no inherited price."
+    },
+    {
+      "clubId": "swansea-city",
+      "player": "Leo Walta",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.lafc.com/news/lafc-acquires-midfielder-leo-walta-on-loan-from-swansea-city",
+          "date": null,
+          "kind": "club"
+        },
+        {
+          "url": "https://www.mlssoccer.com/news/lafc-roster-update-hugo-lloris-leo-walta-in-talks-for-return",
+          "date": "2026-12-21",
+          "kind": "league"
+        }
+      ],
+      "note": "MLS reports talks to retain Walta after loan through 2026, not concluded permanent move or Swansea return. Recheck January."
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Lewis Freestone",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.boroguide.co.uk/seasons/match/2547/",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.stevenagefc.com/teams/",
+          "date": null,
+          "kind": "club"
+        }
+      ],
+      "note": "December match #6 vs official directory 16, continue to seek dated club issued numbered sheet."
+    },
+    {
+      "clubId": "stevenage",
+      "player": "Daniel Phillips",
+      "status": "retain_review",
+      "sources": [
+        {
+          "url": "https://www.boroguide.co.uk/seasons/match/2547/",
+          "date": "2026-12-18",
+          "kind": "independent"
+        },
+        {
+          "url": "https://www.stevenagefc.com/teams/",
+          "date": null,
+          "kind": "club"
+        }
+      ],
+      "note": "December match #8 vs official directory 22; retain review, no change."
+    }
+  ],
+  "kitReviews": [
+    {
+      "clubId": "bromley",
+      "status": "unresolved",
+      "component": "socks",
+      "source": {
+        "url": "https://www.bromleyfc.co.uk/news/2026/november/20/2026-27-home-shirt-back-in-stock-/",
+        "date": "2026-11-20",
+        "kind": "club"
+      },
+      "note": "Club confirms shirt, not socks."
+    },
+    {
+      "clubId": "crawley-town",
+      "status": "unresolved",
+      "component": "socks",
+      "source": {
+        "url": "https://www.crawleytownfc-shop.co.uk/",
+        "date": null,
+        "kind": "club"
+      },
+      "note": "Regular current kit collection no matching home sock evidence; no anniversary inference."
+    },
+    {
+      "clubId": "walsall",
+      "status": "unresolved",
+      "component": "socks",
+      "source": {
+        "url": "https://shop.saddlers.co.uk/collections/replica-kit",
+        "date": null,
+        "kind": "club"
+      },
+      "note": "Away and third youth socks listed, not home socks."
+    },
+    {
+      "clubId": "york-city",
+      "status": "unresolved",
+      "component": "socks",
+      "source": {
+        "url": "https://yorkcityfootballclubstore.co.uk/collections/home-kit",
+        "date": null,
+        "kind": "club"
+      },
+      "note": "Only separately labelled shirt and shorts confirmed, no standard socks."
+    }
+  ]
+}

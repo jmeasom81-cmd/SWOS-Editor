@@ -140,9 +140,9 @@ for(const e of batch.shirtCorrections){
  assert.equal(p.nationality,a.nationality);
  before.clubs.find(c=>c.id===e.clubId).players.find(p=>p.name===e.player).shirt=e.from;
 }
-assert.equal(roster.filter(p=>p.review).length,9);
+assert.equal(roster.filter(p=>p.review).length,6);
 assert.equal(roster.filter(p=>p.official).length,923);
-assert.equal(roster.filter(p=>p.sourceLinked).length,1467);
+assert.equal(roster.filter(p=>p.sourceLinked).length,1470);
 assert.equal(roster.filter(p=>p.value===null).length,256);
 assert.equal(archive.clubs.flatMap(c=>c.players).filter(p=>p.marketValueM===null).length,238);
 assert.equal(find('derby-county','Alex Mowatt').etvEvidence.providerDate,'2026-12-01');
