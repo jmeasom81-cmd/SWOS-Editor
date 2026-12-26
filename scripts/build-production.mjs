@@ -1,3 +1,4 @@
+import {mkdirSync, copyFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 const steps = [
   "scripts/test-research-safety.mjs",
@@ -51,3 +52,7 @@ for (const file of steps) {
  if (run.status!==0) {console.error('[SWOS build failed] '+file);process.exit(run.status||1);}
 }
 console.log('[SWOS build] All '+steps.length+' steps completed.');
+
+mkdirSync('dist', {recursive: true});
+copyFileSync('season-export.html', 'dist/season-export.html');
+console.log('[SWOS build] Season exporter copied to dist.');
