@@ -18,11 +18,15 @@ export function catalog(master) {
 }
 export function search(db,{query='',clubId='',division='',position='',min='',max=''}={}){
   const term=normalize(query);
+  // Blank bounds mean no filter; malformed or reversed bounds match nothing.
+  const lower=min===''?null:Number(min), upper=max===''?null:Number(max);
+  if ([lower,upper].some(v=>v!==null&&(!Number.isFinite(v)||v<0)) ||
+      (lower!==null&&upper!==null&&lower>upper)) return [];
   return db.players.filter(p=>(!term||normalize(p.player+' '+p.club).includes(term))&&
     (!clubId||p.clubId===clubId)&&(!division||p.division===division)&&
     (position===''||p.position===Number(position))&&
-    (min===''||(p.marketValueM!=null&&p.marketValueM>=Number(min)))&&
-    (max===''||(p.marketValueM!=null&&p.marketValueM<=Number(max))));
+    (min===''||(p.marketValueM!=null&&p.marketValueM>=lower))&&
+    (max===''||(p.marketValueM!=null&&p.marketValueM<=upper)));
 }
 export function squad(db,clubId){
   const club=db.clubs.find(c=>c.clubId===clubId);
