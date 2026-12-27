@@ -17,6 +17,15 @@ for(const e of cb.entries){
 }
 assert.ok(db.players.some(p=>p.marketValueM==null));
 assert.ok(search(db,{min:'0'}).every(p=>p.marketValueM!=null));
+
+// Valuation filter regression: unknowns must never become zero; invalid bounds fail closed.
+for(const bounds of [{min:'abc'},{max:'Infinity'},{min:'-1'},{max:'-1'},{min:'10',max:'1'},{min:' '},{max:'\t'},{min:null},{max:false},{min:'0x10'}]){
+  assert.deepEqual(search(db,bounds),[],JSON.stringify(bounds));
+}
+assert.deepEqual(search(db,{min:'',max:''}),db.players);
+assert.deepEqual(search(db,{min:'0',max:'0'}),db.players.filter(p=>p.marketValueM===0));
+assert.deepEqual(search(db,{min:'0.5',max:'2'}),db.players.filter(p=>p.marketValueM!=null&&p.marketValueM>=0.5&&p.marketValueM<=2));
+
 assert.throws(()=>squad(db,'cheeseboard'));
 assert.throws(()=>catalog({...data,season:'1996/97'}));
 assert.throws(()=>catalog({...data,clubs:data.clubs.slice(1)}));
