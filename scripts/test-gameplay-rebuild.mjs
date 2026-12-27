@@ -121,6 +121,12 @@ assert.throws(()=>ctx.applyEnglandGameplayRebuild(partial),/1,472/);
    if(ctx.gameplayReadSkills(encoded,0).join()!==levels.join()||(encoded[P.passing]&0xF0)!==0xA0)throw Error('Skill encoding round trip failed at '+i);
  }
 
+for(const division of [0,1,2,3])for(const value of [null,0,0.1,5,100]){
+ const keeper=ctx.gameplayRatings(['Keeper',0,value,3000,20,20,39],division,0);
+ assert.equal(keeper.levels.join(','),'0,0,0,0,0,0,0');
+ assert.equal(keeper.skillsStatus,'native_keeper_zero_baseline');
+}
+assert.ok(res.players.filter(p=>p.position===0).every(p=>p.ratings.every(v=>v===0)&&p.ratingsMethod==='native_keeper_zero_baseline'));
 const boosted=ctx.gameplayRatings(['Forward',7,5,1400,16,8,24],1,7);
 const baseline=ctx.gameplayRatings(['Forward',7,5,1400,0,0,24],1,7);
 assert.ok(boosted.levels[6]>=baseline.levels[6],'Goal impact should be non-negative');
