@@ -1592,20 +1592,24 @@
       "clubId": "gillingham",
       "description": "Royal-blue Macron home shirt with tonal wave graphic and white trim",
       "sourceUrl": "https://retail.gillinghamfootballclub.com/kit/home-kit/adult/1561_home-shirt-2627.html",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-27",
       "home": {
         "type": 0,
         "shirt1": 5,
         "shirt2": 5,
-        "shorts": null,
-        "socks": null
+        "shorts": 1,
+        "socks": 5
       },
       "homeShirtSourced": true,
-      "fullComponentsSourced": false,
+      "fullComponentsSourced": true,
       "paletteApproximation": true,
-      "note": "Official club shop confirms the 2026/27 Macron shirt; season-specific kit reporting identifies blue with tonal wave and white trim. SWOS plain blue omits wave texture. Shorts/socks show multiple match configurations and have not been fixed from an official full-set source. Current-season product listing located; colours still require confirmation.",
-      "secondarySourceUrl": "https://www.footballkitarchive.com/gillingham-fc-2026-27-home-kit-485432/",
-      "componentResearchLead": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html"
+      "note": "Season-specific independent launch report describes white shorts with blue side panels and blue socks; official club shop corroborates current home components. Alternate match combinations may occur. SWOS omits trim and wave texture.",
+      "secondarySourceUrl": "https://retail.gillinghamfootballclub.com/kit/home-kit/",
+      "componentResearchLead": "https://retail.gillinghamfootballclub.com/kit/home-kit/infant/1576_baby-home-kit-2627.html",
+      "componentSources": {
+        "shorts": "https://www.thekitman.co.uk/gillingham-fc-unveils-new-2026-27-home-kit-by-macron/",
+        "socks": "https://www.thekitman.co.uk/gillingham-fc-unveils-new-2026-27-home-kit-by-macron/"
+      }
     },
     {
       "clubId": "grimsby-town",
