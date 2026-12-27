@@ -21,6 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Test goalkeeper audit and trials
+        run: python3 -m unittest discover -s tools -p 'test_*goalkeeper*.py'
       - name: Run all production safety and gameplay tests
         run: node scripts/build-production.mjs
       - name: Assert v1.37 test package controls exist
