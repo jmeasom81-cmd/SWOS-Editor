@@ -17,7 +17,7 @@ Status: IDEA = not implemented; RESEARCH = investigation started; STATIC = binar
 
 ## P1 — Visible improvements and core football accuracy
 
-- VIS-01 | RESEARCH | More pitches: horizontal/vertical stripes, checkerboard, diagonals, circular mowing, worn/muddy, winter and other patterns; target 10–15 if feasible. Acceptance: distinct in-game screenshots, no broken tiles or palette corruption. Batch 01: six tile-pattern candidates built, eight static tests passed; pitch1 asset read in DOSBox, but actual on-pitch comparison still outstanding.
+- VIS-01 | PARTIAL | More pitches: horizontal/vertical stripes, checkerboard, diagonals, circular mowing, worn/muddy, winter and other patterns; target 10–15 if feasible. Acceptance: distinct in-game screenshots, no broken tiles or palette corruption. Batch 01: six tile-pattern candidates built, eight static tests passed. Batch 02: frozen pitch vertical texture actually rendered in DOSBox; exact screenshot tile comparison passed (638 original and 387 modified tile instances in respective runs, zero cross-matches). Other five patterns, pitch-wide designs and full match acceptance outstanding.
 - VIS-02 | RESEARCH | Stadium variety, not one per club: large modern, traditional English, small lower-league, European, open ground, cup-final venue. Vary stands, crowd colours, advertising and surroundings. Acceptance: two or more visually distinct playable stadiums; investigate safe selection by club or competition. Historical labs recovered and inspected (six shared layouts; name-prefix routing experiment). No new stadium geometry certified on current candidate.
 - VIS-03 | RESEARCH | Finish home kits (72/92 complete at baseline), then away/third kits and visual refinements. Acceptance: source-linked colours and on-pitch checks.
 - COMP-01 | STATIC | Modern English division labels: Premier League, Championship, League One, League Two; season label 2026/27. Acceptance: correct labels in menus and career without changing valid division membership. Native label locations audited; year unresolved.
@@ -48,7 +48,7 @@ Status: IDEA = not implemented; RESEARCH = investigation started; STATIC = binar
 
 ## Next development order
 
-1. VIS-01 and VIS-02: recover stadium labs, reproduce a baseline pitch and compare new patterns on the pitch.
+1. VIS-01 and VIS-02: recover stadium labs, expand beyond the verified frozen-pitch texture to normal grass, stronger patterns and stadium graphics.
 2. COMP-01: verify safe division and season label edits.
 3. QA-02 and COMP-02: actual match completion, fresh save/reload, other European test clubs and rollover.
 4. PLAYER-01 and PLAYER-02: controlled goalkeeper, skill-bit and substitution trials.
