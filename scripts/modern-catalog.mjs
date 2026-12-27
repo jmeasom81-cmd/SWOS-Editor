@@ -19,7 +19,13 @@ export function catalog(master) {
 export function search(db,{query='',clubId='',division='',position='',min='',max=''}={}){
   const term=normalize(query);
   // Blank bounds mean no filter; malformed or reversed bounds match nothing.
-  const lower=min===''?null:Number(min), upper=max===''?null:Number(max);
+  const parseBound = value => {
+    if(value==='') return null;
+    if(typeof value==='number') return value;
+    if(typeof value!=='string'||!/^\s*(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\s*$/.test(value)) return NaN;
+    return Number(value);
+  };
+  const lower=parseBound(min), upper=parseBound(max);
   if ([lower,upper].some(v=>v!==null&&(!Number.isFinite(v)||v<0)) ||
       (lower!==null&&upper!==null&&lower>upper)) return [];
   return db.players.filter(p=>(!term||normalize(p.player+' '+p.club).includes(term))&&
