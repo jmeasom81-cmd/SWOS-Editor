@@ -121,3 +121,7 @@ Fetch latest HEAD, tree, source audit scripts, and Vercel production deployment.
 - Baseline c0257fbc17415ac6fe145bec6b339c14c868f84c. Reject whitespace-only, non-string/non-number and hexadecimal valuation bounds rather than coercing them to market values. Keep blank filters unrestricted and unknown values separate from zero.
 - 13 isolated synthetic regression cases passed; corresponding assertions added to the production test suite. Full production build and Vercel deployment not verified; local checkout unavailable due to network restrictions. DOSBox unavailable. No game binaries, squads, market estimates, career saves (including NEWCARR), or installer permissions changed.
 - Candidate on development/valuation-safety-2026-12-27; main untouched. Next: run full CI, verify deployment before promoting, then use generated audit to select remaining roster and valuation research batches. Existing numerical dashboard totals are unchanged by this patch.
+
+## 27 December 2026 — pre-merge verification
+- Previous candidate b93848e had no push workflow runs: existing CI only triggers on main. Added pull_request targeting main to the existing read-only 43-step verification workflow; all build checks, installer lock assertions and artifact archival retained.
+- Open a PR from development/valuation-safety-2026-12-27 and inspect its exact head SHA checks. No claim of full build success until CI completes. Main and all game data/saves unchanged. Next priority: obtain fresh generated audit, then roster/valuation evidence and DOSBox QA.
