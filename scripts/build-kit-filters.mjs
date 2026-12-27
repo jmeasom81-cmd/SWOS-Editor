@@ -13,7 +13,7 @@ html=html.replace(/<article class="card" id="([^"]+)">/g,(full,id)=>{
  return '<article class="card" id="'+id+'" data-kit-name="'+esc(c.club)+'" data-kit-division="'+esc(c.division)+'" data-kit-status="'+(k.fullComponentsSourced?'complete':'pending')+'">';
 });
 if(marked!==92)throw Error('Kit filters require 92 cards');
-for(const k of kits.clubs.filter(k=>k.componentResearchLead)){
+for(const k of kits.clubs.filter(k=>k.componentResearchLead&&!k.fullComponentsSourced)){
  const anchor='id="'+k.clubId+'" data-kit-name=';
  const i=html.indexOf(anchor);if(i<0)throw Error('Missing lead card '+k.clubId);
  const end=html.indexOf('</article>',i);if(end<0)throw Error('Missing card closing tag');

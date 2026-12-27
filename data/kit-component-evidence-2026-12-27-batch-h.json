@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "checkedAt": "2026-12-27",
+  "previousComplete": 71,
+  "newComplete": 72,
+  "newlyComplete": 1,
+  "entries": [
+    {
+      "clubId": "gillingham",
+      "homeShorts": 1,
+      "homeSocks": 5,
+      "componentSources": {
+        "shorts": "https://www.thekitman.co.uk/gillingham-fc-unveils-new-2026-27-home-kit-by-macron/",
+        "socks": "https://www.thekitman.co.uk/gillingham-fc-unveils-new-2026-27-home-kit-by-macron/"
+      },
+      "secondarySourceUrl": "https://retail.gillinghamfootballclub.com/kit/home-kit/",
+      "sourceClassification": "Season-specific independent full kit release report; official club shop corroborates home components",
+      "note": "Season-specific independent launch report describes white shorts with blue side panels and blue socks; official club shop corroborates current home components. Alternate match combinations may occur. SWOS omits trim and wave texture."
+    }
+  ]
+}
