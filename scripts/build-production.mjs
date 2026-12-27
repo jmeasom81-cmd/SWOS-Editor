@@ -14,6 +14,7 @@ const steps = [
   "scripts/test-kit-component-evidence-e.mjs",
   "scripts/test-kit-component-evidence-f.mjs",
   "scripts/test-kit-component-evidence-g.mjs",
+  "scripts/test-kit-component-evidence-h.mjs",
   "scripts/build-kit-filters.mjs",
   "scripts/test-kit-filters.mjs",
   "scripts/build-gap-review.mjs",
