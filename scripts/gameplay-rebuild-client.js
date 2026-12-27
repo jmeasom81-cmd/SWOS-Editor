@@ -94,11 +94,14 @@ function applyEnglandGameplayRebuild(preview){
   const expected=92*16;
   if(preview.playerChanges.length!==expected||preview.clubsMapped!==92)
     throw Error('Gameplay rebuild requires all 1,472 prepared player slots.');
-  const after=preview.previewBytes;
-  if(after===source.bytes)throw Error('Must not edit source TEAM bytes');
+  const target=preview.previewBytes;
+  if(!(target instanceof Uint8Array)||!(source.bytes instanceof Uint8Array)||target.buffer===source.bytes.buffer)throw Error('Must not edit source TEAM bytes');
+  if(target.length!==source.bytes.length)throw Error('Gameplay rebuild changed TEAM file length');
+  // Stage all writes so a late mapping or encoding failure cannot leave a partial candidate.
+  const after=target.slice();
   const clubMap=new Map(preview.clubChanges.map(c=>[c.name,c]));
   if(clubMap.size!==92)throw Error('Duplicate club names in preview');
-  const used=new Set(),records=[],summaries={};
+  const used=new Set(),physicalSlots=new Set(),records=[],summaries={};
   let sourceValueCount=0,placeholderValueCount=0,linkedValueCount=0,unlinkedValueCount=0,evidenceSupportedSkills=0,positionOnlySkills=0;
   for(const p of preview.playerChanges){
     const c=clubMap.get(p.club);
@@ -111,6 +114,9 @@ function applyEnglandGameplayRebuild(preview){
     used.add(slotKey);
     const profile=modelClub[p.slot-1];
     const o=HEADER_SIZE+c.slot*TEAM_RECORD_SIZE+T.players+(p.slot-1)*PLAYER_RECORD_SIZE;
+    if(!Number.isSafeInteger(o)||o<HEADER_SIZE||o+PLAYER_RECORD_SIZE>after.length)throw Error('Gameplay player record outside TEAM file');
+    if(physicalSlots.has(o))throw Error('Duplicate physical game slot '+o);
+    physicalSlots.add(o);
     const gameName=readText(after,o+P.name,P.nameLength);
     if(!gameDataSlotMatches(profile[0],gameName)){
       throw Error('Player order differs from master for '+p.club+' slot '+p.slot+
@@ -158,6 +164,7 @@ function applyEnglandGameplayRebuild(preview){
   if(after.length!==source.bytes.length)throw Error('Gameplay rebuild changed TEAM file length');
   for(let i=0;i<after.length;i++)if(after[i]!==source.bytes[i])finalChanged++;
   if(!finalChanged)throw Error('Gameplay rebuild produced no TEAM changes');
+  target.set(after);
   preview.changedBytes=finalChanged;
   preview.gameplayReport=result;
   preview.skillsPreserved=0;preview.valuesPreserved=0;
