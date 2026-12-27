@@ -8,7 +8,7 @@ function gameplayPresent(v){return typeof v==='number'&&Number.isFinite(v)&&v>=0
 function gameplayClamp(v){return Math.max(0,Math.min(7,Math.round(v)))}
 function gameplayTemplate(position){
   return [
-    [2,1,1,2,3,3,1], // goalkeeper - SWOS has no dedicated keeper skill; keep outfield modest
+    [0,0,0,0,0,0,0], // native English keeper baseline; ability mechanism not yet verified
     [4,2,3,5,4,5,2], // RB
     [4,2,3,5,4,5,2], // LB
     [3,2,5,6,3,3,2], // CB
@@ -29,7 +29,7 @@ function gameplayRatings(profile,division,position){
   const ratio=hasValue?Math.log2(Math.max(0.025,value)/medians[division]):0;
   const valueOffset=hasValue?Math.max(-1.2,Math.min(1.2,ratio*.38)):0;
   const roleWeights=[1,1,1,1,1,1,1];
-  const levels=base.map((v,i)=>gameplayClamp(v+(divisionOffset+valueOffset)*(v<=2?.55:1)*roleWeights[i]));
+  const levels=position===0?base.slice():base.map((v,i)=>gameplayClamp(v+(divisionOffset+valueOffset)*(v<=2?.55:1)*roleWeights[i]));
   // Minutes and returns boost only a suitable skill for sufficiently large samples;
   // no missing/null minutes, goals or assists are interpreted as zero.
   if(gameplayPresent(minutes)&&minutes>=900){
@@ -52,7 +52,7 @@ function gameplayRatings(profile,division,position){
     throw Error('Invalid gameplay skill levels for '+name);
   return{
     levels,valueIndex,valueStatus:hasValue?(sourceUrl?'linked_master_value':'master_value_unlinked'):'gameplay_placeholder',
-    skillsStatus:hasValue?'role_division_and_value_model':'role_division_template',
+    skillsStatus:position===0?'native_keeper_zero_baseline':hasValue?'role_division_and_value_model':'role_division_template',
     goalsUsed:gameplayPresent(minutes)&&minutes>=900&&gameplayPresent(goals),
     assistsUsed:gameplayPresent(minutes)&&minutes>=900&&gameplayPresent(assists),
     ageUsed:gameplayPresent(age),marketValueM:hasValue?value:null
@@ -155,7 +155,7 @@ function applyEnglandGameplayRebuild(preview){
     valuesWritten:expected,sourceValueCount,linkedValueCount,unlinkedValueCount,placeholderValueCount,
     oldPlayerSkillsReused:0,oldPlayerValuesReused:0,
     sourceData:'2026/27 maintained SWOS master with raw playing statistics where available',
-    warning:'Skill profiles are deterministic position/division heuristics, not independent scouting grades. Of 1,234 recorded master valuations, individual evidence links are missing for many entries; these are labelled separately. Blank valuations use GAMEPLAY PLACEHOLDERS, not financial estimates. This candidate is NOT approved for live installation or match accuracy.',
+    warning:'Outfield skill profiles are deterministic position/division heuristics, not independent scouting grades. Goalkeeper ordinary skills follow the observed zero baseline; value-code effects and native high skill bits remain unverified. Of 1,234 recorded master valuations, individual evidence links are missing for many entries; these are labelled separately. Blank valuations use GAMEPLAY PLACEHOLDERS, not financial estimates. This candidate is NOT approved for live installation or match accuracy.',
     clubs:summaries,players:records
   };
   // The pre-existing TEAM builder counted bytes before player abilities were rebuilt.
