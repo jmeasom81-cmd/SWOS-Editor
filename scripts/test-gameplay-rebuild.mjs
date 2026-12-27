@@ -96,6 +96,31 @@ tampered.previewBytes[HEADER_SIZE+T.players+P.name]=90;
 assert.throws(()=>ctx.applyEnglandGameplayRebuild(tampered),/Player order differs/);
 const partial=fresh();partial.playerChanges.pop();
 assert.throws(()=>ctx.applyEnglandGameplayRebuild(partial),/1,472/);
+
+ // Verify rollback after a late failure, not just initial validation.
+ const late=fresh();
+ late.previewBytes[HEADER_SIZE+91*TEAM_RECORD_SIZE+T.players+15*PLAYER_RECORD_SIZE+P.name]=90;
+ const lateBefore=late.previewBytes.slice();
+ assert.throws(()=>ctx.applyEnglandGameplayRebuild(late),/Player order differs/);
+ assert.deepEqual(late.previewBytes,lateBefore,'Late failure must leave candidate unchanged');
+ const aliased=fresh();aliased.previewBytes=original.subarray();
+ assert.throws(()=>ctx.applyEnglandGameplayRebuild(aliased),/Must not edit source/);
+ assert.deepEqual(original,bytes);
+ const wrongLength=fresh();wrongLength.previewBytes=wrongLength.previewBytes.slice(0,-1);
+ assert.throws(()=>ctx.applyEnglandGameplayRebuild(wrongLength),/length/);
+ const duplicatePhysical=fresh();
+ duplicatePhysical.clubChanges=allClubs.map((c,i)=>i===91?{...c,slot:0}:c);
+ assert.throws(()=>ctx.applyEnglandGameplayRebuild(duplicatePhysical),/Duplicate physical game slot/);
+ assert.deepEqual(duplicatePhysical.previewBytes,candidate);
+ // All 8^7 possible skill profiles must round-trip; upper passing nibble remains unchanged.
+ const encoded=new Uint8Array(PLAYER_RECORD_SIZE);
+ for(let i=0;i<8**7;i++){
+   const levels=Array.from({length:7},(_,j)=>(i>>(3*j))&7);
+   encoded[P.passing]=0xA0;
+   ctx.gameplayEncodeSkills(encoded,0,levels);
+   if(ctx.gameplayReadSkills(encoded,0).join()!==levels.join()||(encoded[P.passing]&0xF0)!==0xA0)throw Error('Skill encoding round trip failed at '+i);
+ }
+
 const boosted=ctx.gameplayRatings(['Forward',7,5,1400,16,8,24],1,7);
 const baseline=ctx.gameplayRatings(['Forward',7,5,1400,0,0,24],1,7);
 assert.ok(boosted.levels[6]>=baseline.levels[6],'Goal impact should be non-negative');

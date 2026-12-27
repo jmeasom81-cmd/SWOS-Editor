@@ -125,3 +125,9 @@ Fetch latest HEAD, tree, source audit scripts, and Vercel production deployment.
 ## 27 December 2026 — pre-merge verification
 - Previous candidate b93848e had no push workflow runs: existing CI only triggers on main. Added pull_request targeting main to the existing read-only 43-step verification workflow; all build checks, installer lock assertions and artifact archival retained.
 - Open a PR from development/valuation-safety-2026-12-27 and inspect its exact head SHA checks. No claim of full build success until CI completes. Main and all game data/saves unchanged. Next priority: obtain fresh generated audit, then roster/valuation evidence and DOSBox QA.
+
+## 27 December 2026 — gameplay binary safety batch
+- PR #2 full verification succeeded (Actions run 52118274850); merged to main at e86d134879cb23f4a9525d104ef0cc0f01ad5821. Production deployment not verified.
+- Gameplay rebuild candidate now stages skill/value writes until all 1,472 records pass checks, rejects shared backing buffers with original TEAM, incorrect lengths, out-of-bounds records and duplicate physical records. No change to provisional rating formula or roster evidence.
+- Exhaustive isolated encode/decode check passed all 2,097,152 combinations of seven 0–7 skill nibbles, preserving upper passing nibble 0xA. This verifies software round trips, not the game engine's interpretation or goalkeeper abilities. Added full-production tests for late rollback, aliasing, length and duplicate physical slots; full CI for this candidate pending.
+- Original TEAM files and NEWCARR unchanged, installation remains locked. Next: verify this PR, obtain fresh audit, continue sourced roster/valuation and actual DOSBox tests; goalkeeper encoding still unverified.
