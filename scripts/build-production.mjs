@@ -34,6 +34,7 @@ const steps = [
   "scripts/build-test-pack.mjs",
   "scripts/test-test-pack.mjs",
   "scripts/build-development-status.mjs",
+  "scripts/build-ideas-hub.mjs",
   "scripts/build-club-dossier.mjs",
   "scripts/test-club-dossier.mjs",
   "scripts/test-development-status.mjs",
